@@ -1,6 +1,6 @@
 # Licence
 
-**Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026.**
+**Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 2, published 12 December 2026.**
 
 The LITE Schema is published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
 

@@ -1,6 +1,6 @@
 # LITE Schema 0.3.0 – worked examples for the modules
 
-**Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026.**
+**Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 2, published 12 December 2026.**
 
 These are the worked examples of LITE Schema 0.1.0, written again at 0.3.0 as the LITE platform writes it: each record travels as its statement, with the platform's own part, where it has one, in one extension of its revision, under the key `lite-p:record`. The records, the counts and the notes below are 0.1.0's.
 

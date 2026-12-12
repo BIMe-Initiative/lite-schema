@@ -1,5 +1,5 @@
 {
- "notice": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026.",
+ "notice": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 2, published 12 December 2026.",
  "note": "Written by the LITE team; do not edit. Whole packages, synthetic, each with the one line that says what it shows. A file under fail/ is broken in one way; its twin under pass/ is the same package without the break. In this release 13 files that claim a key not published with the LITE Schema are left out, with their lines.",
  "schemaVersion": "0.3.0",
  "cases": [

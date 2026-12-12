@@ -1,4 +1,4 @@
-// Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 1, published 12 December 2026.
+// Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 2, published 12 December 2026.
 // A second reader for LITE-S: the written rules a schema cannot state.
 //
 // Written from the LITE team's notes on the core, the modules and the

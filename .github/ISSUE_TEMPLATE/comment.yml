@@ -1,11 +1,11 @@
-# Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026.
+# Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 2, published 12 December 2026.
 name: "Comment on the LITE Schema"
 description: "A comment on one version of the LITE Schema, read and answered at that version."
 title: "Comment: "
 body:
   - type: markdown
     attributes:
-      value: "Each comment is answered accepted, accepted in part, or not accepted, with a reason. Comments are gathered by version of the LITE Schema, and read and answered at each version, not by a deadline. A comment on a key goes to DOCie keys on GitHub, https://github.com/docie-keys, through the comment form of the repository that publishes the key, not here."
+      value: "Each comment is answered accepted, accepted in part, or not accepted, with a reason. Comments are gathered by version of the LITE Schema, and read and answered at each version, not by a deadline. A comment on a key goes to the repository that publishes the key, not here."
   - type: dropdown
     id: version
     attributes:

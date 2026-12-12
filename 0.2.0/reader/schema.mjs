@@ -1,4 +1,4 @@
-// Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026.
+// Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 2, published 12 December 2026.
 // A second reader for LITE-S: the part of JSON Schema it reads.
 //
 // Written from the JSON Schema 2020-12 specification and from the generated

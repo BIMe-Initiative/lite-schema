@@ -1,6 +1,6 @@
 # LITE Schema 0.3.0
 
-**Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026.**
+**Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 2, published 12 December 2026.**
 
 **This is the current version,** the one the LITE platform writes. The earlier versions are kept beside it as history, so that a file written to one of them can still be read.
 
@@ -95,7 +95,8 @@ A key is a named selection of LITE Schema record kinds for one purpose, with tig
 
 Releases of this version:
 
-- Release 1, published 12 December 2026. This release.
+- Release 1, published 12 December 2026. Manifest sha-256 `46490041b7bea5f9f1e77c2374cd2d1d23318349ccd63291319fa6267d870217`.
+- Release 2, published 12 December 2026. This release.
 
 ## Two licences
 
@@ -103,6 +104,6 @@ These files carry the Creative Commons Attribution 4.0 International licence (CC
 
 ## Comments
 
-Anyone with a GitHub account can comment through the comment form, https://github.com/BIMe-Initiative/lite-schema/issues/new?template=comment.yml, naming this version and the file. Each comment is answered accepted, accepted in part, or not accepted, with a reason. Comments are gathered by version of the LITE Schema, and read and answered at each version, not by a deadline. A comment on a key goes to DOCie keys on GitHub, https://github.com/docie-keys, through the comment form of the repository that publishes the key, not here.
+Anyone with a GitHub account can comment through the comment form, https://github.com/BIMe-Initiative/lite-schema/issues/new?template=comment.yml, naming this version and the file. Each comment is answered accepted, accepted in part, or not accepted, with a reason. Comments are gathered by version of the LITE Schema, and read and answered at each version, not by a deadline. A comment on a key goes to the repository that publishes the key, not here.
 
 The comments that help most say what could not be followed without asking, and whether a second program written from these files alone reaches the same verdicts as the reader.
