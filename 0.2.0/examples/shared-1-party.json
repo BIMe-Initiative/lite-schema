@@ -1,0 +1,88 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.2.0",
+ "status": "draft",
+ "id": "LITE-S-EXAMPLE-SHARED-1",
+ "revision": "A",
+ "title": "Shared records: Party PT-0013 and the records it points at (synthetic)",
+ "kind": "view",
+ "issuedBy": "ridgeway-council",
+ "issuedOn": "2026-09-23T01:00:00.000Z",
+ "asOf": "2026-09-23T01:00:00.000Z",
+ "issuedFrom": {
+  "id": "76830cbb-c3d6-400d-8bc6-fa52095c2703",
+  "name": "worked-contract-function (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "ashby-engineering"
+  }
+ ],
+ "actors": [
+  {
+   "id": "ridgeway-council",
+   "code": "PT-0004",
+   "name": "Ridgeway Council (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "ashby-engineering",
+   "code": "PT-0005",
+   "name": "Ashby Engineering (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "ashby-model-checker",
+   "code": "PT-0013",
+   "name": "Ashby model checker (synthetic)",
+   "kind": "machine",
+   "entityRole": "Supply Entity",
+   "actingFor": "ridgeway-council"
+  },
+  {
+   "id": "tamsin-reyes",
+   "code": "PT-0008",
+   "name": "Tamsin Reyes",
+   "kind": "individual",
+   "entityRole": "Supply Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "da36d5fe-c6bf-4f91-8e4b-f68955d22279",
+   "code": "PT-0013",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "name": "Ashby model checker (synthetic)",
+    "kind": "machine",
+    "entityRole": "Supply Entity",
+    "retired": false,
+    "principal": "PT-0008"
+   }
+  },
+  {
+   "revisionId": "21236a17-1e68-4935-888a-fe8cbb29fb2a",
+   "code": "PT-0008",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "name": "Tamsin Reyes",
+    "kind": "individual",
+    "entityRole": "Supply Entity",
+    "retired": false
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026."
+  }
+ ]
+}

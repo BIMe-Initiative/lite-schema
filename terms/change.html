@@ -1,0 +1,1053 @@
+<!doctype html>
+<!-- Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026. -->
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LITE Schema change terms</title><style>:root{--bg:#fbfaf7;--fg:#1d2327;--muted:#59626a;--line:#d9d6cf;--accent:#1f5f73;--panel:#f1efe9}
+@media (prefers-color-scheme:dark){:root{--bg:#14181b;--fg:#e6e3dc;--muted:#a3abb2;--line:#2f363b;--accent:#7fc0d4;--panel:#1c2125}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:56rem;margin:0 auto;padding:2rem 1rem 4rem}a{color:var(--accent)}h1{font-size:1.9rem;margin:.2rem 0 1rem}h2{margin-top:2.2rem;font-size:1.25rem}
+h3{margin:1.8rem 0 .3rem;font-size:1.05rem}.draft{border:1px solid var(--line);background:var(--panel);padding:.7rem .9rem;border-radius:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.4rem .5rem;vertical-align:top}
+code{font-size:.9em;overflow-wrap:anywhere}ul{padding-left:1.2rem}.wrap{overflow-x:auto}
+tr:has(+tr.outside) td{border-bottom:0}tr.outside td{padding-top:0;font-size:.88rem;color:var(--muted)}td:first-child code{white-space:nowrap;overflow-wrap:normal}p.outside{font-size:.93rem;color:var(--muted)}</style></head>
+<body><main>
+<p class="muted"><a href="https://w3id.org/bimei/lite-s/">LITE Schema</a> · terms of the change module · version 0.3.0</p>
+<h1>LITE Schema Change module</h1>
+<p class="draft">Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026.</p>
+<p>The record kinds of the Change module. A record of a loosened kind (ConfigurationBaseline, AssetChange, ImpactReview, ChangeControlAct) travels as a statement another tool can make in its own terms, with LITE's own fields, where it has any, beside it in the revision's extension lite-p:record.</p>
+<p>Where a class or field matches a term of the BIM Dictionary, the term is named beside it with how close the match is (exact, close or related) and links to the term's own address. The terms were read from the dictionary's release 2026.12.8. A product word is a LITE Schema word the dictionary has no entry for.</p>
+<p>Each class below has one address with no version, <code>https://w3id.org/bimei/lite-s/change/&lt;name&gt;</code>. A field has no address of its own: it is listed in its class's table. What a field holds, where it has a description, and what each value of a list means are said in the LinkML file. The files of this version are <a href="https://w3id.org/bimei/lite-s/0.3.0/change.linkml.yaml">change.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.3.0/change.schema.json">change.schema.json</a>.</p>
+<h2 id="Anything">Anything</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/Anything</code></p>
+<h2 id="ConfigurationBaseline">ConfigurationBaseline</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaseline</code> · shown in the LITE platform as Baseline</p>
+<p>A named, accepted snapshot of every record and asset at one moment, so later changes can be compared against it.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scope</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>sourceContext</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>acceptedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>acceptedAt</code></td><td><code>datetime</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>basis</code></td><td><code>ConfigurationBaselineBasis</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>ConfigurationBaselineStateValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="AssetChange">AssetChange</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/AssetChange</code> · shown in the LITE platform as Asset change</p>
+<p>Something changing about the asset or its information, recorded against an accepted baseline with its reason.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>title</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>baseline</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>targets</code></td><td><code>RecordOrAssetUnitReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>requestedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>replacement</code></td><td><code>AssetChangeReplacement</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>AssetChangeStateValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReview">ImpactReview</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReview</code> · shown in the LITE platform as Impact review</p>
+<p>A person's review of everything a change may touch, deciding and explaining whether each item is affected.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>change</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reviewedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reviewedAt</code></td><td><code>datetime</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>impacts</code></td><td><code>ImpactReviewImpacts</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>additions</code></td><td><code>ImpactReviewAdditions</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>impactRules</code></td><td><code>ImpactReviewImpactRulesValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>basis</code></td><td><code>ImpactReviewBasis</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>basisHash</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>list</code></td><td><code>ImpactReviewList</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>listHash</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>evidence</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>subject</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlAct">ChangeControlAct</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlAct</code> · shown in the LITE platform as Change-control act</p>
+<p>One attributed step on a recorded change, such as an acceptance, a concession, an outside request or the closure.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>change</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kind</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>subject</code></td><td><code>RecordOrAssetUnitReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>actor</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>at</code></td><td><code>datetime</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>authority</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/authority">Authority</a></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>evidence</code></td><td><code>RevisionReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>owner</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>action</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>conditions</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>residualActions</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>processPermission</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>externalSystem</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>targetVersion</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>request</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>receipt</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>impactReview</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>events</code></td><td><code>RevisionReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>adviser</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>occupation</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>roleProfile</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>question</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>adviceSummary</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>impactRules</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>basis</code></td><td><code>ChangeControlActBasis</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>list</code></td><td><code>ChangeControlActList</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>listHash</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisRecords">ConfigurationBaselineBasisRecords</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisRecords</code></p>
+<p>What ConfigurationBaseline.basis.records holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>record</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsActors">ConfigurationBaselineBasisUnitsActors</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsActors</code></p>
+<p>What ConfigurationBaseline.basis.units.actors holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>supplyEntities</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/supply-entity">Supply Entity</a></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsActualDigital">ConfigurationBaselineBasisUnitsActualDigital</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsActualDigital</code></p>
+<p>What ConfigurationBaseline.basis.units.actualDigital holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>deliverables</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsActualPhysical">ConfigurationBaselineBasisUnitsActualPhysical</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsActualPhysical</code></p>
+<p>What ConfigurationBaseline.basis.units.actualPhysical holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>condition</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>configuration</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>installedDate</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>productTypeIdentifier</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>serialNumber</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>supplier</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/supplier">Supplier</a></td></tr>
+<tr><td><code>warranty</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsDfd">ConfigurationBaselineBasisUnitsDfd</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsDfd</code></p>
+<p>What ConfigurationBaseline.basis.units.dfd holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>disassembly</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reuse</code></td><td><code>boolean</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/re-use">Re-Use</a></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsInformationUses">ConfigurationBaselineBasisUnitsInformationUses</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsInformationUses</code></p>
+<p>What ConfigurationBaseline.basis.units.informationUses holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kind</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsInterfaces">ConfigurationBaselineBasisUnitsInterfaces</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsInterfaces</code></p>
+<p>What ConfigurationBaseline.basis.units.interfaces holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>a</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>b</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>label</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsMembers">ConfigurationBaselineBasisUnitsMembers</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsMembers</code></p>
+<p>What ConfigurationBaseline.basis.units.members holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>memberId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ref</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>relation</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsPhysicalCompliance">ConfigurationBaselineBasisUnitsPhysicalCompliance</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsPhysicalCompliance</code></p>
+<p>What ConfigurationBaseline.basis.units.physical.compliance holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>codes</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>standards</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsPhysicalSize">ConfigurationBaselineBasisUnitsPhysicalSize</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsPhysicalSize</code></p>
+<p>What ConfigurationBaseline.basis.units.physical.size holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>d</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>h</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>w</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsPhysical">ConfigurationBaselineBasisUnitsPhysical</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsPhysical</code></p>
+<p>What ConfigurationBaseline.basis.units.physical holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>compliance</code></td><td><code>ConfigurationBaselineBasisUnitsPhysicalCompliance</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>deliveryCriteria</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>functionalAttrs</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>material</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>performanceAttrs</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>shape</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>size</code></td><td><code>ConfigurationBaselineBasisUnitsPhysicalSize</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsProcurement">ConfigurationBaselineBasisUnitsProcurement</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsProcurement</code></p>
+<p>What ConfigurationBaseline.basis.units.procurement holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>method</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>setName</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsProduction">ConfigurationBaselineBasisUnitsProduction</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsProduction</code></p>
+<p>What ConfigurationBaseline.basis.units.production holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>environment</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>method</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsResourcesAvailable">ConfigurationBaselineBasisUnitsResourcesAvailable</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsResourcesAvailable</code></p>
+<p>What ConfigurationBaseline.basis.units.resources.available holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>assignedActors</code></td><td><code>string</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>deployedMethods</code></td><td><code>string</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-method">Defined Method</a></td></tr>
+<tr><td><code>teamFormed</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsResourcesNeeded">ConfigurationBaselineBasisUnitsResourcesNeeded</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsResourcesNeeded</code></p>
+<p>What ConfigurationBaseline.basis.units.resources.needed holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>humanActors</code></td><td><code>string</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>machineActors</code></td><td><code>string</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>methods</code></td><td><code>string</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-method">Defined Method</a></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsResources">ConfigurationBaselineBasisUnitsResources</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsResources</code></p>
+<p>What ConfigurationBaseline.basis.units.resources holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>available</code></td><td><code>ConfigurationBaselineBasisUnitsResourcesAvailable</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/resources-and-methods-couple">Resources and Methods Couple</a></td></tr>
+<tr><td><code>needed</code></td><td><code>ConfigurationBaselineBasisUnitsResourcesNeeded</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/resources-and-methods-couple">Resources and Methods Couple</a></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsReuse">ConfigurationBaselineBasisUnitsReuse</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsReuse</code></p>
+<p>What ConfigurationBaseline.basis.units.reuse holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>decision</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>notes</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsScaleHistory">ConfigurationBaselineBasisUnitsScaleHistory</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsScaleHistory</code></p>
+<p>What ConfigurationBaseline.basis.units.scaleHistory holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>at</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scale</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnitsSupplementaryRoles">ConfigurationBaselineBasisUnitsSupplementaryRoles</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnitsSupplementaryRoles</code></p>
+<p>What ConfigurationBaseline.basis.units.supplementaryRoles holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>partyEntityId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>role</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>uniclassRo</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/uniclass">Uniclass</a></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasisUnits">ConfigurationBaselineBasisUnits</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasisUnits</code></p>
+<p>What ConfigurationBaseline.basis.units holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>activeMilestone</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>actors</code></td><td><code>ConfigurationBaselineBasisUnitsActors</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>actualDigital</code></td><td><code>ConfigurationBaselineBasisUnitsActualDigital</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/digital-asset">Digital Asset</a></td></tr>
+<tr><td><code>actualPhysical</code></td><td><code>ConfigurationBaselineBasisUnitsActualPhysical</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/physical-asset">Physical Asset</a></td></tr>
+<tr><td><code>classificationCode</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/classification-system">Classification System</a></td></tr>
+<tr><td><code>dfd</code></td><td><code>ConfigurationBaselineBasisUnitsDfd</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>id</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>informationUses</code></td><td><code>ConfigurationBaselineBasisUnitsInformationUses</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/information-use">Information Use</a></td></tr>
+<tr><td><code>interfaces</code></td><td><code>ConfigurationBaselineBasisUnitsInterfaces</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>members</code></td><td><code>ConfigurationBaselineBasisUnitsMembers</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ownCycle</code></td><td><code>boolean</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/information-cycle">Information Cycle</a></td></tr>
+<tr><td><code>physical</code></td><td><code>ConfigurationBaselineBasisUnitsPhysical</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/expected-physical-deliverable">Expected Physical Deliverable</a></td></tr>
+<tr><td><code>procurement</code></td><td><code>ConfigurationBaselineBasisUnitsProcurement</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/procurement">Procurement</a></td></tr>
+<tr><td><code>production</code></td><td><code>ConfigurationBaselineBasisUnitsProduction</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>purposes</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-purpose">Defined Purpose</a></td></tr>
+<tr><td><code>reachedMilestones</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>resources</code></td><td><code>ConfigurationBaselineBasisUnitsResources</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/defined-resources-and-methods">Defined Resources and Methods</a></td></tr>
+<tr><td><code>reuse</code></td><td><code>ConfigurationBaselineBasisUnitsReuse</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/re-use">Re-Use</a></td></tr>
+<tr><td><code>sampleKey</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scale</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+<tr><td><code>scaleHistory</code></td><td><code>ConfigurationBaselineBasisUnitsScaleHistory</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+<tr><td><code>status</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>supplementaryRoles</code></td><td><code>ConfigurationBaselineBasisUnitsSupplementaryRoles</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ConfigurationBaselineBasis">ConfigurationBaselineBasis</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ConfigurationBaselineBasis</code></p>
+<p>What ConfigurationBaseline.basis holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>records</code></td><td><code>ConfigurationBaselineBasisRecords</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>units</code></td><td><code>ConfigurationBaselineBasisUnits</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+</tbody></table></div>
+<h2 id="AssetChangeReplacement">AssetChangeReplacement</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/AssetChangeReplacement</code></p>
+<p>What AssetChange.replacement holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>positionEntityId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>predecessorUnitId</code></td><td><code>AssetUnitReference</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>replacementUnitId</code></td><td><code>AssetUnitReference</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewAdditions">ImpactReviewAdditions</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewAdditions</code></p>
+<p>What ImpactReview.additions holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>reason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ref</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewBasisRecords">ImpactReviewBasisRecords</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisRecords</code></p>
+<p>What ImpactReview.basis.records holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>record</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewBasisUnitsActors">ImpactReviewBasisUnitsActors</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsActors</code></p>
+<p>What ImpactReview.basis.units.actors holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>supplyEntities</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/supply-entity">Supply Entity</a></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewBasisUnitsActualDigital">ImpactReviewBasisUnitsActualDigital</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsActualDigital</code></p>
+<p>What ImpactReview.basis.units.actualDigital holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>deliverables</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewBasisUnitsActualPhysical">ImpactReviewBasisUnitsActualPhysical</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsActualPhysical</code></p>
+<p>What ImpactReview.basis.units.actualPhysical holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<h2 id="ImpactReviewBasisUnitsDfd">ImpactReviewBasisUnitsDfd</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsDfd</code></p>
+<p>What ImpactReview.basis.units.dfd holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>disassembly</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reuse</code></td><td><code>boolean</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/re-use">Re-Use</a></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewBasisUnitsMembers">ImpactReviewBasisUnitsMembers</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsMembers</code></p>
+<p>What ImpactReview.basis.units.members holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>memberId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ref</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>relation</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewBasisUnitsPhysicalCompliance">ImpactReviewBasisUnitsPhysicalCompliance</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsPhysicalCompliance</code></p>
+<p>What ImpactReview.basis.units.physical.compliance holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>codes</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>standards</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewBasisUnitsPhysicalSize">ImpactReviewBasisUnitsPhysicalSize</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsPhysicalSize</code></p>
+<p>What ImpactReview.basis.units.physical.size holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<h2 id="ImpactReviewBasisUnitsPhysical">ImpactReviewBasisUnitsPhysical</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsPhysical</code></p>
+<p>What ImpactReview.basis.units.physical holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>compliance</code></td><td><code>ImpactReviewBasisUnitsPhysicalCompliance</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>deliveryCriteria</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>functionalAttrs</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>performanceAttrs</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>shape</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>size</code></td><td><code>ImpactReviewBasisUnitsPhysicalSize</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewBasisUnitsProcurement">ImpactReviewBasisUnitsProcurement</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsProcurement</code></p>
+<p>What ImpactReview.basis.units.procurement holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<h2 id="ImpactReviewBasisUnitsProduction">ImpactReviewBasisUnitsProduction</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsProduction</code></p>
+<p>What ImpactReview.basis.units.production holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<h2 id="ImpactReviewBasisUnitsResourcesAvailable">ImpactReviewBasisUnitsResourcesAvailable</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsResourcesAvailable</code></p>
+<p>What ImpactReview.basis.units.resources.available holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>assignedActors</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>deployedMethods</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-method">Defined Method</a></td></tr>
+<tr><td><code>teamFormed</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewBasisUnitsResourcesNeeded">ImpactReviewBasisUnitsResourcesNeeded</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsResourcesNeeded</code></p>
+<p>What ImpactReview.basis.units.resources.needed holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>humanActors</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>machineActors</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>methods</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-method">Defined Method</a></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewBasisUnitsResources">ImpactReviewBasisUnitsResources</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsResources</code></p>
+<p>What ImpactReview.basis.units.resources holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>available</code></td><td><code>ImpactReviewBasisUnitsResourcesAvailable</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/resources-and-methods-couple">Resources and Methods Couple</a></td></tr>
+<tr><td><code>needed</code></td><td><code>ImpactReviewBasisUnitsResourcesNeeded</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/resources-and-methods-couple">Resources and Methods Couple</a></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewBasisUnitsReuse">ImpactReviewBasisUnitsReuse</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsReuse</code></p>
+<p>What ImpactReview.basis.units.reuse holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<h2 id="ImpactReviewBasisUnitsScaleHistory">ImpactReviewBasisUnitsScaleHistory</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnitsScaleHistory</code></p>
+<p>What ImpactReview.basis.units.scaleHistory holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>at</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scale</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewBasisUnits">ImpactReviewBasisUnits</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasisUnits</code></p>
+<p>What ImpactReview.basis.units holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>activeMilestone</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>actors</code></td><td><code>ImpactReviewBasisUnitsActors</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>actualDigital</code></td><td><code>ImpactReviewBasisUnitsActualDigital</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/digital-asset">Digital Asset</a></td></tr>
+<tr><td><code>actualPhysical</code></td><td><code>ImpactReviewBasisUnitsActualPhysical</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/physical-asset">Physical Asset</a></td></tr>
+<tr><td><code>dfd</code></td><td><code>ImpactReviewBasisUnitsDfd</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>id</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>informationUses</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/information-use">Information Use</a></td></tr>
+<tr><td><code>interfaces</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>members</code></td><td><code>ImpactReviewBasisUnitsMembers</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ownCycle</code></td><td><code>boolean</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/information-cycle">Information Cycle</a></td></tr>
+<tr><td><code>physical</code></td><td><code>ImpactReviewBasisUnitsPhysical</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/expected-physical-deliverable">Expected Physical Deliverable</a></td></tr>
+<tr><td><code>procurement</code></td><td><code>ImpactReviewBasisUnitsProcurement</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/procurement">Procurement</a></td></tr>
+<tr><td><code>production</code></td><td><code>ImpactReviewBasisUnitsProduction</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>purposes</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-purpose">Defined Purpose</a></td></tr>
+<tr><td><code>reachedMilestones</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>resources</code></td><td><code>ImpactReviewBasisUnitsResources</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/defined-resources-and-methods">Defined Resources and Methods</a></td></tr>
+<tr><td><code>reuse</code></td><td><code>ImpactReviewBasisUnitsReuse</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/re-use">Re-Use</a></td></tr>
+<tr><td><code>scale</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+<tr><td><code>scaleHistory</code></td><td><code>ImpactReviewBasisUnitsScaleHistory</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+<tr><td><code>status</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewBasis">ImpactReviewBasis</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewBasis</code></p>
+<p>What ImpactReview.basis holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>records</code></td><td><code>ImpactReviewBasisRecords</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>units</code></td><td><code>ImpactReviewBasisUnits</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewImpacts">ImpactReviewImpacts</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewImpacts</code></p>
+<p>What ImpactReview.impacts holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>decision</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>from</code></td><td><code>RecordOrAssetUnitReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ref</code></td><td><code>RecordOrAssetUnitReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reviewNote</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>side</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>stops</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>via</code></td><td><code>RecordOrAssetUnitReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListRecords">ImpactReviewListRecords</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListRecords</code></p>
+<p>What ImpactReview.list.records holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>record</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsActors">ImpactReviewListUnitsActors</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsActors</code></p>
+<p>What ImpactReview.list.units.actors holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>supplyEntities</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/supply-entity">Supply Entity</a></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsActualDigital">ImpactReviewListUnitsActualDigital</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsActualDigital</code></p>
+<p>What ImpactReview.list.units.actualDigital holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>deliverables</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsActualPhysical">ImpactReviewListUnitsActualPhysical</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsActualPhysical</code></p>
+<p>What ImpactReview.list.units.actualPhysical holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>condition</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>installedDate</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>serialNumber</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>supplier</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/supplier">Supplier</a></td></tr>
+<tr><td><code>warranty</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsDfd">ImpactReviewListUnitsDfd</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsDfd</code></p>
+<p>What ImpactReview.list.units.dfd holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>disassembly</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reuse</code></td><td><code>boolean</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/re-use">Re-Use</a></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsInformationUses">ImpactReviewListUnitsInformationUses</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsInformationUses</code></p>
+<p>What ImpactReview.list.units.informationUses holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kind</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsInterfaces">ImpactReviewListUnitsInterfaces</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsInterfaces</code></p>
+<p>What ImpactReview.list.units.interfaces holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>a</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>b</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>label</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsMembers">ImpactReviewListUnitsMembers</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsMembers</code></p>
+<p>What ImpactReview.list.units.members holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>memberId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ref</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>relation</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsPhysicalCompliance">ImpactReviewListUnitsPhysicalCompliance</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsPhysicalCompliance</code></p>
+<p>What ImpactReview.list.units.physical.compliance holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>codes</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>standards</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsPhysicalSize">ImpactReviewListUnitsPhysicalSize</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsPhysicalSize</code></p>
+<p>What ImpactReview.list.units.physical.size holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>d</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>h</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>w</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsPhysical">ImpactReviewListUnitsPhysical</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsPhysical</code></p>
+<p>What ImpactReview.list.units.physical holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>compliance</code></td><td><code>ImpactReviewListUnitsPhysicalCompliance</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>deliveryCriteria</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>functionalAttrs</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>material</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>performanceAttrs</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>shape</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>size</code></td><td><code>ImpactReviewListUnitsPhysicalSize</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsProcurement">ImpactReviewListUnitsProcurement</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsProcurement</code></p>
+<p>What ImpactReview.list.units.procurement holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>method</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>setName</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsProduction">ImpactReviewListUnitsProduction</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsProduction</code></p>
+<p>What ImpactReview.list.units.production holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>environment</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>method</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsResourcesAvailable">ImpactReviewListUnitsResourcesAvailable</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsResourcesAvailable</code></p>
+<p>What ImpactReview.list.units.resources.available holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>assignedActors</code></td><td><code>string</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>deployedMethods</code></td><td><code>string</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-method">Defined Method</a></td></tr>
+<tr><td><code>teamFormed</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsResourcesNeeded">ImpactReviewListUnitsResourcesNeeded</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsResourcesNeeded</code></p>
+<p>What ImpactReview.list.units.resources.needed holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>humanActors</code></td><td><code>string</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>machineActors</code></td><td><code>string</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>methods</code></td><td><code>string</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-method">Defined Method</a></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsResources">ImpactReviewListUnitsResources</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsResources</code></p>
+<p>What ImpactReview.list.units.resources holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>available</code></td><td><code>ImpactReviewListUnitsResourcesAvailable</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/resources-and-methods-couple">Resources and Methods Couple</a></td></tr>
+<tr><td><code>needed</code></td><td><code>ImpactReviewListUnitsResourcesNeeded</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/resources-and-methods-couple">Resources and Methods Couple</a></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsReuse">ImpactReviewListUnitsReuse</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsReuse</code></p>
+<p>What ImpactReview.list.units.reuse holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<h2 id="ImpactReviewListUnitsScaleHistory">ImpactReviewListUnitsScaleHistory</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsScaleHistory</code></p>
+<p>What ImpactReview.list.units.scaleHistory holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>at</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scale</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnitsSupplementaryRoles">ImpactReviewListUnitsSupplementaryRoles</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnitsSupplementaryRoles</code></p>
+<p>What ImpactReview.list.units.supplementaryRoles holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>partyEntityId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>role</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>uniclassRo</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/uniclass">Uniclass</a></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewListUnits">ImpactReviewListUnits</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewListUnits</code></p>
+<p>What ImpactReview.list.units holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>activeMilestone</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>actors</code></td><td><code>ImpactReviewListUnitsActors</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>actualDigital</code></td><td><code>ImpactReviewListUnitsActualDigital</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/digital-asset">Digital Asset</a></td></tr>
+<tr><td><code>actualPhysical</code></td><td><code>ImpactReviewListUnitsActualPhysical</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/physical-asset">Physical Asset</a></td></tr>
+<tr><td><code>classificationCode</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/classification-system">Classification System</a></td></tr>
+<tr><td><code>dfd</code></td><td><code>ImpactReviewListUnitsDfd</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>id</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>informationUses</code></td><td><code>ImpactReviewListUnitsInformationUses</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/information-use">Information Use</a></td></tr>
+<tr><td><code>interfaces</code></td><td><code>ImpactReviewListUnitsInterfaces</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>members</code></td><td><code>ImpactReviewListUnitsMembers</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ownCycle</code></td><td><code>boolean</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/information-cycle">Information Cycle</a></td></tr>
+<tr><td><code>physical</code></td><td><code>ImpactReviewListUnitsPhysical</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/expected-physical-deliverable">Expected Physical Deliverable</a></td></tr>
+<tr><td><code>procurement</code></td><td><code>ImpactReviewListUnitsProcurement</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/procurement">Procurement</a></td></tr>
+<tr><td><code>production</code></td><td><code>ImpactReviewListUnitsProduction</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>purposes</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-purpose">Defined Purpose</a></td></tr>
+<tr><td><code>reachedMilestones</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>resources</code></td><td><code>ImpactReviewListUnitsResources</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/defined-resources-and-methods">Defined Resources and Methods</a></td></tr>
+<tr><td><code>reuse</code></td><td><code>ImpactReviewListUnitsReuse</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/re-use">Re-Use</a></td></tr>
+<tr><td><code>sampleKey</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scale</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+<tr><td><code>scaleHistory</code></td><td><code>ImpactReviewListUnitsScaleHistory</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+<tr><td><code>status</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>supplementaryRoles</code></td><td><code>ImpactReviewListUnitsSupplementaryRoles</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ImpactReviewList">ImpactReviewList</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ImpactReviewList</code></p>
+<p>What ImpactReview.list holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>records</code></td><td><code>ImpactReviewListRecords</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>units</code></td><td><code>ImpactReviewListUnits</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActBasisRecords">ChangeControlActBasisRecords</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisRecords</code></p>
+<p>What ChangeControlAct.basis.records holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>record</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActBasisUnitsActors">ChangeControlActBasisUnitsActors</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsActors</code></p>
+<p>What ChangeControlAct.basis.units.actors holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>supplyEntities</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/supply-entity">Supply Entity</a></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActBasisUnitsActualDigital">ChangeControlActBasisUnitsActualDigital</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsActualDigital</code></p>
+<p>What ChangeControlAct.basis.units.actualDigital holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>deliverables</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActBasisUnitsActualPhysical">ChangeControlActBasisUnitsActualPhysical</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsActualPhysical</code></p>
+<p>What ChangeControlAct.basis.units.actualPhysical holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<h2 id="ChangeControlActBasisUnitsDfd">ChangeControlActBasisUnitsDfd</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsDfd</code></p>
+<p>What ChangeControlAct.basis.units.dfd holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>disassembly</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reuse</code></td><td><code>boolean</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/re-use">Re-Use</a></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActBasisUnitsMembers">ChangeControlActBasisUnitsMembers</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsMembers</code></p>
+<p>What ChangeControlAct.basis.units.members holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>memberId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ref</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>relation</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActBasisUnitsPhysicalCompliance">ChangeControlActBasisUnitsPhysicalCompliance</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsPhysicalCompliance</code></p>
+<p>What ChangeControlAct.basis.units.physical.compliance holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>codes</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>standards</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActBasisUnitsPhysicalSize">ChangeControlActBasisUnitsPhysicalSize</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsPhysicalSize</code></p>
+<p>What ChangeControlAct.basis.units.physical.size holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<h2 id="ChangeControlActBasisUnitsPhysical">ChangeControlActBasisUnitsPhysical</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsPhysical</code></p>
+<p>What ChangeControlAct.basis.units.physical holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>compliance</code></td><td><code>ChangeControlActBasisUnitsPhysicalCompliance</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>deliveryCriteria</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>functionalAttrs</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>performanceAttrs</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>shape</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>size</code></td><td><code>ChangeControlActBasisUnitsPhysicalSize</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActBasisUnitsProcurement">ChangeControlActBasisUnitsProcurement</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsProcurement</code></p>
+<p>What ChangeControlAct.basis.units.procurement holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<h2 id="ChangeControlActBasisUnitsProduction">ChangeControlActBasisUnitsProduction</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsProduction</code></p>
+<p>What ChangeControlAct.basis.units.production holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<h2 id="ChangeControlActBasisUnitsResourcesAvailable">ChangeControlActBasisUnitsResourcesAvailable</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsResourcesAvailable</code></p>
+<p>What ChangeControlAct.basis.units.resources.available holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>assignedActors</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>deployedMethods</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-method">Defined Method</a></td></tr>
+<tr><td><code>teamFormed</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActBasisUnitsResourcesNeeded">ChangeControlActBasisUnitsResourcesNeeded</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsResourcesNeeded</code></p>
+<p>What ChangeControlAct.basis.units.resources.needed holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>humanActors</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>machineActors</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>methods</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-method">Defined Method</a></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActBasisUnitsResources">ChangeControlActBasisUnitsResources</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsResources</code></p>
+<p>What ChangeControlAct.basis.units.resources holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>available</code></td><td><code>ChangeControlActBasisUnitsResourcesAvailable</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/resources-and-methods-couple">Resources and Methods Couple</a></td></tr>
+<tr><td><code>needed</code></td><td><code>ChangeControlActBasisUnitsResourcesNeeded</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/resources-and-methods-couple">Resources and Methods Couple</a></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActBasisUnitsReuse">ChangeControlActBasisUnitsReuse</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsReuse</code></p>
+<p>What ChangeControlAct.basis.units.reuse holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<h2 id="ChangeControlActBasisUnitsScaleHistory">ChangeControlActBasisUnitsScaleHistory</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnitsScaleHistory</code></p>
+<p>What ChangeControlAct.basis.units.scaleHistory holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>at</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scale</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActBasisUnits">ChangeControlActBasisUnits</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasisUnits</code></p>
+<p>What ChangeControlAct.basis.units holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>activeMilestone</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>actors</code></td><td><code>ChangeControlActBasisUnitsActors</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>actualDigital</code></td><td><code>ChangeControlActBasisUnitsActualDigital</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/digital-asset">Digital Asset</a></td></tr>
+<tr><td><code>actualPhysical</code></td><td><code>ChangeControlActBasisUnitsActualPhysical</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/physical-asset">Physical Asset</a></td></tr>
+<tr><td><code>dfd</code></td><td><code>ChangeControlActBasisUnitsDfd</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>id</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>informationUses</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/information-use">Information Use</a></td></tr>
+<tr><td><code>interfaces</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>members</code></td><td><code>ChangeControlActBasisUnitsMembers</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ownCycle</code></td><td><code>boolean</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/information-cycle">Information Cycle</a></td></tr>
+<tr><td><code>physical</code></td><td><code>ChangeControlActBasisUnitsPhysical</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/expected-physical-deliverable">Expected Physical Deliverable</a></td></tr>
+<tr><td><code>procurement</code></td><td><code>ChangeControlActBasisUnitsProcurement</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/procurement">Procurement</a></td></tr>
+<tr><td><code>production</code></td><td><code>ChangeControlActBasisUnitsProduction</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>purposes</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-purpose">Defined Purpose</a></td></tr>
+<tr><td><code>reachedMilestones</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>resources</code></td><td><code>ChangeControlActBasisUnitsResources</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/defined-resources-and-methods">Defined Resources and Methods</a></td></tr>
+<tr><td><code>reuse</code></td><td><code>ChangeControlActBasisUnitsReuse</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/re-use">Re-Use</a></td></tr>
+<tr><td><code>scale</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+<tr><td><code>scaleHistory</code></td><td><code>ChangeControlActBasisUnitsScaleHistory</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+<tr><td><code>status</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActBasis">ChangeControlActBasis</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActBasis</code></p>
+<p>What ChangeControlAct.basis holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>records</code></td><td><code>ChangeControlActBasisRecords</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>units</code></td><td><code>ChangeControlActBasisUnits</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListRecords">ChangeControlActListRecords</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListRecords</code></p>
+<p>What ChangeControlAct.list.records holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>record</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsActors">ChangeControlActListUnitsActors</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsActors</code></p>
+<p>What ChangeControlAct.list.units.actors holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>supplyEntities</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/supply-entity">Supply Entity</a></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsActualDigital">ChangeControlActListUnitsActualDigital</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsActualDigital</code></p>
+<p>What ChangeControlAct.list.units.actualDigital holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>deliverables</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsActualPhysical">ChangeControlActListUnitsActualPhysical</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsActualPhysical</code></p>
+<p>What ChangeControlAct.list.units.actualPhysical holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>condition</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>installedDate</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>serialNumber</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>supplier</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/supplier">Supplier</a></td></tr>
+<tr><td><code>warranty</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsDfd">ChangeControlActListUnitsDfd</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsDfd</code></p>
+<p>What ChangeControlAct.list.units.dfd holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>disassembly</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reuse</code></td><td><code>boolean</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/re-use">Re-Use</a></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsInformationUses">ChangeControlActListUnitsInformationUses</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsInformationUses</code></p>
+<p>What ChangeControlAct.list.units.informationUses holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kind</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsInterfaces">ChangeControlActListUnitsInterfaces</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsInterfaces</code></p>
+<p>What ChangeControlAct.list.units.interfaces holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>a</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>b</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>label</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsMembers">ChangeControlActListUnitsMembers</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsMembers</code></p>
+<p>What ChangeControlAct.list.units.members holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>memberId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ref</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>relation</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsPhysicalCompliance">ChangeControlActListUnitsPhysicalCompliance</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsPhysicalCompliance</code></p>
+<p>What ChangeControlAct.list.units.physical.compliance holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>codes</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>standards</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsPhysicalSize">ChangeControlActListUnitsPhysicalSize</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsPhysicalSize</code></p>
+<p>What ChangeControlAct.list.units.physical.size holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>d</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>h</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>w</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsPhysical">ChangeControlActListUnitsPhysical</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsPhysical</code></p>
+<p>What ChangeControlAct.list.units.physical holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>compliance</code></td><td><code>ChangeControlActListUnitsPhysicalCompliance</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>deliveryCriteria</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>functionalAttrs</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>material</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>performanceAttrs</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>shape</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>size</code></td><td><code>ChangeControlActListUnitsPhysicalSize</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsProcurement">ChangeControlActListUnitsProcurement</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsProcurement</code></p>
+<p>What ChangeControlAct.list.units.procurement holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>method</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>setName</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsProduction">ChangeControlActListUnitsProduction</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsProduction</code></p>
+<p>What ChangeControlAct.list.units.production holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>environment</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>method</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsResourcesAvailable">ChangeControlActListUnitsResourcesAvailable</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsResourcesAvailable</code></p>
+<p>What ChangeControlAct.list.units.resources.available holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>assignedActors</code></td><td><code>string</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>deployedMethods</code></td><td><code>string</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-method">Defined Method</a></td></tr>
+<tr><td><code>teamFormed</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsResourcesNeeded">ChangeControlActListUnitsResourcesNeeded</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsResourcesNeeded</code></p>
+<p>What ChangeControlAct.list.units.resources.needed holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>humanActors</code></td><td><code>string</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>machineActors</code></td><td><code>string</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>methods</code></td><td><code>string</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-method">Defined Method</a></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsResources">ChangeControlActListUnitsResources</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsResources</code></p>
+<p>What ChangeControlAct.list.units.resources holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>available</code></td><td><code>ChangeControlActListUnitsResourcesAvailable</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/resources-and-methods-couple">Resources and Methods Couple</a></td></tr>
+<tr><td><code>needed</code></td><td><code>ChangeControlActListUnitsResourcesNeeded</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/resources-and-methods-couple">Resources and Methods Couple</a></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsReuse">ChangeControlActListUnitsReuse</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsReuse</code></p>
+<p>What ChangeControlAct.list.units.reuse holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<h2 id="ChangeControlActListUnitsScaleHistory">ChangeControlActListUnitsScaleHistory</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsScaleHistory</code></p>
+<p>What ChangeControlAct.list.units.scaleHistory holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>at</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scale</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnitsSupplementaryRoles">ChangeControlActListUnitsSupplementaryRoles</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnitsSupplementaryRoles</code></p>
+<p>What ChangeControlAct.list.units.supplementaryRoles holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>partyEntityId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>role</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>uniclassRo</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/uniclass">Uniclass</a></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActListUnits">ChangeControlActListUnits</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActListUnits</code></p>
+<p>What ChangeControlAct.list.units holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>activeMilestone</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>actors</code></td><td><code>ChangeControlActListUnitsActors</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>actualDigital</code></td><td><code>ChangeControlActListUnitsActualDigital</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/digital-asset">Digital Asset</a></td></tr>
+<tr><td><code>actualPhysical</code></td><td><code>ChangeControlActListUnitsActualPhysical</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/physical-asset">Physical Asset</a></td></tr>
+<tr><td><code>classificationCode</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/classification-system">Classification System</a></td></tr>
+<tr><td><code>dfd</code></td><td><code>ChangeControlActListUnitsDfd</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>id</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>informationUses</code></td><td><code>ChangeControlActListUnitsInformationUses</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/information-use">Information Use</a></td></tr>
+<tr><td><code>interfaces</code></td><td><code>ChangeControlActListUnitsInterfaces</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>members</code></td><td><code>ChangeControlActListUnitsMembers</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ownCycle</code></td><td><code>boolean</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/information-cycle">Information Cycle</a></td></tr>
+<tr><td><code>physical</code></td><td><code>ChangeControlActListUnitsPhysical</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/expected-physical-deliverable">Expected Physical Deliverable</a></td></tr>
+<tr><td><code>procurement</code></td><td><code>ChangeControlActListUnitsProcurement</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/procurement">Procurement</a></td></tr>
+<tr><td><code>production</code></td><td><code>ChangeControlActListUnitsProduction</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>purposes</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/defined-purpose">Defined Purpose</a></td></tr>
+<tr><td><code>reachedMilestones</code></td><td><code>Anything</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>resources</code></td><td><code>ChangeControlActListUnitsResources</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/defined-resources-and-methods">Defined Resources and Methods</a></td></tr>
+<tr><td><code>reuse</code></td><td><code>ChangeControlActListUnitsReuse</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/re-use">Re-Use</a></td></tr>
+<tr><td><code>sampleKey</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scale</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+<tr><td><code>scaleHistory</code></td><td><code>ChangeControlActListUnitsScaleHistory</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/asset-scale">Asset Scale</a></td></tr>
+<tr><td><code>status</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>supplementaryRoles</code></td><td><code>ChangeControlActListUnitsSupplementaryRoles</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ChangeControlActList">ChangeControlActList</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/change/ChangeControlActList</code></p>
+<p>What ChangeControlAct.list holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>records</code></td><td><code>ChangeControlActListRecords</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>units</code></td><td><code>ChangeControlActListUnits</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+</tbody></table></div>
+<h2>Value lists</h2>
+<h3 id="ConfigurationBaselineStateValues">ConfigurationBaselineStateValues</h3>
+<p><code>accepted</code></p>
+<h3 id="AssetChangeStateValues">AssetChangeStateValues</h3>
+<p><code>open</code></p>
+<h3 id="ImpactReviewImpactRulesValues">ImpactReviewImpactRulesValues</h3>
+<p><code>1.1.0</code>, <code>1.2.0</code>, <code>1.3.0</code></p>
+</main></body></html>

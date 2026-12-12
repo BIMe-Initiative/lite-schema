@@ -1,0 +1,81 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.1.0",
+ "status": "draft",
+ "id": "LITE-S-EXAMPLE-CHECKS-1",
+ "revision": "A",
+ "title": "Checks: Product Declaration DC-0001 and the records it points at (synthetic)",
+ "kind": "view",
+ "issuedBy": "synthetic-project-specifier",
+ "issuedOn": "2026-09-23T01:00:00.000Z",
+ "asOf": "2026-09-23T01:00:00.000Z",
+ "issuedFrom": {
+  "id": "76830cbb-c3d6-400d-8bc6-fa52095c2703",
+  "name": "worked-evidence-window (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "synthetic-installation-recorder"
+  }
+ ],
+ "actors": [
+  {
+   "id": "synthetic-project-specifier",
+   "code": "PT-0001",
+   "name": "Synthetic project specifier",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "synthetic-installation-recorder",
+   "code": "PT-0002",
+   "name": "Synthetic installation recorder",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "f7c48452-9b81-4c36-8105-a8e95e854f67",
+   "code": "DC-0001",
+   "kind": "checks:ProductDeclaration",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "title": "Synthetic door-type declaration",
+    "issuer": "Fictional Test House 07",
+    "issuerRole": "test-house",
+    "sourceReference": "https://example.org/synthetic/declaration-v1.html",
+    "documentVersion": "SYN-DC-07 v1",
+    "productTypeIdentifier": "SYN-D60-A",
+    "testedConfiguration": "Synthetic arrangement A: declared complete assembly with matching surround. No physical installation instructions are provided.",
+    "observedState": "current",
+    "observedBy": "PT-0001",
+    "observedAt": "2026-09-23T01:00:00.000Z",
+    "authorityBasis": "Fictional primary issuer for this test only.",
+    "observationEvidence": "Synthetic source v1 says current at observation.",
+    "validUntil": "2027-01-01T00:00:00.000Z"
+   }
+  },
+  {
+   "revisionId": "9c6da355-6810-4f98-8f3e-dddee528246c",
+   "code": "PT-0001",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "name": "Synthetic project specifier",
+    "kind": "individual",
+    "entityRole": "Demand Entity",
+    "retired": false
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 1, published 12 December 2026."
+  }
+ ]
+}

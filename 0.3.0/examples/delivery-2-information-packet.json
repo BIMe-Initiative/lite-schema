@@ -1,0 +1,92 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.3.0",
+ "status": "draft",
+ "id": "LITE-S-EXAMPLE-DELIVERY-2",
+ "revision": "A",
+ "title": "Delivery: Information Packet IP-0002 and the records it points at (synthetic)",
+ "kind": "view",
+ "issuedBy": "larkspur-homes",
+ "issuedOn": "2026-10-30T09:00:00.000Z",
+ "asOf": "2026-10-30T09:00:00.000Z",
+ "issuedFrom": {
+  "id": "1a7c5b0e-0000-4000-8000-000000000001",
+  "name": "Larkspur Court (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "pellow-vance-architects"
+  }
+ ],
+ "actors": [
+  {
+   "id": "larkspur-homes",
+   "code": "PT-0001",
+   "name": "Larkspur Homes (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "pellow-vance-architects",
+   "code": "PT-0003",
+   "name": "Pellow Vance Architects (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "brantwell-construction",
+   "code": "PT-0005",
+   "name": "Brantwell Construction (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000071",
+   "code": "IP-0002",
+   "kind": "delivery:InformationPacket",
+   "rev": 1,
+   "at": "2026-10-30T09:00:00.000Z",
+   "body": {
+    "assetUnit": "1a7c5b0e-0000-4000-9000-000000000005",
+    "milestone": 6,
+    "identification": "SYN-LC-HANDOVER-WALL",
+    "version": "1",
+    "kind": "document",
+    "codingProfile": "Larkspur Court document numbering (synthetic)",
+    "responsibleParty": "PT-0005",
+    "contributions": [],
+    "evidence": []
+   },
+   "extensions": [
+    {
+     "key": "lite-p:record",
+     "value": {
+      "retired": false
+     }
+    }
+   ]
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000005",
+   "code": "PT-0005",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Brantwell Construction (synthetic)",
+    "kind": "organisation",
+    "entityRole": "Supply Entity",
+    "retired": false
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026."
+  }
+ ]
+}

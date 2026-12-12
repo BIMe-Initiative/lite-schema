@@ -1,0 +1,768 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/bimei/lite-s/0.2.0/delivery.schema.json",
+ "$comment": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026. Generated from lite_s_delivery 0.2.0. Do not edit. Status: draft below 1.0; may break. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), © 2026 ChangeAgents AEC Pty Ltd. Address: Classes: https://w3id.org/bimei/lite-s/<module>/<name>, with no version; a field has no address of its own. Files: https://w3id.org/bimei/lite-s/<version>/<file>.",
+ "title": "LITE Schema Delivery module 0.2.0",
+ "description": "The record kinds of the Delivery module. A record of a loosened kind (InformationDeliverable, InformationPacket, GateSubmission, EvidenceReference) travels as a statement another tool can make in its own terms, with LITE's own fields, where it has any, beside it in the revision's extension lite-p:record.",
+ "$defs": {
+  "RecordCode": {
+   "type": "string",
+   "pattern": "^[A-Z]{2,3}-[0-9]{1,8}$",
+   "description": "A record's code inside the workspace that minted it, such as RQ-0001. Unique only inside that workspace, so it is never cited without the workspace."
+  },
+  "Guid": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+   "description": "An identifier that survives copying, import, merge and exchange."
+  },
+  "AssetUnitReference": {
+   "type": "string",
+   "description": "An Asset Unit, by its identifier. Every statement field that names only an Asset Unit takes this one type, and one that may name a record or an Asset Unit takes RecordOrAssetUnitReference. A Trace link's Asset Unit end gives the unit's lasting identifier, the one that survives a copy, and only for a unit the package carries. Any other field still gives the issuing workspace's own unit identifier, and it is not checked for being carried."
+  },
+  "ReadingId": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$",
+   "description": "The id of one reading of a received file, minted once by the session that made the reading. A check receipt is kept under it, so it is a token of letters, digits, hyphens and underscores that a store's key can hold."
+  },
+  "Fingerprint": {
+   "type": "string",
+   "pattern": "^sha256-[0-9a-f]{64}$",
+   "description": "The sha-256 of exactly the bytes of one file, written as sha256- and 64 lower-case hexadecimal digits. A package never holds its own fingerprint: the receiver records it. A record carries no fingerprint of its own below 1.0."
+  },
+  "CheckReceiptState": {
+   "type": "string",
+   "enum": [
+    "kept",
+    "unconfirmed",
+    "notKept"
+   ],
+   "description": "What is known of whether a reading's check receipt was kept."
+  },
+  "CheckReceiptNotKeptReason": {
+   "type": "string",
+   "enum": [
+    "storeOff",
+    "notPermitted",
+    "refused",
+    "rateLimited",
+    "notDurable",
+    "storeUnavailable",
+    "tooLarge",
+    "notWritten"
+   ],
+   "description": "Why a reading's check receipt was not kept."
+  },
+  "InformationDeliverableKindValues": {
+   "type": "string",
+   "enum": [
+    "dataset",
+    "document",
+    "message",
+    "model",
+    "package"
+   ],
+   "description": "The values of InformationDeliverable.kind, in the application's own words."
+  },
+  "InformationDeliverableAcceptanceStatusValues": {
+   "type": "string",
+   "enum": [
+    "accepted",
+    "issued",
+    "received",
+    "rejected",
+    "withdrawn"
+   ],
+   "description": "The values of InformationDeliverable.acceptanceStatus, in the application's own words."
+  },
+  "InformationPacketKindValues": {
+   "type": "string",
+   "enum": [
+    "dataset",
+    "document",
+    "model"
+   ],
+   "description": "The values of InformationPacket.kind, in the application's own words."
+  },
+  "GateSubmissionStateValues": {
+   "type": "string",
+   "enum": [
+    "live"
+   ],
+   "description": "The values of GateSubmission.state, in the application's own words."
+  },
+  "EvidenceReferenceVisibilityValues": {
+   "type": "string",
+   "enum": [
+    "external-only",
+    "project",
+    "restricted"
+   ],
+   "description": "The values of EvidenceReference.visibility, in the application's own words."
+  },
+  "RevisionReference": {
+   "type": "object",
+   "description": "A reference that names one exact revision of a record, so what was relied on cannot drift.",
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/RecordCode"
+    },
+    "revisionId": {
+     "$ref": "#/$defs/Guid"
+    },
+    "workspace": {
+     "$ref": "#/$defs/Guid",
+     "description": "The workspace that minted the code, where it is not the package's own."
+    }
+   },
+   "required": [
+    "code",
+    "revisionId"
+   ],
+   "additionalProperties": false
+  },
+  "CheckReceiptReference": {
+   "type": "object",
+   "description": "Names one check receipt from outside it: the project and the reading that find it, what is known of whether it was kept, and the day this was recorded. It holds no part of the receipt, and says nothing of what the check found.",
+   "properties": {
+    "project": {
+     "type": "string",
+     "pattern": "^[^/\\s]+$",
+     "description": "The project whose packet store keeps, or was asked to keep, the receipt."
+    },
+    "id": {
+     "$ref": "#/$defs/ReadingId",
+     "description": "The reading's id. With the project, it finds the receipt whatever the state."
+    },
+    "state": {
+     "$ref": "#/$defs/CheckReceiptState",
+     "description": "What is known of whether the receipt was kept."
+    },
+    "fingerprint": {
+     "$ref": "#/$defs/Fingerprint",
+     "description": "The fingerprint of the kept receipt's canonical form. Only on a receipt that was kept."
+    },
+    "reason": {
+     "$ref": "#/$defs/CheckReceiptNotKeptReason",
+     "description": "Why the receipt was not kept. Only on one that was not."
+    },
+    "recordedOn": {
+     "type": "string",
+     "format": "date",
+     "description": "The day this was recorded."
+    }
+   },
+   "required": [
+    "project",
+    "id",
+    "state",
+    "recordedOn"
+   ],
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "description": "A kept receipt is named with its fingerprint, and no reason.",
+     "if": {
+      "properties": {
+       "state": {
+        "const": "kept"
+       }
+      },
+      "required": [
+       "state"
+      ]
+     },
+     "then": {
+      "required": [
+       "fingerprint"
+      ],
+      "properties": {
+       "project": {},
+       "id": {},
+       "state": {},
+       "fingerprint": {},
+       "recordedOn": {}
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "description": "Whether an unconfirmed receipt was kept is not known: it carries neither a fingerprint nor a reason.",
+     "if": {
+      "properties": {
+       "state": {
+        "const": "unconfirmed"
+       }
+      },
+      "required": [
+       "state"
+      ]
+     },
+     "then": {
+      "properties": {
+       "project": {},
+       "id": {},
+       "state": {},
+       "recordedOn": {}
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "description": "A receipt not kept says why, and has no fingerprint.",
+     "if": {
+      "properties": {
+       "state": {
+        "const": "notKept"
+       }
+      },
+      "required": [
+       "state"
+      ]
+     },
+     "then": {
+      "required": [
+       "reason"
+      ],
+      "properties": {
+       "project": {},
+       "id": {},
+       "state": {},
+       "reason": {},
+       "recordedOn": {}
+      },
+      "additionalProperties": false
+     }
+    }
+   ]
+  },
+  "InformationDeliverable": {
+   "type": "object",
+   "description": "The information actually handed over against what was asked for, such as a model, document or dataset.",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "What the deliverable is called, which is what a person looks for where it is kept."
+    },
+    "kind": {
+     "$ref": "#/$defs/InformationDeliverableKindValues",
+     "description": "What the deliverable is."
+    },
+    "format": {
+     "type": "string",
+     "description": "Its format or schema."
+    },
+    "revision": {
+     "type": "string",
+     "description": "The deliverable's own revision, as the place it is kept names it."
+    },
+    "milestone": {
+     "type": "number",
+     "description": "The number, 1 to 8, of the Information Milestone it was handed over at."
+    },
+    "issuedBy": {
+     "type": "string",
+     "description": "The Party who issued it, by its code."
+    },
+    "issuedTo": {
+     "type": "string",
+     "description": "The Party it was issued to, by its code."
+    },
+    "cdeReference": {
+     "type": "string",
+     "description": "Where the deliverable is kept in a common data environment, as a reference in words. The file stays there; the record holds no bytes of it."
+    },
+    "note": {
+     "type": "string",
+     "description": "A note written beside the deliverable."
+    },
+    "acceptanceStatus": {
+     "$ref": "#/$defs/InformationDeliverableAcceptanceStatusValues",
+     "description": "Where the deliverable stands with the side it went to. Accepting it says that side took it, and nothing about whether what was asked for was met."
+    },
+    "agreement": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Information agreement it was handed over against, at the exact revision agreed, where it was scheduled."
+    }
+   },
+   "required": [
+    "name"
+   ],
+   "additionalProperties": false
+  },
+  "InformationPacket": {
+   "type": "object",
+   "description": "The workspace's record of one thing exchanged: its name, version, kind, and what the sending system said about it.",
+   "properties": {
+    "assetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "The Asset Unit the exchange is about."
+    },
+    "milestone": {
+     "type": "number",
+     "description": "The number, 1 to 8, of the Information Milestone the exchange belongs to."
+    },
+    "identification": {
+     "type": "string",
+     "description": "The packet's own number, what the exchange is called outside LITE."
+    },
+    "version": {
+     "type": "string",
+     "description": "The packet's version, as the scheme that numbers it states it."
+    },
+    "kind": {
+     "$ref": "#/$defs/InformationPacketKindValues",
+     "description": "What the packet holds."
+    },
+    "codingProfile": {
+     "type": "string",
+     "description": "The coding convention its number is written under. A number with no stated convention is a string, not an identifier."
+    },
+    "carriedState": {
+     "$ref": "#/$defs/InformationPacketCarriedState",
+     "description": "The state the common data environment gives the packet, in its own words, with who stated it and when. The common data environment wins on any disagreement."
+    },
+    "carriedSuitability": {
+     "$ref": "#/$defs/InformationPacketCarriedSuitability",
+     "description": "The suitability the common data environment gives the packet, in its own words, with who stated it and when."
+    },
+    "container": {
+     "$ref": "#/$defs/InformationPacketContainer",
+     "description": "The common data environment's own reference for the container that holds the packet, its revision, which environment states them and when. The packet's file stays there."
+    },
+    "responsibleParty": {
+     "type": "string",
+     "description": "The Party responsible for the packet, by its code."
+    },
+    "contributions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/InformationPacketContributions"
+     },
+     "description": "The Information Actions that produced or changed the packet, each by its code with what it did."
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "The Evidence References the packet cites, by their codes."
+    },
+    "note": {
+     "type": "string",
+     "description": "A note written beside the packet."
+    },
+    "sentFor": {
+     "$ref": "#/$defs/InformationPacketSentFor",
+     "description": "What its sender sent it for, for acceptance or for information, with who stated it and when. A packet sent for information stands at no gate."
+    },
+    "holds": {
+     "$ref": "#/$defs/InformationPacketHolds",
+     "description": "What it holds, as a BIM Dictionary term's address and the release it is read at, with who stated it and when."
+    },
+    "checkReceipt": {
+     "$ref": "#/$defs/CheckReceiptReference",
+     "description": "The check receipt of the one reading made of the packet's file when it was received, by the core's pointer: kept, unconfirmed or not kept. Only on a packet whose file was read as an exchange file, and written once."
+    },
+    "citedWork": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/InformationPacketCitedWork"
+     },
+     "description": "The work the packet cites, each by five parts its sender states (the Asset Unit, the workspace, the Edition, the Document export and its fingerprint), and what the receiver found when it compared them with its own records."
+    }
+   },
+   "required": [
+    "assetUnit",
+    "identification",
+    "version",
+    "codingProfile"
+   ],
+   "additionalProperties": false
+  },
+  "GateSubmission": {
+   "type": "object",
+   "description": "An exchange standing at a gate, waiting for somebody to say yes or no to it.",
+   "properties": {
+    "assetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "The Asset Unit at whose gate the packets are held."
+    },
+    "milestone": {
+     "type": "number",
+     "description": "The number, 1 to 8, of the Information Milestone at whose gate they are held."
+    },
+    "packets": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "The Information Packets held, by their codes, each once. At least one."
+    },
+    "receivedOn": {
+     "type": "string",
+     "anyOf": [
+      {
+       "format": "date"
+      },
+      {
+       "format": "date-time"
+      }
+     ],
+     "description": "When the exchange was received, at whatever precision the receiving system gives."
+    },
+    "via": {
+     "type": "string",
+     "description": "How the exchange arrived, such as a file drop, a connector or by hand."
+    },
+    "receivedFrom": {
+     "type": "string",
+     "description": "The Party it was received from, by its code."
+    },
+    "gateVerdict": {
+     "type": "string",
+     "description": "The Information Gate verdict that answers it, by its code, once a person has opened the gate. One verdict answers one submission."
+    },
+    "note": {
+     "type": "string",
+     "description": "A note written beside the submission."
+    },
+    "state": {
+     "$ref": "#/$defs/GateSubmissionStateValues",
+     "description": "Where the submission stands."
+    }
+   },
+   "required": [
+    "assetUnit",
+    "packets",
+    "receivedOn",
+    "via"
+   ],
+   "additionalProperties": false
+  },
+  "EvidenceReference": {
+   "type": "object",
+   "description": "A pointer to evidence cited by a result: which file or record, where it lives, and its fingerprint if recorded.",
+   "properties": {
+    "identifier": {
+     "type": "string",
+     "description": "What the evidence is called where it is kept: a file name, a document number or a record identifier."
+    },
+    "store": {
+     "type": "string",
+     "description": "Where the evidence is kept, such as a common data environment, a library or another system, in words a receiver can act on."
+    },
+    "version": {
+     "type": "string",
+     "description": "Which version of the evidence is cited, as the place it is kept names it."
+    },
+    "checksum": {
+     "type": "string",
+     "description": "A fingerprint of the evidence's bytes, where one was recorded, so a receiver can tell the same file."
+    },
+    "capturedBy": {
+     "type": "string",
+     "description": "The Party who recorded the reference, by its code."
+    },
+    "confirmedBy": {
+     "type": "string",
+     "description": "The Party who confirmed the reference points at the right evidence, by its code, where anybody did."
+    },
+    "visibility": {
+     "$ref": "#/$defs/EvidenceReferenceVisibilityValues",
+     "description": "Who can see the cited evidence, as chosen by the person who cites it. A citation a reader cannot open is a different thing from one they have not opened."
+    },
+    "note": {
+     "type": "string",
+     "description": "A note written beside the reference, such as what the evidence shows."
+    },
+    "validity": {
+     "$ref": "#/$defs/EvidenceReferenceValidity",
+     "description": "The period the evidence states it holds, as the document states it: a from and an until, each a year, a year and month or a full date, either of which may be absent. It is the reading of the person who recorded the reference, not checked against the file."
+    },
+    "capture": {
+     "$ref": "#/$defs/EvidenceReferenceCapture",
+     "description": "How the evidence came to exist, as the person who recorded the reference states it: the capture method, the instrument, when it was captured (not when it was submitted), the spatial reference its positions and levels are expressed in, its measurement uncertainty, the instrument's calibration certificate, what it covers, and any time proof. Each part may be absent. It describes the evidence and does not vouch for it, and nothing in it is converted: two datums stay two."
+    }
+   },
+   "required": [
+    "identifier",
+    "store"
+   ],
+   "additionalProperties": false,
+   "anyOf": [
+    {
+     "required": [
+      "checksum"
+     ]
+    },
+    {
+     "required": [
+      "version"
+     ]
+    }
+   ]
+  },
+  "InformationPacketCarriedState": {
+   "type": "object",
+   "description": "What InformationPacket.carriedState holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "statedBy": {
+     "type": "string"
+    },
+    "statedOn": {
+     "type": "string"
+    },
+    "value": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "InformationPacketCarriedSuitability": {
+   "type": "object",
+   "description": "What InformationPacket.carriedSuitability holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "statedBy": {
+     "type": "string"
+    },
+    "statedOn": {
+     "type": "string"
+    },
+    "value": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "InformationPacketCitedWorkFound": {
+   "type": "object",
+   "description": "What InformationPacket.citedWork.found holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "checkedOn": {
+     "type": "string"
+    },
+    "failedOn": {
+     "type": "string"
+    },
+    "outcome": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "InformationPacketCitedWorkStated": {
+   "type": "object",
+   "description": "What InformationPacket.citedWork.stated holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "assetUnit": {
+     "$ref": "#/$defs/AssetUnitReference"
+    },
+    "documentExport": {
+     "type": "string"
+    },
+    "edition": {
+     "type": "string"
+    },
+    "fingerprint": {
+     "type": "string"
+    },
+    "workspace": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "InformationPacketCitedWork": {
+   "type": "object",
+   "description": "What InformationPacket.citedWork holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "found": {
+     "$ref": "#/$defs/InformationPacketCitedWorkFound"
+    },
+    "stated": {
+     "$ref": "#/$defs/InformationPacketCitedWorkStated"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "InformationPacketContainer": {
+   "type": "object",
+   "description": "What InformationPacket.container holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "reference": {
+     "type": "string"
+    },
+    "revision": {
+     "type": "string"
+    },
+    "statedBy": {
+     "type": "string"
+    },
+    "statedOn": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "InformationPacketContributions": {
+   "type": "object",
+   "description": "What InformationPacket.contributions holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "action": {
+     "type": "string"
+    },
+    "role": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "InformationPacketHolds": {
+   "type": "object",
+   "description": "What InformationPacket.holds holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "release": {
+     "type": "string"
+    },
+    "statedBy": {
+     "type": "string"
+    },
+    "statedOn": {
+     "type": "string"
+    },
+    "term": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "InformationPacketSentFor": {
+   "type": "object",
+   "description": "What InformationPacket.sentFor holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "statedBy": {
+     "type": "string"
+    },
+    "statedOn": {
+     "type": "string"
+    },
+    "value": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EvidenceReferenceCaptureSpatialReference": {
+   "type": "object",
+   "description": "What EvidenceReference.capture.spatialReference holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "horizontalCrs": {
+     "type": "string"
+    },
+    "units": {
+     "type": "string"
+    },
+    "verticalDatum": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EvidenceReferenceCaptureTimeProof": {
+   "type": "object",
+   "description": "What EvidenceReference.capture.timeProof holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "at": {
+     "type": "string"
+    },
+    "covers": {
+     "type": "string"
+    },
+    "issuer": {
+     "type": "string"
+    },
+    "scheme": {
+     "type": "string"
+    },
+    "value": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EvidenceReferenceCaptureUncertainty": {
+   "type": "object",
+   "description": "What EvidenceReference.capture.uncertainty holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "basis": {
+     "type": "string"
+    },
+    "unit": {
+     "type": "string"
+    },
+    "value": {
+     "type": "number"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EvidenceReferenceCapture": {
+   "type": "object",
+   "description": "What EvidenceReference.capture holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "calibrationReference": {
+     "type": "string"
+    },
+    "capturedAt": {
+     "type": "string"
+    },
+    "coverage": {
+     "type": "string"
+    },
+    "instrument": {
+     "type": "string"
+    },
+    "method": {
+     "type": "string"
+    },
+    "spatialReference": {
+     "$ref": "#/$defs/EvidenceReferenceCaptureSpatialReference"
+    },
+    "timeProof": {
+     "$ref": "#/$defs/EvidenceReferenceCaptureTimeProof"
+    },
+    "uncertainty": {
+     "$ref": "#/$defs/EvidenceReferenceCaptureUncertainty"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EvidenceReferenceValidity": {
+   "type": "object",
+   "description": "What EvidenceReference.validity holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "from": {
+     "type": "string"
+    },
+    "until": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ }
+}

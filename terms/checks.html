@@ -1,0 +1,283 @@
+<!doctype html>
+<!-- Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026. -->
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LITE Schema checks terms</title><style>:root{--bg:#fbfaf7;--fg:#1d2327;--muted:#59626a;--line:#d9d6cf;--accent:#1f5f73;--panel:#f1efe9}
+@media (prefers-color-scheme:dark){:root{--bg:#14181b;--fg:#e6e3dc;--muted:#a3abb2;--line:#2f363b;--accent:#7fc0d4;--panel:#1c2125}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:56rem;margin:0 auto;padding:2rem 1rem 4rem}a{color:var(--accent)}h1{font-size:1.9rem;margin:.2rem 0 1rem}h2{margin-top:2.2rem;font-size:1.25rem}
+h3{margin:1.8rem 0 .3rem;font-size:1.05rem}.draft{border:1px solid var(--line);background:var(--panel);padding:.7rem .9rem;border-radius:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.4rem .5rem;vertical-align:top}
+code{font-size:.9em;overflow-wrap:anywhere}ul{padding-left:1.2rem}.wrap{overflow-x:auto}
+tr:has(+tr.outside) td{border-bottom:0}tr.outside td{padding-top:0;font-size:.88rem;color:var(--muted)}td:first-child code{white-space:nowrap;overflow-wrap:normal}p.outside{font-size:.93rem;color:var(--muted)}</style></head>
+<body><main>
+<p class="muted"><a href="https://w3id.org/bimei/lite-s/">LITE Schema</a> · terms of the checks module · version 0.3.0</p>
+<h1>LITE Schema Checks module</h1>
+<p class="draft">Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026.</p>
+<p>The record kinds of the Checks module. A record of a loosened kind (ProductDeclaration, InstalledItemAssertion, ProductJoinReview, VerificationResult, EvidenceOpportunityReview, Finding, CorrectiveWork, FindingDecision) travels as a statement another tool can make in its own terms, with LITE's own fields, where it has any, beside it in the revision's extension lite-p:record.</p>
+<p>Where a class or field matches a term of the BIM Dictionary, the term is named beside it with how close the match is (exact, close or related) and links to the term's own address. The terms were read from the dictionary's release 2026.12.8. A product word is a LITE Schema word the dictionary has no entry for.</p>
+<p>Each class below has one address with no version, <code>https://w3id.org/bimei/lite-s/checks/&lt;name&gt;</code>. A field has no address of its own: it is listed in its class's table. What a field holds, where it has a description, and what each value of a list means are said in the LinkML file. The files of this version are <a href="https://w3id.org/bimei/lite-s/0.3.0/checks.linkml.yaml">checks.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.3.0/checks.schema.json">checks.schema.json</a>.</p>
+<h2 id="Anything">Anything</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/checks/Anything</code></p>
+<h2 id="ProductDeclaration">ProductDeclaration</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/checks/ProductDeclaration</code> · shown in the LITE platform as Product declaration</p>
+<p>A citation of a published product document, such as a manufacturer's or certifier's, with the state it was seen in.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>title</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuer</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuerRole</code></td><td><code>ProductDeclarationIssuerRoleValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>sourceReference</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>documentVersion</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>productTypeIdentifier</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>observedBy</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>authorityBasis</code></td><td><code>string</code></td><td>yes</td><td></td><td>related: <a href="https://w3id.org/bimei/term/authority">Authority</a></td></tr>
+<tr><td><code>observedState</code></td><td><code>ProductDeclarationObservedStateValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>testedConfiguration</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>observationEvidence</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>observedAt</code></td><td><code>datetime</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>validUntil</code></td><td><code>datetime</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="InstalledItemAssertion">InstalledItemAssertion</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/checks/InstalledItemAssertion</code> · shown in the LITE platform as Installed-item assertion</p>
+<p>A person's statement that the item installed in an asset is the declared product type it was specified as.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>requirement</code></td><td><code>RevisionReference</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>definition</code></td><td><code>RevisionReference</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>declaration</code></td><td><code>RevisionReference</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>assetUnit</code></td><td><code>AssetUnitReference</code></td><td>yes</td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>assertedBy</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>identityBasis</code></td><td><code>InstalledItemAssertionIdentityBasisValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>assertionReason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>identityEvidence</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>assertedAt</code></td><td><code>datetime</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>installation</code></td><td><code>InstalledItemAssertionInstallation</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ProductJoinReview">ProductJoinReview</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/checks/ProductJoinReview</code> · shown in the LITE platform as Product join review</p>
+<p>A reviewer's check of an installed-item statement, judging identity, currency and configuration separately.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>installedItemAssertion</code></td><td><code>RevisionReference</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reviewedBy</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>authorityBasis</code></td><td><code>string</code></td><td>yes</td><td></td><td>related: <a href="https://w3id.org/bimei/term/authority">Authority</a></td></tr>
+<tr><td><code>identifierResult</code></td><td><code>ProductJoinReviewIdentifierResultValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>currencyResult</code></td><td><code>ProductJoinReviewCurrencyResultValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>configurationResult</code></td><td><code>ProductJoinReviewConfigurationResultValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>configurationEquivalence</code></td><td><code>ProductJoinReviewConfigurationEquivalenceValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>identifierReason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>currencyReason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>configurationReason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reviewEvidence</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>limitations</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reviewedAt</code></td><td><code>datetime</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="VerificationResult">VerificationResult</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/checks/VerificationResult</code> · shown in the LITE platform as Verification Result</p>
+<p>What a check against a requirement found, recorded as a judgement under stated conditions.</p>
+<p class="dict">BIM Dictionary: related: <a href="https://w3id.org/bimei/term/verification-and-validation">Verification and Validation</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>requirement</code></td><td><code>RevisionReference</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>assuredPlan</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>plan</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>method</code></td><td><code>VerificationResultMethodValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>observed</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>verdict</code></td><td><code>VerificationResultVerdictValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>assertedAt</code></td><td><code>datetime</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>assertedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>decision</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>conditions</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>evidenceOpportunityReview</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>measurementAction</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/information-action">Information Action</a></td></tr>
+</tbody></table></div>
+<h2 id="EvidenceOpportunityReview">EvidenceOpportunityReview</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/checks/EvidenceOpportunityReview</code> · shown in the LITE platform as Evidence opportunity review</p>
+<p>A named reviewer's record of whether evidence was captured while it could be, and whether it still applies.</p>
+<p class="dict">BIM Dictionary: related: <a href="https://w3id.org/bimei/term/evidential-moment">Evidential Moment</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>plan</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>actor</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>authority</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/authority">Authority</a></td></tr>
+<tr><td><code>at</code></td><td><code>datetime</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>opportunity</code></td><td><code>EvidenceOpportunityReviewOpportunityValues</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/evidential-moment">Evidential Moment</a></td></tr>
+<tr><td><code>openingObservedAt</code></td><td><code>datetime</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>closingObservedAt</code></td><td><code>datetime</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>captureDecision</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>captureBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>capturedAt</code></td><td><code>datetime</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>eventEvidence</code></td><td><code>RevisionReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>captureEvidence</code></td><td><code>RevisionReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>alternativeDecision</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>alternativeReason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>decision</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>actionDue</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>requirement</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>planBasis</code></td><td><code>EvidenceOpportunityReviewPlanBasis</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="Finding">Finding</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/checks/Finding</code> · shown in the LITE platform as Finding</p>
+<p>Something found that falls short of a requirement, such as a failed check, a defect or a near miss.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>requirement</code></td><td><code>RevisionReference</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>subject</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>subjectAssetUnit</code></td><td><code>AssetUnitReference</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>trigger</code></td><td><code>FindingTriggerValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>description</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>actor</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>authority</code></td><td><code>string</code></td><td>yes</td><td></td><td>close: <a href="https://w3id.org/bimei/term/authority">Authority</a></td></tr>
+<tr><td><code>at</code></td><td><code>datetime</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>owner</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>operationalConsequence</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>construct</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>qualifiers</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scale</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>evidence</code></td><td><code>RevisionReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>verificationResult</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>externalSystem</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>externalReference</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CorrectiveWork">CorrectiveWork</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/checks/CorrectiveWork</code> · shown in the LITE platform as Corrective work</p>
+<p>Work assigned to put right a shortfall that was found, marked completed only with evidence.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>finding</code></td><td><code>RevisionReference</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>description</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>workKind</code></td><td><code>CorrectiveWorkWorkKindValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>CorrectiveWorkStateValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>actor</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>authority</code></td><td><code>string</code></td><td>yes</td><td></td><td>close: <a href="https://w3id.org/bimei/term/authority">Authority</a></td></tr>
+<tr><td><code>at</code></td><td><code>datetime</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>owner</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>activityAssetUnit</code></td><td><code>AssetUnitReference</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/activity-unit">Activity Unit</a>; related: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>activityMilestone</code></td><td><code>Anything</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>externalSystem</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>externalReference</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>awaitedAcknowledgement</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>acknowledgement</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>evidence</code></td><td><code>RevisionReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="FindingDecision">FindingDecision</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/checks/FindingDecision</code> · shown in the LITE platform as Finding decision</p>
+<p>A person's decision to close, concede or reopen a recorded shortfall, citing the evidence it rests on.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>finding</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>FindingDecisionStateValues</code></td><td>yes</td><td></td><td>related: <a href="https://w3id.org/bimei/term/quality-concession">Quality Concession</a></td></tr>
+<tr><td><code>actor</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>authority</code></td><td><code>string</code></td><td>yes</td><td></td><td>close: <a href="https://w3id.org/bimei/term/authority">Authority</a></td></tr>
+<tr><td><code>at</code></td><td><code>datetime</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>evidence</code></td><td><code>RevisionReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scope</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>conditions</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>residualActions</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>residualOwner</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>processPermission</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>escalation</code></td><td><code>FindingDecisionEscalation</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/quality-concession">Quality Concession</a></td></tr>
+<tr><td><code>relianceNotices</code></td><td><code>FindingDecisionRelianceNotices</code></td><td></td><td>yes</td><td>related: <a href="https://w3id.org/bimei/term/reliance-party">Reliance Party</a></td></tr>
+</tbody></table></div>
+<h2 id="InstalledItemAssertionInstallation">InstalledItemAssertionInstallation</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/checks/InstalledItemAssertionInstallation</code></p>
+<p>What InstalledItemAssertion.installation holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>configuration</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>installedDate</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>productTypeIdentifier</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>serialNumber</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>supplier</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/supplier">Supplier</a></td></tr>
+</tbody></table></div>
+<h2 id="EvidenceOpportunityReviewPlanBasisEvidenceWindow">EvidenceOpportunityReviewPlanBasisEvidenceWindow</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/checks/EvidenceOpportunityReviewPlanBasisEvidenceWindow</code></p>
+<p>What EvidenceOpportunityReview.planBasis.evidenceWindow holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>actionDue</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>at</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>authoredBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>captureOwner</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>closeAt</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>closingEvent</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>dateSubstitute</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>openingEvent</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>renewalCondition</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>renewalDueAt</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reviewOwner</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EvidenceOpportunityReviewPlanBasis">EvidenceOpportunityReviewPlanBasis</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/checks/EvidenceOpportunityReviewPlanBasis</code></p>
+<p>What EvidenceOpportunityReview.planBasis holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>acceptanceRule</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/acceptance-criteria">Acceptance Criteria</a></td></tr>
+<tr><td><code>evidenceRequired</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/acceptance-criteria">Acceptance Criteria</a></td></tr>
+<tr><td><code>evidenceWindow</code></td><td><code>EvidenceOpportunityReviewPlanBasisEvidenceWindow</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/evidential-moment">Evidential Moment</a></td></tr>
+<tr><td><code>method</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>requirement</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="FindingDecisionEscalation">FindingDecisionEscalation</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/checks/FindingDecisionEscalation</code></p>
+<p>What FindingDecision.escalation holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>acceptor</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>at</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>authorityBasis</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/authority">Authority</a></td></tr>
+<tr><td><code>declaredIndependence</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/verification-independence">Verification Independence</a></td></tr>
+<tr><td><code>reason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="FindingDecisionRelianceNotices">FindingDecisionRelianceNotices</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/checks/FindingDecisionRelianceNotices</code></p>
+<p>What FindingDecision.relianceNotices holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>at</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>how</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/reliance-party">Reliance Party</a></td></tr>
+<tr><td><code>notifiedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>party</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2>Value lists</h2>
+<h3 id="ProductDeclarationIssuerRoleValues">ProductDeclarationIssuerRoleValues</h3>
+<p><code>certifier</code>, <code>manufacturer</code>, <code>product-library</code>, <code>test-house</code></p>
+<h3 id="ProductDeclarationObservedStateValues">ProductDeclarationObservedStateValues</h3>
+<p><code>current</code>, <code>superseded</code>, <code>unknown</code>, <code>withdrawn</code></p>
+<h3 id="InstalledItemAssertionIdentityBasisValues">InstalledItemAssertionIdentityBasisValues</h3>
+<p><code>exact-type</code>, <code>range-name</code></p>
+<h3 id="ProductJoinReviewIdentifierResultValues">ProductJoinReviewIdentifierResultValues</h3>
+<p><code>fail</code>, <code>inconclusive</code>, <code>pass</code></p>
+<h3 id="ProductJoinReviewCurrencyResultValues">ProductJoinReviewCurrencyResultValues</h3>
+<p><code>fail</code>, <code>inconclusive</code>, <code>pass</code></p>
+<h3 id="ProductJoinReviewConfigurationResultValues">ProductJoinReviewConfigurationResultValues</h3>
+<p><code>fail</code>, <code>inconclusive</code>, <code>pass</code></p>
+<h3 id="ProductJoinReviewConfigurationEquivalenceValues">ProductJoinReviewConfigurationEquivalenceValues</h3>
+<p><code>equivalent</code>, <code>incompatible</code>, <code>undetermined</code></p>
+<h3 id="VerificationResultMethodValues">VerificationResultMethodValues</h3>
+<p><code>analysis</code>, <code>automated-check</code>, <code>demonstration</code>, <code>inspection</code>, <code>review</code>, <code>test</code></p>
+<h3 id="VerificationResultVerdictValues">VerificationResultVerdictValues</h3>
+<p><code>fail</code>, <code>inconclusive</code>, <code>pass</code></p>
+<h3 id="EvidenceOpportunityReviewOpportunityValues">EvidenceOpportunityReviewOpportunityValues</h3>
+<p><code>closed</code>, <code>open</code></p>
+<h3 id="FindingTriggerValues">FindingTriggerValues</h3>
+<p><code>external</code>, <code>inspection</code>, <code>near-miss</code>, <code>verification</code></p>
+<h3 id="CorrectiveWorkWorkKindValues">CorrectiveWorkWorkKindValues</h3>
+<p><code>activity</code>, <code>external</code></p>
+<h3 id="CorrectiveWorkStateValues">CorrectiveWorkStateValues</h3>
+<p><code>assigned</code>, <code>completed</code></p>
+<h3 id="FindingDecisionStateValues">FindingDecisionStateValues</h3>
+<p><code>closed</code>, <code>conceded</code>, <code>reopened</code></p>
+<h2>Names no longer in use</h2>
+<p>Each name below was defined by an earlier version and is not in version 0.3.0. Its address is kept, and lands here: the notice names the version that defined it, and links its definition there.</p>
+<h3 id="EvidenceOpportunityReviewPhysicalBasis">EvidenceOpportunityReviewPhysicalBasis</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/checks.linkml.yaml">checks.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/checks.schema.json">checks.schema.json</a> of 0.1.0.</p>
+<h3 id="EvidenceOpportunityReviewPhysicalBasisPhysical">EvidenceOpportunityReviewPhysicalBasisPhysical</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/checks.linkml.yaml">checks.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/checks.schema.json">checks.schema.json</a> of 0.1.0.</p>
+<h3 id="EvidenceOpportunityReviewPhysicalBasisPhysicalActualPhysical">EvidenceOpportunityReviewPhysicalBasisPhysicalActualPhysical</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/checks.linkml.yaml">checks.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/checks.schema.json">checks.schema.json</a> of 0.1.0.</p>
+<h3 id="FindingSubjectSnapshot">FindingSubjectSnapshot</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/checks.linkml.yaml">checks.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/checks.schema.json">checks.schema.json</a> of 0.1.0.</p>
+</main></body></html>

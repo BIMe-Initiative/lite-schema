@@ -1,0 +1,2436 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/bimei/lite-s/0.2.0/change.schema.json",
+ "$comment": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026. Generated from lite_s_change 0.2.0. Do not edit. Status: draft below 1.0; may break. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), © 2026 ChangeAgents AEC Pty Ltd. Address: Classes: https://w3id.org/bimei/lite-s/<module>/<name>, with no version; a field has no address of its own. Files: https://w3id.org/bimei/lite-s/<version>/<file>.",
+ "title": "LITE Schema Change module 0.2.0",
+ "description": "The record kinds of the Change module. A record of a loosened kind (ConfigurationBaseline, AssetChange, ImpactReview, ChangeControlAct) travels as a statement another tool can make in its own terms, with LITE's own fields, where it has any, beside it in the revision's extension lite-p:record.",
+ "$defs": {
+  "RecordCode": {
+   "type": "string",
+   "pattern": "^[A-Z]{2,3}-[0-9]{1,8}$",
+   "description": "A record's code inside the workspace that minted it, such as RQ-0001. Unique only inside that workspace, so it is never cited without the workspace."
+  },
+  "Guid": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+   "description": "An identifier that survives copying, import, merge and exchange."
+  },
+  "RecordOrAssetUnitReference": {
+   "type": "string",
+   "description": "A record by its code, or an Asset Unit by its identifier: a field that may name either, such as what an Asset change is about. Where it names an Asset Unit, it is as an AssetUnitReference is."
+  },
+  "AssetUnitReference": {
+   "type": "string",
+   "description": "An Asset Unit, by its identifier. Every statement field that names only an Asset Unit takes this one type, and one that may name a record or an Asset Unit takes RecordOrAssetUnitReference. A Trace link's Asset Unit end gives the unit's lasting identifier, the one that survives a copy, and only for a unit the package carries. Any other field still gives the issuing workspace's own unit identifier, and it is not checked for being carried."
+  },
+  "ConfigurationBaselineStateValues": {
+   "type": "string",
+   "enum": [
+    "accepted"
+   ],
+   "description": "The values of ConfigurationBaseline.state, in the application's own words."
+  },
+  "AssetChangeStateValues": {
+   "type": "string",
+   "enum": [
+    "open"
+   ],
+   "description": "The values of AssetChange.state, in the application's own words."
+  },
+  "ImpactReviewImpactRulesValues": {
+   "type": "string",
+   "enum": [
+    "1.1.0",
+    "1.2.0",
+    "1.3.0"
+   ],
+   "description": "The values of ImpactReview.impactRules, in the application's own words."
+  },
+  "RevisionReference": {
+   "type": "object",
+   "description": "A reference that names one exact revision of a record, so what was relied on cannot drift.",
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/RecordCode"
+    },
+    "revisionId": {
+     "$ref": "#/$defs/Guid"
+    },
+    "workspace": {
+     "$ref": "#/$defs/Guid",
+     "description": "The workspace that minted the code, where it is not the package's own."
+    }
+   },
+   "required": [
+    "code",
+    "revisionId"
+   ],
+   "additionalProperties": false
+  },
+  "ConfigurationBaseline": {
+   "type": "object",
+   "description": "A named, accepted snapshot of every record and asset at one moment, so later changes can be compared against it.",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "The baseline's name."
+    },
+    "scope": {
+     "type": "string",
+     "description": "What the baseline covers, in words."
+    },
+    "sourceContext": {
+     "type": "string",
+     "description": "The versions of the outside sources the baseline rests on, or a statement that there are none."
+    },
+    "acceptedBy": {
+     "type": "string",
+     "description": "The Party who accepted the baseline, by its code."
+    },
+    "acceptedAt": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When the baseline was accepted."
+    },
+    "basis": {
+     "$ref": "#/$defs/ConfigurationBaselineBasis",
+     "description": "Everything the baseline holds: every record by its code and the exact revision it then stood at, and every Asset Unit as it then stood. Later changes are measured against it."
+    },
+    "state": {
+     "$ref": "#/$defs/ConfigurationBaselineStateValues",
+     "description": "Where the baseline stands."
+    }
+   },
+   "required": [
+    "state"
+   ],
+   "additionalProperties": false
+  },
+  "AssetChange": {
+   "type": "object",
+   "description": "Something changing about the asset or its information, recorded against an accepted baseline with its reason.",
+   "properties": {
+    "title": {
+     "type": "string",
+     "description": "What the change is called."
+    },
+    "reason": {
+     "type": "string",
+     "description": "Why the change is made."
+    },
+    "baseline": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Configuration Baseline the change is measured against, at its exact revision. It is an accepted one."
+    },
+    "targets": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RecordOrAssetUnitReference"
+     },
+     "description": "What the change is about: each record by its code, or each Asset Unit by its identifier, at least one and each once."
+    },
+    "requestedBy": {
+     "type": "string",
+     "description": "The Party who asked for the change, by its code."
+    },
+    "replacement": {
+     "$ref": "#/$defs/AssetChangeReplacement",
+     "description": "Where the change replaces one asset with another: the Asset Unit replaced, kept in the baseline; the new Asset Unit; and the Functional Position the new one takes over, each by its identifier or code."
+    },
+    "state": {
+     "$ref": "#/$defs/AssetChangeStateValues",
+     "description": "Where the change stands. Closure is recorded as a Change-control act of its own, so the change itself stays open."
+    }
+   },
+   "required": [
+    "state"
+   ],
+   "additionalProperties": false
+  },
+  "ImpactReview": {
+   "type": "object",
+   "description": "A person's review of everything a change may touch, deciding and explaining whether each item is affected.",
+   "properties": {
+    "change": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Asset change reviewed, at its exact revision."
+    },
+    "reviewedBy": {
+     "type": "string",
+     "description": "The Party who reviewed it, by its code."
+    },
+    "reviewedAt": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When the review was made."
+    },
+    "note": {
+     "type": "string",
+     "description": "What the reviewer checked for dependencies the list may have missed."
+    },
+    "impacts": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ImpactReviewImpacts"
+     },
+     "description": "Everything the change may touch, as the impact rules reach it: each by its code or identifier, how it was reached, and the reviewer's decision, affected or not affected, with a note saying why. An item the rules reach stays on it even where judged not affected."
+    },
+    "additions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ImpactReviewAdditions"
+     },
+     "description": "Dependencies the reviewer added that the rules did not reach, outside ones included, each by a reference and a reason."
+    },
+    "impactRules": {
+     "$ref": "#/$defs/ImpactReviewImpactRulesValues",
+     "description": "The version of the rules the impact list was worked out under. A review under the first rules, 1.0.0, states none."
+    },
+    "basis": {
+     "$ref": "#/$defs/ImpactReviewBasis",
+     "description": "A copy of the workspace the record was taken against: every record by its code and exact revision, and every Asset Unit as it then stood. Records written before fingerprints hold it; one written now holds a fingerprint or its change's list instead."
+    },
+    "basisHash": {
+     "type": "string",
+     "description": "The fingerprint of the workspace the record was taken against: SHA-256 over the canonical text of the copy basis would hold, as 64 lowercase hex characters, in place of the copy itself."
+    },
+    "list": {
+     "$ref": "#/$defs/ImpactReviewList",
+     "description": "The change's impact list the record was taken against, under its impact rules: every record on it by its code and exact revision, and every Asset Unit on it as it then stood. A record taken against it stays current while the list is as it was."
+    },
+    "listHash": {
+     "type": "string",
+     "description": "The fingerprint of the change's impact list the record was taken against: SHA-256 over the list's canonical text, as 64 lowercase hex characters. LITE writes this in place of the list itself."
+    },
+    "evidence": {
+     "description": "The Evidence References the review cites, each at its exact revision."
+    },
+    "subject": {
+     "description": "Where a list is worked out for one subject, that subject, by its code or identifier. A review names none: its list is the change's alone."
+    }
+   },
+   "required": [],
+   "additionalProperties": false,
+   "anyOf": [
+    {
+     "required": [
+      "basis"
+     ]
+    },
+    {
+     "required": [
+      "impactRules"
+     ]
+    },
+    {
+     "required": [
+      "list"
+     ]
+    }
+   ]
+  },
+  "ChangeControlAct": {
+   "type": "object",
+   "description": "One attributed step on a recorded change, such as an acceptance, a concession, an outside request or the closure.",
+   "properties": {
+    "change": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Asset change the act is recorded on, at its exact revision."
+    },
+    "kind": {
+     "type": "string",
+     "description": "What the act is: finding (work found to be needed), external (an update asked of an outside system), acceptance or claim (a decision renewed after the change), concession (a permitted departure), closure (the change closed), or advice (a person's advice, which neither holds nor closes the change). An act never changes its kind."
+    },
+    "subject": {
+     "$ref": "#/$defs/RecordOrAssetUnitReference",
+     "description": "What the act is about, by its code or identifier. Every act but a closure names one, and an act never changes it."
+    },
+    "state": {
+     "type": "string",
+     "description": "Where the act stands, in words that follow its kind: a finding open or resolved; an outside request requested, unavailable or acknowledged; an acceptance or claim held or accepted; a concession conceded; a closure closed or qualified."
+    },
+    "actor": {
+     "type": "string",
+     "description": "The Party who recorded the act, by its code."
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When the act was recorded."
+    },
+    "authority": {
+     "type": "string",
+     "description": "On what authority the act was recorded."
+    },
+    "note": {
+     "type": "string",
+     "description": "Why the act was recorded."
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     },
+     "description": "The Evidence References the act cites, each at its exact revision."
+    },
+    "owner": {
+     "type": "string",
+     "description": "For a finding or a concession, the Party who owns the work that remains, by its code."
+    },
+    "action": {
+     "type": "string",
+     "description": "For a finding, the work that puts it right."
+    },
+    "conditions": {
+     "type": "string",
+     "description": "For a concession, the conditions it is granted under."
+    },
+    "residualActions": {
+     "type": "string",
+     "description": "For a concession, the work that still remains."
+    },
+    "processPermission": {
+     "type": "string",
+     "description": "For a concession, the permission in the process that allows it."
+    },
+    "externalSystem": {
+     "type": "string",
+     "description": "For an outside request, or a finding that needs one, the outside system asked to update."
+    },
+    "targetVersion": {
+     "type": "string",
+     "description": "For an outside request, the version asked for."
+    },
+    "request": {
+     "type": "string",
+     "description": "For an outside request, the outside system's own reference for it."
+    },
+    "receipt": {
+     "type": "string",
+     "description": "For an acknowledged outside request, the outside system's reference for its acknowledgement."
+    },
+    "impactReview": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "For a closure, the Impact review it relies on, at its exact revision."
+    },
+    "events": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     },
+     "description": "For a closure, every other act on the change it closes over, each at its exact revision."
+    },
+    "adviser": {
+     "type": "string",
+     "description": "For an advice, the person whose advice was sought, by their Party code. It never changes."
+    },
+    "occupation": {
+     "type": "string",
+     "description": "For an advice, the adviser's occupation as they stated it, in words."
+    },
+    "roleProfile": {
+     "description": "For an advice, the role profile cited for the adviser, from the Role Profile Framework, where one is, as a reference to a profile."
+    },
+    "question": {
+     "type": "string",
+     "description": "For an advice, what the adviser was asked."
+    },
+    "adviceSummary": {
+     "type": "string",
+     "description": "For an advice, a summary of what the adviser said."
+    },
+    "impactRules": {
+     "type": "string",
+     "description": "The version of the impact rules the act's list was worked out under, where the act pins its change's list: 1.3.0 or later."
+    },
+    "basis": {
+     "$ref": "#/$defs/ChangeControlActBasis",
+     "description": "A copy of the workspace the record was taken against: every record by its code and exact revision, and every Asset Unit as it then stood. Records written before fingerprints hold it; one written now holds a fingerprint or its change's list instead."
+    },
+    "list": {
+     "$ref": "#/$defs/ChangeControlActList",
+     "description": "The change's impact list the record was taken against, under its impact rules: every record on it by its code and exact revision, and every Asset Unit on it as it then stood. A record taken against it stays current while the list is as it was. An act's list also holds its own subject."
+    },
+    "listHash": {
+     "type": "string",
+     "description": "The fingerprint of the change's impact list the record was taken against: SHA-256 over the list's canonical text, as 64 lowercase hex characters. LITE writes this in place of the list itself."
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "ConfigurationBaselineBasisRecords": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.records holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "record": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsActors": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.actors holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "supplyEntities": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsActualDigital": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.actualDigital holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "deliverables": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsActualPhysical": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.actualPhysical holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "condition": {
+     "type": "string"
+    },
+    "configuration": {
+     "type": "string"
+    },
+    "installedDate": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "productTypeIdentifier": {
+     "type": "string"
+    },
+    "serialNumber": {
+     "type": "string"
+    },
+    "supplier": {
+     "type": "string"
+    },
+    "warranty": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsDfd": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.dfd holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "disassembly": {
+     "type": "boolean"
+    },
+    "reuse": {
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsInformationUses": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.informationUses holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "code": {
+     "type": "string"
+    },
+    "kind": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsInterfaces": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.interfaces holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "a": {
+     "type": "string"
+    },
+    "b": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsMembers": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.members holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "memberId": {
+     "type": "string"
+    },
+    "ref": {
+     "type": "string"
+    },
+    "relation": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsPhysicalCompliance": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.physical.compliance holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "codes": {
+     "type": "array",
+     "items": {}
+    },
+    "standards": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsPhysicalSize": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.physical.size holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "d": {
+     "type": "string"
+    },
+    "h": {
+     "type": "string"
+    },
+    "w": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsPhysical": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.physical holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "compliance": {
+     "$ref": "#/$defs/ConfigurationBaselineBasisUnitsPhysicalCompliance"
+    },
+    "deliveryCriteria": {
+     "type": "array",
+     "items": {}
+    },
+    "functionalAttrs": {
+     "type": "array",
+     "items": {}
+    },
+    "material": {
+     "type": "string"
+    },
+    "performanceAttrs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "shape": {
+     "type": "string"
+    },
+    "size": {
+     "$ref": "#/$defs/ConfigurationBaselineBasisUnitsPhysicalSize"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsProcurement": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.procurement holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "method": {
+     "type": "string"
+    },
+    "setName": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsProduction": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.production holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "environment": {
+     "type": "string"
+    },
+    "method": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsResourcesAvailable": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.resources.available holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "assignedActors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "deployedMethods": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "teamFormed": {
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsResourcesNeeded": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.resources.needed holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "humanActors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "machineActors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "methods": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsResources": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.resources holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "available": {
+     "$ref": "#/$defs/ConfigurationBaselineBasisUnitsResourcesAvailable"
+    },
+    "needed": {
+     "$ref": "#/$defs/ConfigurationBaselineBasisUnitsResourcesNeeded"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsReuse": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.reuse holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "decision": {
+     "type": "string"
+    },
+    "notes": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsScaleHistory": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.scaleHistory holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "at": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "scale": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnitsSupplementaryRoles": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units.supplementaryRoles holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "partyEntityId": {
+     "type": "string"
+    },
+    "role": {
+     "type": "string"
+    },
+    "uniclassRo": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasisUnits": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis.units holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "activeMilestone": {
+     "type": "number"
+    },
+    "actors": {
+     "$ref": "#/$defs/ConfigurationBaselineBasisUnitsActors"
+    },
+    "actualDigital": {
+     "$ref": "#/$defs/ConfigurationBaselineBasisUnitsActualDigital"
+    },
+    "actualPhysical": {
+     "$ref": "#/$defs/ConfigurationBaselineBasisUnitsActualPhysical"
+    },
+    "classificationCode": {
+     "type": "string"
+    },
+    "dfd": {
+     "$ref": "#/$defs/ConfigurationBaselineBasisUnitsDfd"
+    },
+    "id": {
+     "type": "string"
+    },
+    "informationUses": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ConfigurationBaselineBasisUnitsInformationUses"
+     }
+    },
+    "interfaces": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ConfigurationBaselineBasisUnitsInterfaces"
+     }
+    },
+    "members": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ConfigurationBaselineBasisUnitsMembers"
+     }
+    },
+    "name": {
+     "type": "string"
+    },
+    "ownCycle": {
+     "type": "boolean"
+    },
+    "physical": {
+     "$ref": "#/$defs/ConfigurationBaselineBasisUnitsPhysical"
+    },
+    "procurement": {
+     "$ref": "#/$defs/ConfigurationBaselineBasisUnitsProcurement"
+    },
+    "production": {
+     "$ref": "#/$defs/ConfigurationBaselineBasisUnitsProduction"
+    },
+    "purposes": {
+     "type": "array",
+     "items": {}
+    },
+    "reachedMilestones": {
+     "type": "array",
+     "items": {}
+    },
+    "resources": {
+     "$ref": "#/$defs/ConfigurationBaselineBasisUnitsResources"
+    },
+    "reuse": {
+     "$ref": "#/$defs/ConfigurationBaselineBasisUnitsReuse"
+    },
+    "sampleKey": {
+     "type": "string"
+    },
+    "scale": {
+     "type": "string"
+    },
+    "scaleHistory": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ConfigurationBaselineBasisUnitsScaleHistory"
+     }
+    },
+    "status": {
+     "type": "string"
+    },
+    "supplementaryRoles": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ConfigurationBaselineBasisUnitsSupplementaryRoles"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ConfigurationBaselineBasis": {
+   "type": "object",
+   "description": "What ConfigurationBaseline.basis holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "records": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ConfigurationBaselineBasisRecords"
+     }
+    },
+    "units": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ConfigurationBaselineBasisUnits"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "AssetChangeReplacement": {
+   "type": "object",
+   "description": "What AssetChange.replacement holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "positionEntityId": {
+     "type": "string"
+    },
+    "predecessorUnitId": {
+     "$ref": "#/$defs/AssetUnitReference"
+    },
+    "replacementUnitId": {
+     "$ref": "#/$defs/AssetUnitReference"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewAdditions": {
+   "type": "object",
+   "description": "What ImpactReview.additions holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "reason": {
+     "type": "string"
+    },
+    "ref": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisRecords": {
+   "type": "object",
+   "description": "What ImpactReview.basis.records holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "record": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsActors": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.actors holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "supplyEntities": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsActualDigital": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.actualDigital holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "deliverables": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsActualPhysical": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.actualPhysical holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {},
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsDfd": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.dfd holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "disassembly": {
+     "type": "boolean"
+    },
+    "reuse": {
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsMembers": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.members holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "memberId": {
+     "type": "string"
+    },
+    "ref": {
+     "type": "string"
+    },
+    "relation": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsPhysicalCompliance": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.physical.compliance holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "codes": {
+     "type": "array",
+     "items": {}
+    },
+    "standards": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsPhysicalSize": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.physical.size holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {},
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsPhysical": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.physical holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "compliance": {
+     "$ref": "#/$defs/ImpactReviewBasisUnitsPhysicalCompliance"
+    },
+    "deliveryCriteria": {
+     "type": "array",
+     "items": {}
+    },
+    "functionalAttrs": {
+     "type": "array",
+     "items": {}
+    },
+    "performanceAttrs": {
+     "type": "array",
+     "items": {}
+    },
+    "shape": {
+     "type": "string"
+    },
+    "size": {
+     "$ref": "#/$defs/ImpactReviewBasisUnitsPhysicalSize"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsProcurement": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.procurement holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {},
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsProduction": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.production holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {},
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsResourcesAvailable": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.resources.available holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "assignedActors": {
+     "type": "array",
+     "items": {}
+    },
+    "deployedMethods": {
+     "type": "array",
+     "items": {}
+    },
+    "teamFormed": {
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsResourcesNeeded": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.resources.needed holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "humanActors": {
+     "type": "array",
+     "items": {}
+    },
+    "machineActors": {
+     "type": "array",
+     "items": {}
+    },
+    "methods": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsResources": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.resources holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "available": {
+     "$ref": "#/$defs/ImpactReviewBasisUnitsResourcesAvailable"
+    },
+    "needed": {
+     "$ref": "#/$defs/ImpactReviewBasisUnitsResourcesNeeded"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsReuse": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.reuse holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {},
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnitsScaleHistory": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units.scaleHistory holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "at": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "scale": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasisUnits": {
+   "type": "object",
+   "description": "What ImpactReview.basis.units holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "activeMilestone": {
+     "type": "number"
+    },
+    "actors": {
+     "$ref": "#/$defs/ImpactReviewBasisUnitsActors"
+    },
+    "actualDigital": {
+     "$ref": "#/$defs/ImpactReviewBasisUnitsActualDigital"
+    },
+    "actualPhysical": {
+     "$ref": "#/$defs/ImpactReviewBasisUnitsActualPhysical"
+    },
+    "dfd": {
+     "$ref": "#/$defs/ImpactReviewBasisUnitsDfd"
+    },
+    "id": {
+     "type": "string"
+    },
+    "informationUses": {
+     "type": "array",
+     "items": {}
+    },
+    "interfaces": {
+     "type": "array",
+     "items": {}
+    },
+    "members": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ImpactReviewBasisUnitsMembers"
+     }
+    },
+    "name": {
+     "type": "string"
+    },
+    "ownCycle": {
+     "type": "boolean"
+    },
+    "physical": {
+     "$ref": "#/$defs/ImpactReviewBasisUnitsPhysical"
+    },
+    "procurement": {
+     "$ref": "#/$defs/ImpactReviewBasisUnitsProcurement"
+    },
+    "production": {
+     "$ref": "#/$defs/ImpactReviewBasisUnitsProduction"
+    },
+    "purposes": {
+     "type": "array",
+     "items": {}
+    },
+    "reachedMilestones": {
+     "type": "array",
+     "items": {}
+    },
+    "resources": {
+     "$ref": "#/$defs/ImpactReviewBasisUnitsResources"
+    },
+    "reuse": {
+     "$ref": "#/$defs/ImpactReviewBasisUnitsReuse"
+    },
+    "scale": {
+     "type": "string"
+    },
+    "scaleHistory": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ImpactReviewBasisUnitsScaleHistory"
+     }
+    },
+    "status": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewBasis": {
+   "type": "object",
+   "description": "What ImpactReview.basis holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "records": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ImpactReviewBasisRecords"
+     }
+    },
+    "units": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ImpactReviewBasisUnits"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewImpacts": {
+   "type": "object",
+   "description": "What ImpactReview.impacts holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "decision": {
+     "type": "string"
+    },
+    "from": {
+     "$ref": "#/$defs/RecordOrAssetUnitReference"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "ref": {
+     "$ref": "#/$defs/RecordOrAssetUnitReference"
+    },
+    "reviewNote": {
+     "type": "string"
+    },
+    "side": {
+     "type": "string"
+    },
+    "stops": {
+     "type": "boolean"
+    },
+    "via": {
+     "$ref": "#/$defs/RecordOrAssetUnitReference"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListRecords": {
+   "type": "object",
+   "description": "What ImpactReview.list.records holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "record": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsActors": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.actors holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "supplyEntities": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsActualDigital": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.actualDigital holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "deliverables": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsActualPhysical": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.actualPhysical holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "condition": {
+     "type": "string"
+    },
+    "installedDate": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "serialNumber": {
+     "type": "string"
+    },
+    "supplier": {
+     "type": "string"
+    },
+    "warranty": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsDfd": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.dfd holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "disassembly": {
+     "type": "boolean"
+    },
+    "reuse": {
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsInformationUses": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.informationUses holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "code": {
+     "type": "string"
+    },
+    "kind": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsInterfaces": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.interfaces holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "a": {
+     "type": "string"
+    },
+    "b": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsMembers": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.members holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "memberId": {
+     "type": "string"
+    },
+    "ref": {
+     "type": "string"
+    },
+    "relation": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsPhysicalCompliance": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.physical.compliance holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "codes": {
+     "type": "array",
+     "items": {}
+    },
+    "standards": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsPhysicalSize": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.physical.size holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "d": {
+     "type": "string"
+    },
+    "h": {
+     "type": "string"
+    },
+    "w": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsPhysical": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.physical holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "compliance": {
+     "$ref": "#/$defs/ImpactReviewListUnitsPhysicalCompliance"
+    },
+    "deliveryCriteria": {
+     "type": "array",
+     "items": {}
+    },
+    "functionalAttrs": {
+     "type": "array",
+     "items": {}
+    },
+    "material": {
+     "type": "string"
+    },
+    "performanceAttrs": {
+     "type": "array",
+     "items": {}
+    },
+    "shape": {
+     "type": "string"
+    },
+    "size": {
+     "$ref": "#/$defs/ImpactReviewListUnitsPhysicalSize"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsProcurement": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.procurement holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "method": {
+     "type": "string"
+    },
+    "setName": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsProduction": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.production holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "environment": {
+     "type": "string"
+    },
+    "method": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsResourcesAvailable": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.resources.available holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "assignedActors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "deployedMethods": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "teamFormed": {
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsResourcesNeeded": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.resources.needed holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "humanActors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "machineActors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "methods": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsResources": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.resources holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "available": {
+     "$ref": "#/$defs/ImpactReviewListUnitsResourcesAvailable"
+    },
+    "needed": {
+     "$ref": "#/$defs/ImpactReviewListUnitsResourcesNeeded"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsReuse": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.reuse holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {},
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsScaleHistory": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.scaleHistory holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "at": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "scale": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnitsSupplementaryRoles": {
+   "type": "object",
+   "description": "What ImpactReview.list.units.supplementaryRoles holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "partyEntityId": {
+     "type": "string"
+    },
+    "role": {
+     "type": "string"
+    },
+    "uniclassRo": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewListUnits": {
+   "type": "object",
+   "description": "What ImpactReview.list.units holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "activeMilestone": {
+     "type": "number"
+    },
+    "actors": {
+     "$ref": "#/$defs/ImpactReviewListUnitsActors"
+    },
+    "actualDigital": {
+     "$ref": "#/$defs/ImpactReviewListUnitsActualDigital"
+    },
+    "actualPhysical": {
+     "$ref": "#/$defs/ImpactReviewListUnitsActualPhysical"
+    },
+    "classificationCode": {
+     "type": "string"
+    },
+    "dfd": {
+     "$ref": "#/$defs/ImpactReviewListUnitsDfd"
+    },
+    "id": {
+     "type": "string"
+    },
+    "informationUses": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ImpactReviewListUnitsInformationUses"
+     }
+    },
+    "interfaces": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ImpactReviewListUnitsInterfaces"
+     }
+    },
+    "members": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ImpactReviewListUnitsMembers"
+     }
+    },
+    "name": {
+     "type": "string"
+    },
+    "ownCycle": {
+     "type": "boolean"
+    },
+    "physical": {
+     "$ref": "#/$defs/ImpactReviewListUnitsPhysical"
+    },
+    "procurement": {
+     "$ref": "#/$defs/ImpactReviewListUnitsProcurement"
+    },
+    "production": {
+     "$ref": "#/$defs/ImpactReviewListUnitsProduction"
+    },
+    "purposes": {
+     "type": "array",
+     "items": {}
+    },
+    "reachedMilestones": {
+     "type": "array",
+     "items": {}
+    },
+    "resources": {
+     "$ref": "#/$defs/ImpactReviewListUnitsResources"
+    },
+    "reuse": {
+     "$ref": "#/$defs/ImpactReviewListUnitsReuse"
+    },
+    "sampleKey": {
+     "type": "string"
+    },
+    "scale": {
+     "type": "string"
+    },
+    "scaleHistory": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ImpactReviewListUnitsScaleHistory"
+     }
+    },
+    "status": {
+     "type": "string"
+    },
+    "supplementaryRoles": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ImpactReviewListUnitsSupplementaryRoles"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ImpactReviewList": {
+   "type": "object",
+   "description": "What ImpactReview.list holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "records": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ImpactReviewListRecords"
+     }
+    },
+    "units": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ImpactReviewListUnits"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisRecords": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.records holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "record": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsActors": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.actors holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "supplyEntities": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsActualDigital": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.actualDigital holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "deliverables": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsActualPhysical": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.actualPhysical holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {},
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsDfd": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.dfd holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "disassembly": {
+     "type": "boolean"
+    },
+    "reuse": {
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsMembers": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.members holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "memberId": {
+     "type": "string"
+    },
+    "ref": {
+     "type": "string"
+    },
+    "relation": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsPhysicalCompliance": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.physical.compliance holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "codes": {
+     "type": "array",
+     "items": {}
+    },
+    "standards": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsPhysicalSize": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.physical.size holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {},
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsPhysical": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.physical holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "compliance": {
+     "$ref": "#/$defs/ChangeControlActBasisUnitsPhysicalCompliance"
+    },
+    "deliveryCriteria": {
+     "type": "array",
+     "items": {}
+    },
+    "functionalAttrs": {
+     "type": "array",
+     "items": {}
+    },
+    "performanceAttrs": {
+     "type": "array",
+     "items": {}
+    },
+    "shape": {
+     "type": "string"
+    },
+    "size": {
+     "$ref": "#/$defs/ChangeControlActBasisUnitsPhysicalSize"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsProcurement": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.procurement holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {},
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsProduction": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.production holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {},
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsResourcesAvailable": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.resources.available holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "assignedActors": {
+     "type": "array",
+     "items": {}
+    },
+    "deployedMethods": {
+     "type": "array",
+     "items": {}
+    },
+    "teamFormed": {
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsResourcesNeeded": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.resources.needed holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "humanActors": {
+     "type": "array",
+     "items": {}
+    },
+    "machineActors": {
+     "type": "array",
+     "items": {}
+    },
+    "methods": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsResources": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.resources holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "available": {
+     "$ref": "#/$defs/ChangeControlActBasisUnitsResourcesAvailable"
+    },
+    "needed": {
+     "$ref": "#/$defs/ChangeControlActBasisUnitsResourcesNeeded"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsReuse": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.reuse holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {},
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnitsScaleHistory": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units.scaleHistory holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "at": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "scale": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasisUnits": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis.units holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "activeMilestone": {
+     "type": "number"
+    },
+    "actors": {
+     "$ref": "#/$defs/ChangeControlActBasisUnitsActors"
+    },
+    "actualDigital": {
+     "$ref": "#/$defs/ChangeControlActBasisUnitsActualDigital"
+    },
+    "actualPhysical": {
+     "$ref": "#/$defs/ChangeControlActBasisUnitsActualPhysical"
+    },
+    "dfd": {
+     "$ref": "#/$defs/ChangeControlActBasisUnitsDfd"
+    },
+    "id": {
+     "type": "string"
+    },
+    "informationUses": {
+     "type": "array",
+     "items": {}
+    },
+    "interfaces": {
+     "type": "array",
+     "items": {}
+    },
+    "members": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangeControlActBasisUnitsMembers"
+     }
+    },
+    "name": {
+     "type": "string"
+    },
+    "ownCycle": {
+     "type": "boolean"
+    },
+    "physical": {
+     "$ref": "#/$defs/ChangeControlActBasisUnitsPhysical"
+    },
+    "procurement": {
+     "$ref": "#/$defs/ChangeControlActBasisUnitsProcurement"
+    },
+    "production": {
+     "$ref": "#/$defs/ChangeControlActBasisUnitsProduction"
+    },
+    "purposes": {
+     "type": "array",
+     "items": {}
+    },
+    "reachedMilestones": {
+     "type": "array",
+     "items": {}
+    },
+    "resources": {
+     "$ref": "#/$defs/ChangeControlActBasisUnitsResources"
+    },
+    "reuse": {
+     "$ref": "#/$defs/ChangeControlActBasisUnitsReuse"
+    },
+    "scale": {
+     "type": "string"
+    },
+    "scaleHistory": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangeControlActBasisUnitsScaleHistory"
+     }
+    },
+    "status": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActBasis": {
+   "type": "object",
+   "description": "What ChangeControlAct.basis holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "records": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangeControlActBasisRecords"
+     }
+    },
+    "units": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangeControlActBasisUnits"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListRecords": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.records holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "record": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsActors": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.actors holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "supplyEntities": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsActualDigital": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.actualDigital holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "deliverables": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsActualPhysical": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.actualPhysical holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "condition": {
+     "type": "string"
+    },
+    "installedDate": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "serialNumber": {
+     "type": "string"
+    },
+    "supplier": {
+     "type": "string"
+    },
+    "warranty": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsDfd": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.dfd holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "disassembly": {
+     "type": "boolean"
+    },
+    "reuse": {
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsInformationUses": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.informationUses holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "code": {
+     "type": "string"
+    },
+    "kind": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsInterfaces": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.interfaces holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "a": {
+     "type": "string"
+    },
+    "b": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsMembers": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.members holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "memberId": {
+     "type": "string"
+    },
+    "ref": {
+     "type": "string"
+    },
+    "relation": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsPhysicalCompliance": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.physical.compliance holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "codes": {
+     "type": "array",
+     "items": {}
+    },
+    "standards": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsPhysicalSize": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.physical.size holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "d": {
+     "type": "string"
+    },
+    "h": {
+     "type": "string"
+    },
+    "w": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsPhysical": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.physical holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "compliance": {
+     "$ref": "#/$defs/ChangeControlActListUnitsPhysicalCompliance"
+    },
+    "deliveryCriteria": {
+     "type": "array",
+     "items": {}
+    },
+    "functionalAttrs": {
+     "type": "array",
+     "items": {}
+    },
+    "material": {
+     "type": "string"
+    },
+    "performanceAttrs": {
+     "type": "array",
+     "items": {}
+    },
+    "shape": {
+     "type": "string"
+    },
+    "size": {
+     "$ref": "#/$defs/ChangeControlActListUnitsPhysicalSize"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsProcurement": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.procurement holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "method": {
+     "type": "string"
+    },
+    "setName": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsProduction": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.production holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "environment": {
+     "type": "string"
+    },
+    "method": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsResourcesAvailable": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.resources.available holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "assignedActors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "deployedMethods": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "teamFormed": {
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsResourcesNeeded": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.resources.needed holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "humanActors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "machineActors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "methods": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsResources": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.resources holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "available": {
+     "$ref": "#/$defs/ChangeControlActListUnitsResourcesAvailable"
+    },
+    "needed": {
+     "$ref": "#/$defs/ChangeControlActListUnitsResourcesNeeded"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsReuse": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.reuse holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {},
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsScaleHistory": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.scaleHistory holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "at": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "scale": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnitsSupplementaryRoles": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units.supplementaryRoles holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "partyEntityId": {
+     "type": "string"
+    },
+    "role": {
+     "type": "string"
+    },
+    "uniclassRo": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActListUnits": {
+   "type": "object",
+   "description": "What ChangeControlAct.list.units holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "activeMilestone": {
+     "type": "number"
+    },
+    "actors": {
+     "$ref": "#/$defs/ChangeControlActListUnitsActors"
+    },
+    "actualDigital": {
+     "$ref": "#/$defs/ChangeControlActListUnitsActualDigital"
+    },
+    "actualPhysical": {
+     "$ref": "#/$defs/ChangeControlActListUnitsActualPhysical"
+    },
+    "classificationCode": {
+     "type": "string"
+    },
+    "dfd": {
+     "$ref": "#/$defs/ChangeControlActListUnitsDfd"
+    },
+    "id": {
+     "type": "string"
+    },
+    "informationUses": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangeControlActListUnitsInformationUses"
+     }
+    },
+    "interfaces": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangeControlActListUnitsInterfaces"
+     }
+    },
+    "members": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangeControlActListUnitsMembers"
+     }
+    },
+    "name": {
+     "type": "string"
+    },
+    "ownCycle": {
+     "type": "boolean"
+    },
+    "physical": {
+     "$ref": "#/$defs/ChangeControlActListUnitsPhysical"
+    },
+    "procurement": {
+     "$ref": "#/$defs/ChangeControlActListUnitsProcurement"
+    },
+    "production": {
+     "$ref": "#/$defs/ChangeControlActListUnitsProduction"
+    },
+    "purposes": {
+     "type": "array",
+     "items": {}
+    },
+    "reachedMilestones": {
+     "type": "array",
+     "items": {}
+    },
+    "resources": {
+     "$ref": "#/$defs/ChangeControlActListUnitsResources"
+    },
+    "reuse": {
+     "$ref": "#/$defs/ChangeControlActListUnitsReuse"
+    },
+    "sampleKey": {
+     "type": "string"
+    },
+    "scale": {
+     "type": "string"
+    },
+    "scaleHistory": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangeControlActListUnitsScaleHistory"
+     }
+    },
+    "status": {
+     "type": "string"
+    },
+    "supplementaryRoles": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangeControlActListUnitsSupplementaryRoles"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "ChangeControlActList": {
+   "type": "object",
+   "description": "What ChangeControlAct.list holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "records": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangeControlActListRecords"
+     }
+    },
+    "units": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangeControlActListUnits"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ }
+}

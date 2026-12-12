@@ -1,0 +1,168 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.2.0",
+ "status": "draft",
+ "id": "LITE-S-EXAMPLE-CHECKS-2",
+ "revision": "A",
+ "title": "Checks: Installed Item Assertion IJ-0001 and the records it points at (synthetic)",
+ "kind": "view",
+ "issuedBy": "synthetic-project-specifier",
+ "issuedOn": "2026-09-23T00:00:00Z",
+ "asOf": "2026-09-23T00:00:00Z",
+ "issuedFrom": {
+  "id": "76830cbb-c3d6-400d-8bc6-fa52095c2703",
+  "name": "worked-installed-product (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "synthetic-installation-recorder"
+  }
+ ],
+ "actors": [
+  {
+   "id": "synthetic-project-specifier",
+   "code": "PT-0001",
+   "name": "Synthetic project specifier",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "synthetic-installation-recorder",
+   "code": "PT-0002",
+   "name": "Synthetic installation recorder",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "5a66e82f-ee2a-4ae7-8fe8-ad66ac6f62de",
+   "code": "IJ-0001",
+   "kind": "checks:InstalledItemAssertion",
+   "rev": 1,
+   "at": "2026-09-23T00:00:00Z",
+   "body": {
+    "requirement": {
+     "code": "RQ-0001",
+     "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+    },
+    "definition": {
+     "code": "PD-0001",
+     "revisionId": "df0a0109-39f1-4aaf-8c5f-41478266b222"
+    },
+    "declaration": {
+     "code": "DC-0001",
+     "revisionId": "efdb00c4-4010-47cb-89d1-6757d6b29a2a"
+    },
+    "assetUnit": "synthetic-door-1",
+    "assertedBy": "PT-0002",
+    "identityBasis": "exact-type",
+    "assertionReason": "Exact synthetic label identifier compared with specification and source.",
+    "identityEvidence": "Synthetic installed label photograph reference SYN-ID-07",
+    "assertedAt": "2026-09-22T08:00:00.000Z",
+    "installation": {
+     "installedDate": "2026-09-21",
+     "supplier": "Synthetic installer",
+     "serialNumber": "SYN-SERIAL-001",
+     "productTypeIdentifier": "SYN-D60-A",
+     "configuration": "Synthetic arrangement B: alternate surrounding assembly; applicability not established."
+    }
+   }
+  },
+  {
+   "revisionId": "efdb00c4-4010-47cb-89d1-6757d6b29a2a",
+   "code": "DC-0001",
+   "kind": "checks:ProductDeclaration",
+   "rev": 1,
+   "at": "2026-09-23T00:00:00Z",
+   "body": {
+    "title": "Synthetic door-type declaration",
+    "issuer": "Fictional Test House 07",
+    "issuerRole": "test-house",
+    "sourceReference": "https://example.org/synthetic/declaration-v1.html",
+    "documentVersion": "SYN-DC-07 v1",
+    "productTypeIdentifier": "SYN-D60-A",
+    "observedBy": "PT-0001",
+    "authorityBasis": "Fictional primary issuer for this test only.",
+    "observedState": "current",
+    "testedConfiguration": "Synthetic arrangement A: declared complete assembly with matching surround. No physical installation instructions are provided.",
+    "observationEvidence": "Synthetic source v1 says current at observation.",
+    "observedAt": "2026-09-22T08:00:00.000Z",
+    "validUntil": "2027-01-01T00:00:00Z"
+   }
+  },
+  {
+   "revisionId": "df0a0109-39f1-4aaf-8c5f-41478266b222",
+   "code": "PD-0001",
+   "kind": "need:DeliverableDefinition",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "statement": "Specified synthetic type SYN-D60-A",
+    "aspect": "property",
+    "assetUnit": "synthetic-door-1",
+    "productTypeIdentifier": "SYN-D60-A"
+   },
+   "extensions": [
+    {
+     "key": "lite-p:record",
+     "value": {
+      "source": {
+       "unitId": "synthetic-door-1",
+       "field": "performanceAttrs",
+       "value": "Specified synthetic type SYN-D60-A"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "revisionId": "8e54a2d9-8acb-4051-823e-fe1a8d4988c1",
+   "code": "PT-0002",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "name": "Synthetic installation recorder",
+    "kind": "individual",
+    "entityRole": "Demand Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "54eff307-cee8-4abb-878e-e046180224db",
+   "code": "RQ-0001",
+   "kind": "need:Requirement",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "statement": "Synthetic door assembly 1 shall have applicable product evidence.",
+    "mode": "native",
+    "type": "functional",
+    "obligatedSubject": "Synthetic door assembly 1",
+    "modality": {
+     "value": "shall",
+     "capture": "confirmed",
+     "source": "person",
+     "confirmedBy": "PT-0001"
+    },
+    "acceptanceCriterion": "Exact specified type and installed identity, current declaration and expressly equivalent configuration supported by cited review evidence.",
+    "owner": "PT-0001",
+    "state": "approved",
+    "scope": {
+     "unitIds": [
+      "synthetic-door-1"
+     ]
+    },
+    "expression": "prose"
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026."
+  }
+ ]
+}

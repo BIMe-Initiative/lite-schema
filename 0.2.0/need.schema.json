@@ -1,0 +1,937 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/bimei/lite-s/0.2.0/need.schema.json",
+ "$comment": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026. Generated from lite_s_need 0.2.0. Do not edit. Status: draft below 1.0; may break. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), © 2026 ChangeAgents AEC Pty Ltd. Address: Classes: https://w3id.org/bimei/lite-s/<module>/<name>, with no version; a field has no address of its own. Files: https://w3id.org/bimei/lite-s/<version>/<file>.",
+ "title": "LITE Schema Need module 0.2.0",
+ "description": "The record kinds of the Need module. A record of a loosened kind (Purpose, DecisionRecord, Requirement, DeliverableDefinition, InformationRequirement, Outcome, StakeholderNeed) travels as a statement another tool can make in its own terms, with LITE's own fields, where it has any, beside it in the revision's extension lite-p:record.",
+ "$defs": {
+  "AssetUnitReference": {
+   "type": "string",
+   "description": "An Asset Unit, by its identifier. Every statement field that names only an Asset Unit takes this one type, and one that may name a record or an Asset Unit takes RecordOrAssetUnitReference. A Trace link's Asset Unit end gives the unit's lasting identifier, the one that survives a copy, and only for a unit the package carries. Any other field still gives the issuing workspace's own unit identifier, and it is not checked for being carried."
+  },
+  "RecordCode": {
+   "type": "string",
+   "pattern": "^[A-Z]{2,3}-[0-9]{1,8}$",
+   "description": "A record's code inside the workspace that minted it, such as RQ-0001. Unique only inside that workspace, so it is never cited without the workspace."
+  },
+  "Guid": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+   "description": "An identifier that survives copying, import, merge and exchange."
+  },
+  "OutsideReferenceMatch": {
+   "type": "string",
+   "enum": [
+    "exact",
+    "close",
+    "related"
+   ],
+   "description": "How near the item another scheme gives is to what the record states, in the words the LITE Schema uses for its own mappings. Never broader or narrower: that would be a judgement about the other scheme's hierarchy, which LITE does not keep."
+  },
+  "PurposeStateValues": {
+   "type": "string",
+   "enum": [
+    "approved",
+    "draft",
+    "proposed",
+    "retired"
+   ],
+   "description": "The values of Purpose.state, in the application's own words."
+  },
+  "PurposeMaturityLevelValues": {
+   "type": "string",
+   "enum": [
+    "ad-hoc",
+    "defined",
+    "integrated",
+    "managed",
+    "optimised"
+   ],
+   "description": "The values of Purpose.maturityLevel, in the application's own words."
+  },
+  "DecisionRecordStateValues": {
+   "type": "string",
+   "enum": [
+    "decided",
+    "open",
+    "withdrawn"
+   ],
+   "description": "The values of DecisionRecord.state, in the application's own words."
+  },
+  "RequirementModeValues": {
+   "type": "string",
+   "enum": [
+    "imported",
+    "native",
+    "referenced"
+   ],
+   "description": "The values of Requirement.mode, in the application's own words."
+  },
+  "RequirementTypeValues": {
+   "type": "string",
+   "enum": [
+    "constraint",
+    "functional",
+    "interface",
+    "performance",
+    "process",
+    "regulatory"
+   ],
+   "description": "The values of Requirement.type, in the application's own words."
+  },
+  "RequirementStateValues": {
+   "type": "string",
+   "enum": [
+    "approved",
+    "draft",
+    "proposed",
+    "retired"
+   ],
+   "description": "The values of Requirement.state, in the application's own words."
+  },
+  "RequirementExpressionValues": {
+   "type": "string",
+   "enum": [
+    "enumerated",
+    "measurable",
+    "prose",
+    "referenced-clause"
+   ],
+   "description": "The values of Requirement.expression, in the application's own words."
+  },
+  "DeliverableDefinitionAspectValues": {
+   "type": "string",
+   "enum": [
+    "constraint",
+    "function",
+    "property"
+   ],
+   "description": "The values of DeliverableDefinition.aspect, in the application's own words."
+  },
+  "InformationRequirementStateValues": {
+   "type": "string",
+   "enum": [
+    "approved",
+    "draft",
+    "proposed",
+    "retired"
+   ],
+   "description": "The values of InformationRequirement.state, in the application's own words."
+  },
+  "OutcomeDirectionValues": {
+   "type": "string",
+   "enum": [
+    "benefit",
+    "disbenefit"
+   ],
+   "description": "The values of Outcome.direction, in the application's own words."
+  },
+  "OutcomeStateValues": {
+   "type": "string",
+   "enum": [
+    "approved",
+    "draft",
+    "retired"
+   ],
+   "description": "The values of Outcome.state, in the application's own words."
+  },
+  "StakeholderNeedStateValues": {
+   "type": "string",
+   "enum": [
+    "approved",
+    "draft",
+    "proposed",
+    "retired"
+   ],
+   "description": "The values of StakeholderNeed.state, in the application's own words."
+  },
+  "OutsideReference": {
+   "type": "object",
+   "description": "Where a scheme outside LITE gives a code to what a record states, such as an organisation's information requirement numbered OIR13. The record keeps the scheme's code beside its own, never in place of it. LITE mints no code in another scheme.",
+   "properties": {
+    "scheme": {
+     "type": "string",
+     "description": "The scheme, by its address where it has one, and otherwise by its name."
+    },
+    "code": {
+     "type": "string",
+     "description": "The code the scheme itself gives the item."
+    },
+    "words": {
+     "type": "string",
+     "description": "The scheme's own words for the item, where the record gives them."
+    },
+    "match": {
+     "$ref": "#/$defs/OutsideReferenceMatch",
+     "description": "How near the scheme's item is to what the record states."
+    }
+   },
+   "required": [
+    "scheme",
+    "code",
+    "match"
+   ],
+   "additionalProperties": false
+  },
+  "RevisionReference": {
+   "type": "object",
+   "description": "A reference that names one exact revision of a record, so what was relied on cannot drift.",
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/RecordCode"
+    },
+    "revisionId": {
+     "$ref": "#/$defs/Guid"
+    },
+    "workspace": {
+     "$ref": "#/$defs/Guid",
+     "description": "The workspace that minted the code, where it is not the package's own."
+    }
+   },
+   "required": [
+    "code",
+    "revisionId"
+   ],
+   "additionalProperties": false
+  },
+  "Purpose": {
+   "type": "object",
+   "description": "Why the asset exists, written as something it has to do rather than as a wish.",
+   "properties": {
+    "statement": {
+     "type": "string",
+     "description": "The reason, required function or value sought, in one statement."
+    },
+    "verb": {
+     "type": "string",
+     "description": "The verb the statement opens with, where its author wrote it apart."
+    },
+    "kinds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Whose Purpose it is: the organisation's, the project's or a market's. A Purpose may be more than one."
+    },
+    "criticalAlignment": {
+     "type": "boolean",
+     "description": "Whether the Purpose must hold across its kinds at once, as its owner states."
+    },
+    "scope": {
+     "$ref": "#/$defs/PurposeScope",
+     "description": "The Asset Units the Purpose applies to, listed by their identifiers under unitIds. An empty list names none yet."
+    },
+    "parent": {
+     "type": "string",
+     "description": "The Purpose this one sits beneath, by its code. It orders the list and says nothing about serving either."
+    },
+    "order": {
+     "type": "number",
+     "description": "Where the Purpose sits among those beneath the same parent, as a whole number."
+    },
+    "rationale": {
+     "type": "string",
+     "description": "Why the Purpose is held, in its owner's words."
+    },
+    "priority": {
+     "type": "string",
+     "description": "How the Purpose ranks against others, in its owner's words. It is never a score."
+    },
+    "measurementDisposition": {
+     "type": "string",
+     "description": "Where no measure is set for the Purpose, the stated reason why."
+    },
+    "owner": {
+     "type": "string",
+     "description": "The Party who owns the Purpose, by its code."
+    },
+    "effectiveFrom": {
+     "type": "string",
+     "description": "When the Purpose starts to hold, as a date."
+    },
+    "effectiveTo": {
+     "type": "string",
+     "description": "When the Purpose stops holding, as a date."
+    },
+    "state": {
+     "$ref": "#/$defs/PurposeStateValues",
+     "description": "Where the Purpose stands in being approved."
+    },
+    "labels": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/PurposeLabels"
+     },
+     "description": "Short labels on the Purpose, each saying whether a machine suggested it and a person has yet to confirm it."
+    },
+    "measures": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/PurposeMeasures"
+     },
+     "description": "The questions that would show whether the Purpose is being served, each at its level (MoP, MoE or MoO). A measure is a question only, with no target and no result."
+    },
+    "outcomes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "The Outcomes the Purpose is linked to, by their codes."
+    },
+    "decisionsServed": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/PurposeDecisionsServed"
+     },
+     "description": "The decisions the Purpose serves, each a Decision record by its code or a reason in words."
+    },
+    "maturityLevel": {
+     "$ref": "#/$defs/PurposeMaturityLevelValues",
+     "description": "The Purpose Maturity Level its owner gives it."
+    },
+    "valueProtocols": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/PurposeValueProtocols"
+     },
+     "description": "The value-based protocols the Purpose cites, each by title, identifier and edition, with who chose it."
+    },
+    "outsideReferences": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/OutsideReference"
+     },
+     "description": "Where a scheme outside LITE gives a code to what this record states, such as an organisation's information requirement numbered OIR13. Each gives the scheme, by its address where it has one; the scheme's own code; the scheme's words for it; and whether it is the same thing, a close match or related."
+    }
+   },
+   "required": [
+    "statement",
+    "state"
+   ],
+   "additionalProperties": false
+  },
+  "DecisionRecord": {
+   "type": "object",
+   "description": "The record of a choice: the question, owner and deadline, the options, and which was taken and why.",
+   "properties": {
+    "question": {
+     "type": "string",
+     "description": "The question the decision answers, in plain words."
+    },
+    "owner": {
+     "type": "string",
+     "description": "The Party who owns the decision and answers for it, by its code. A decision is always a person's or an organisation's, never a machine's."
+    },
+    "deadline": {
+     "type": "string",
+     "format": "date",
+     "description": "The date by which the decision is to be taken."
+    },
+    "milestone": {
+     "type": "number",
+     "description": "The number, 1 to 8, of the Information Milestone the decision is taken at."
+    },
+    "phase": {
+     "type": "string",
+     "description": "The phase of the work the decision belongs to, in the words of the project."
+    },
+    "assetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "The Asset Unit the decision is about, where it is about one."
+    },
+    "state": {
+     "$ref": "#/$defs/DecisionRecordStateValues",
+     "description": "Whether the decision is still open, has been taken or was withdrawn."
+    },
+    "purpose": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Purpose the decision serves, at the exact revision its owner read."
+    },
+    "gateVerdict": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Information Gate verdict the decision relied on, at its exact revision, where it relied on one."
+    },
+    "informationAction": {
+     "type": "string",
+     "description": "The Information Action the decision belongs to, by its code, where it belongs to one."
+    },
+    "m8Transition": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Milestone transition at Information Milestone 8 the decision reasons about, at its exact revision, where it reasons about one."
+    },
+    "candidateActions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/DecisionRecordCandidateActions"
+     },
+     "description": "The actions the owner weighed, each with a key and its kind, always including a baseline and a defer option, with what each assumes and when it would stop holding."
+    },
+    "valueOfInformation": {
+     "$ref": "#/$defs/DecisionRecordValueOfInformation",
+     "description": "The owner's answer on whether more information would change the choice: which actions an answer could change, which later decisions hang on it, and whether it is now or never."
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/DecisionRecordEvidence"
+     },
+     "description": "The records the owner read, each at the exact revision read and when it was read."
+    },
+    "reasoning": {
+     "type": "string",
+     "description": "Why the owner chose as they did, in their own words. A decided record always gives it."
+    },
+    "dissent": {
+     "type": "string",
+     "description": "Any disagreement with the decision, as it was voiced."
+    },
+    "chosenAction": {
+     "type": "string",
+     "description": "The key of the candidate action chosen, once the decision is taken."
+    },
+    "rejected": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/DecisionRecordRejected"
+     },
+     "description": "The candidate actions not chosen, each by its key, with why it was rejected."
+    }
+   },
+   "required": [
+    "question"
+   ],
+   "additionalProperties": false
+  },
+  "Requirement": {
+   "type": "object",
+   "description": "Something that has to be true about the asset, stated so that somebody can later check it.",
+   "properties": {
+    "statement": {
+     "type": "string",
+     "description": "What must be true, in one statement."
+    },
+    "mode": {
+     "$ref": "#/$defs/RequirementModeValues",
+     "description": "Whether the Requirement was written here or stands in for one another system holds."
+    },
+    "type": {
+     "$ref": "#/$defs/RequirementTypeValues",
+     "description": "What kind of thing the Requirement asks for."
+    },
+    "obligatedSubject": {
+     "type": "string",
+     "description": "Who or what the Requirement obligates, as its author wrote it."
+    },
+    "modality": {
+     "$ref": "#/$defs/RequirementModality",
+     "description": "How strongly the Requirement binds (shall, should, may, shall not, or none), whether a person has confirmed it, and who proposed and confirmed it."
+    },
+    "conditions": {
+     "type": "string",
+     "description": "The conditions the Requirement applies under."
+    },
+    "acceptanceCriterion": {
+     "type": "string",
+     "description": "What shows the Requirement is met, in terms that can be decided."
+    },
+    "rationale": {
+     "type": "string",
+     "description": "Why the Requirement is asked for, in its author's words."
+    },
+    "source": {
+     "type": "string",
+     "description": "Where the Requirement came from, such as a brief, a standard or a meeting."
+    },
+    "owner": {
+     "type": "string",
+     "description": "The Party who owns the Requirement, by its code."
+    },
+    "state": {
+     "$ref": "#/$defs/RequirementStateValues",
+     "description": "Where the Requirement stands in being approved."
+    },
+    "parent": {
+     "description": "The Requirement this one sits beneath, by its code. It orders the list and says nothing about meeting either."
+    },
+    "order": {
+     "description": "Where the Requirement sits among those beneath the same parent, as a whole number."
+    },
+    "scope": {
+     "$ref": "#/$defs/RequirementScope",
+     "description": "The Asset Units the Requirement applies to, listed by their identifiers under unitIds. An empty list names none yet."
+    },
+    "reference": {
+     "description": "For a referenced Requirement, where the requirement it stands in for is held: the system, its identifier there, the version seen, and when its wording was last copied."
+    },
+    "expression": {
+     "$ref": "#/$defs/RequirementExpressionValues",
+     "description": "How the Requirement is written, which decides whether it can be checked by a machine."
+    },
+    "autonomy": {
+     "type": "number",
+     "description": "The level, on the published ladder of Degrees of Autonomy, at which the Requirement can be checked."
+    },
+    "unverifiable": {
+     "description": "Where a person has stated the Requirement can no longer be checked, who said so, when and why."
+    },
+    "outsideReferences": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/OutsideReference"
+     },
+     "description": "Where a scheme outside LITE gives a code to what this record states, such as an organisation's information requirement numbered OIR13. Each gives the scheme, by its address where it has one; the scheme's own code; the scheme's words for it; and whether it is the same thing, a close match or related."
+    }
+   },
+   "required": [
+    "statement",
+    "mode"
+   ],
+   "additionalProperties": false
+  },
+  "DeliverableDefinition": {
+   "type": "object",
+   "description": "The condition expected to be built, changed, retained, reused or removed on an asset, separate from what was actually built.",
+   "properties": {
+    "statement": {
+     "type": "string",
+     "description": "The condition expected to exist in the built asset, in one statement, such as a property, a function or a constraint."
+    },
+    "aspect": {
+     "$ref": "#/$defs/DeliverableDefinitionAspectValues",
+     "description": "Which kind of condition the statement defines."
+    },
+    "assetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "The Asset Unit the condition is expected of."
+    },
+    "productTypeIdentifier": {
+     "type": "string",
+     "description": "The product type specified for it, by the identifier its maker or a product library gives it, where one is specified."
+    },
+    "note": {
+     "type": "string",
+     "description": "A note written beside the definition."
+    }
+   },
+   "required": [
+    "statement",
+    "aspect",
+    "assetUnit"
+   ],
+   "additionalProperties": false
+  },
+  "InformationRequirement": {
+   "type": "object",
+   "description": "What information has to be handed over, and to what level of detail.",
+   "properties": {
+    "statement": {
+     "type": "string",
+     "description": "What information is needed, in one statement."
+    },
+    "informationPurpose": {
+     "type": "string",
+     "description": "What the information is for."
+    },
+    "decisionServed": {
+     "type": "string",
+     "description": "The decision or activity the information serves, in words."
+    },
+    "decisionRecords": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "The Decision records the information serves, by their codes, where any are named."
+    },
+    "actor": {
+     "type": "string",
+     "description": "The Party who needs the information, by its code."
+    },
+    "milestone": {
+     "type": "number",
+     "description": "The number, 1 to 8, of the Information Milestone the information is due at."
+    },
+    "exchangeNote": {
+     "type": "string",
+     "description": "A note on how the information is to be exchanged."
+    },
+    "objectScope": {
+     "type": "string",
+     "description": "Which objects the information covers, in words."
+    },
+    "format": {
+     "type": "string",
+     "description": "The format the information is wanted in."
+    },
+    "acceptanceRule": {
+     "type": "string",
+     "description": "The rule by which what is handed over is judged, in words."
+    },
+    "levelOfInformationNeed": {
+     "$ref": "#/$defs/InformationRequirementLoin",
+     "description": "The Level of Information Need: what is needed in geometry, in alphanumerical information and in documentation, each stated in words and never as a number."
+    },
+    "owner": {
+     "type": "string",
+     "description": "The Party who owns the Information Requirement, by its code."
+    },
+    "scope": {
+     "$ref": "#/$defs/InformationRequirementScope",
+     "description": "The Asset Units the information is needed for, listed by their identifiers under unitIds. An empty list names none yet."
+    },
+    "state": {
+     "$ref": "#/$defs/InformationRequirementStateValues",
+     "description": "Where the Information Requirement stands in being approved."
+    },
+    "outsideReferences": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/OutsideReference"
+     },
+     "description": "Where a scheme outside LITE gives a code to what this record states, such as an organisation's information requirement numbered OIR13. Each gives the scheme, by its address where it has one; the scheme's own code; the scheme's words for it; and whether it is the same thing, a close match or related."
+    }
+   },
+   "required": [
+    "statement"
+   ],
+   "additionalProperties": false
+  },
+  "Outcome": {
+   "type": "object",
+   "description": "A statement of the change, good or harmful, intended or not, against which a Purpose's success is judged.",
+   "properties": {
+    "statement": {
+     "type": "string",
+     "description": "The change, in one statement, against which a Purpose's success is judged."
+    },
+    "direction": {
+     "$ref": "#/$defs/OutcomeDirectionValues",
+     "description": "Whether the change is a good or a harm."
+    },
+    "beneficiary": {
+     "type": "string",
+     "description": "Who gains or bears the change."
+    },
+    "boundary": {
+     "type": "string",
+     "description": "The boundary or population the change is judged within."
+    },
+    "horizon": {
+     "type": "string",
+     "description": "When the change is expected, in words."
+    },
+    "externalInfluences": {
+     "type": "string",
+     "description": "What outside the work may also bring the change about or prevent it."
+    },
+    "state": {
+     "$ref": "#/$defs/OutcomeStateValues",
+     "description": "Where the Outcome stands in being approved."
+    },
+    "outsideReferences": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/OutsideReference"
+     },
+     "description": "Where a scheme outside LITE gives a code to what this record states, such as an organisation's information requirement numbered OIR13. Each gives the scheme, by its address where it has one; the scheme's own code; the scheme's words for it; and whether it is the same thing, a close match or related."
+    }
+   },
+   "required": [
+    "statement",
+    "direction",
+    "state"
+   ],
+   "additionalProperties": false
+  },
+  "StakeholderNeed": {
+   "type": "object",
+   "description": "A capability or effect somebody needs from the asset, stated without a pass mark to check it against.",
+   "properties": {
+    "statement": {
+     "type": "string",
+     "description": "What must work or be enabled, and for whom, in one statement. It carries no limit or obligation; a Requirement that derives from it does."
+    },
+    "recipient": {
+     "type": "string",
+     "description": "Who the need is for."
+    },
+    "context": {
+     "type": "string",
+     "description": "The setting, in operation or in a decision, the need arises in."
+    },
+    "successIndication": {
+     "type": "string",
+     "description": "What would show the need has been met."
+    },
+    "source": {
+     "type": "string",
+     "description": "Where the need came from."
+    },
+    "owner": {
+     "type": "string",
+     "description": "The Party who owns the need, by its code."
+    },
+    "parent": {
+     "description": "The Stakeholder Need this one sits beneath, by its code. It orders the list and says nothing about meeting either."
+    },
+    "order": {
+     "description": "Where the need sits among those beneath the same parent, as a whole number."
+    },
+    "state": {
+     "$ref": "#/$defs/StakeholderNeedStateValues",
+     "description": "Where the need stands in being approved."
+    },
+    "outsideReferences": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/OutsideReference"
+     },
+     "description": "Where a scheme outside LITE gives a code to what this record states, such as an organisation's information requirement numbered OIR13. Each gives the scheme, by its address where it has one; the scheme's own code; the scheme's words for it; and whether it is the same thing, a close match or related."
+    }
+   },
+   "required": [
+    "statement"
+   ],
+   "additionalProperties": false
+  },
+  "PurposeDecisionsServed": {
+   "type": "object",
+   "description": "What Purpose.decisionsServed holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "decisionRecordEntityId": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "PurposeLabels": {
+   "type": "object",
+   "description": "What Purpose.labels holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "auto": {
+     "type": "boolean"
+    },
+    "id": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "PurposeMeasures": {
+   "type": "object",
+   "description": "What Purpose.measures holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "level": {
+     "type": "string"
+    },
+    "question": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "PurposeScope": {
+   "type": "object",
+   "description": "What Purpose.scope holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "unitIds": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AssetUnitReference"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "PurposeValueProtocols": {
+   "type": "object",
+   "description": "What Purpose.valueProtocols holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "edition": {
+     "type": "string"
+    },
+    "identifier": {
+     "type": "string"
+    },
+    "selectedBy": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "DecisionRecordCandidateActions": {
+   "type": "object",
+   "description": "What DecisionRecord.candidateActions holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "admissibilityReason": {
+     "type": "string"
+    },
+    "admissible": {
+     "type": "boolean"
+    },
+    "assumption": {
+     "type": "string"
+    },
+    "breakCondition": {
+     "type": "string"
+    },
+    "key": {
+     "type": "string"
+    },
+    "kind": {
+     "type": "string"
+    },
+    "statement": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "DecisionRecordEvidence": {
+   "type": "object",
+   "description": "What DecisionRecord.evidence holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "readAt": {
+     "type": "string"
+    },
+    "record": {
+     "$ref": "#/$defs/RevisionReference"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "DecisionRecordRejected": {
+   "type": "object",
+   "description": "What DecisionRecord.rejected holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "key": {
+     "type": "string"
+    },
+    "why": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "DecisionRecordValueOfInformation": {
+   "type": "object",
+   "description": "What DecisionRecord.valueOfInformation holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "changesActions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "laterDecisions": {
+     "type": "string"
+    },
+    "nowOrNever": {
+     "type": "boolean"
+    },
+    "requiredBy": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "RequirementModality": {
+   "type": "object",
+   "description": "What Requirement.modality holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "capture": {
+     "type": "string"
+    },
+    "confirmedAt": {
+     "type": "string"
+    },
+    "confirmedBy": {
+     "type": "string"
+    },
+    "parserVersion": {
+     "type": "number"
+    },
+    "proposedAt": {
+     "type": "string"
+    },
+    "proposedBy": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string"
+    },
+    "value": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "RequirementScope": {
+   "type": "object",
+   "description": "What Requirement.scope holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "unitIds": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AssetUnitReference"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "InformationRequirementLoin": {
+   "type": "object",
+   "description": "What InformationRequirement.loin holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "alphanumerical": {
+     "type": "string"
+    },
+    "documentation": {
+     "type": "string"
+    },
+    "geometrical": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "InformationRequirementScope": {
+   "type": "object",
+   "description": "What InformationRequirement.scope holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "unitIds": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AssetUnitReference"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ }
+}

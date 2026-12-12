@@ -1,0 +1,1515 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/bimei/lite-s/0.3.0/shared.schema.json",
+ "$comment": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026. Generated from lite_s_shared 0.3.0. Do not edit. Status: draft below 1.0; may break. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), © 2026 ChangeAgents AEC Pty Ltd. Address: Classes: https://w3id.org/bimei/lite-s/<module>/<name>, with no version; a field has no address of its own. Files: https://w3id.org/bimei/lite-s/<version>/<file>.",
+ "title": "LITE Schema Shared records module 0.3.0",
+ "description": "The record kinds of the Shared records module. A record of a loosened kind (Party, AssetRoleHolding, PartyRelationship, AssetExternalIdentifier, TraceLink, Edition, DocumentExport) travels as a statement another tool can make in its own terms, with LITE's own fields, where it has any, beside it in the revision's extension lite-p:record.",
+ "$defs": {
+  "AssetUnitReference": {
+   "type": "string",
+   "description": "An Asset Unit, by its identifier. Every statement field that names only an Asset Unit takes this one type, and one that may name a record or an Asset Unit takes RecordOrAssetUnitReference. A Trace link's Asset Unit end, and the subjectAssetUnit of an Accountable Claim and of a Finding, give the unit's lasting identifier, the one that survives a copy, and only for a unit the package carries; rule CR-33 checks the last two. Any other field of this type still gives the issuing workspace's own unit identifier, and it is not checked for being carried."
+  },
+  "RecordCode": {
+   "type": "string",
+   "pattern": "^[A-Z]{2,3}-[0-9]{1,8}$",
+   "description": "A record's code inside the workspace that minted it, such as RQ-0001. Unique only inside that workspace, so it is never cited without the workspace."
+  },
+  "Guid": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+   "description": "An identifier that survives copying, import, merge and exchange."
+  },
+  "Fingerprint": {
+   "type": "string",
+   "pattern": "^sha256-[0-9a-f]{64}$",
+   "description": "The sha-256 of exactly the bytes of one file, written as sha256- and 64 lower-case hexadecimal digits. A package never holds its own fingerprint: the receiver records it. A record carries no fingerprint of its own below 1.0."
+  },
+  "PartyKindValues": {
+   "type": "string",
+   "enum": [
+    "individual",
+    "machine",
+    "organisation"
+   ],
+   "description": "The values of Party.kind, in the application's own words."
+  },
+  "PartyEntityRoleValues": {
+   "type": "string",
+   "enum": [
+    "Demand Entity",
+    "Owner",
+    "Supply Entity"
+   ],
+   "description": "The values of Party.entityRole, in the application's own words."
+  },
+  "PartyIso19650PartyValues": {
+   "type": "string",
+   "enum": [
+    "Appointed Party",
+    "Appointing Party",
+    "Lead Appointed Party"
+   ],
+   "description": "The values of Party.iso19650Party, in the application's own words."
+  },
+  "AssetRoleHoldingRoleValues": {
+   "type": "string",
+   "enum": [
+    "Builder",
+    "Designer",
+    "Developer",
+    "Maintainer",
+    "Operator",
+    "Owner",
+    "Regulator",
+    "Supplier"
+   ],
+   "description": "The values of AssetRoleHolding.role, in the application's own words."
+  },
+  "PartyRelationshipKindValues": {
+   "type": "string",
+   "enum": [
+    "actsFor",
+    "appointment",
+    "collaboration",
+    "informationExchange",
+    "supervision"
+   ],
+   "description": "The values of PartyRelationship.kind, in the application's own words."
+  },
+  "PartyRelationshipStateValues": {
+   "type": "string",
+   "enum": [
+    "active",
+    "ended"
+   ],
+   "description": "The values of PartyRelationship.state, in the application's own words."
+  },
+  "AssetExternalIdentifierSchemeValues": {
+   "type": "string",
+   "enum": [
+    "Batch or lot",
+    "CMMS",
+    "Client register",
+    "GIAI",
+    "GLN",
+    "GRAI",
+    "GTIN",
+    "Ledger transaction",
+    "Linear reference",
+    "Reference designation",
+    "Serial",
+    "Timestamp",
+    "Token",
+    "UPRN",
+    "Valuation report",
+    "sGTIN"
+   ],
+   "description": "The values of AssetExternalIdentifier.scheme, in the application's own words."
+  },
+  "TraceLinkPredicateValues": {
+   "type": "string",
+   "enum": [
+    "allocated-to",
+    "collected-by",
+    "computed-from",
+    "conflicts-with",
+    "decomposes",
+    "delivered-as",
+    "derives-from",
+    "duplicates",
+    "evidenced-by",
+    "exchanged-as",
+    "intends-outcome",
+    "measured-by",
+    "proxy-for",
+    "responds-to",
+    "result-of",
+    "satisfies",
+    "specified-by",
+    "supersedes",
+    "target-for",
+    "verified-by"
+   ],
+   "description": "The values of TraceLink.predicate, in the application's own words."
+  },
+  "TraceLinkResponseValues": {
+   "type": "string",
+   "enum": [
+    "challenges",
+    "settles",
+    "upholds"
+   ],
+   "description": "The values of TraceLink.response, in the application's own words."
+  },
+  "TraceLinkResolutionStateValues": {
+   "type": "string",
+   "enum": [
+    "accepted",
+    "open",
+    "rejected",
+    "resolved"
+   ],
+   "description": "The values of TraceLink.resolutionState, in the application's own words."
+  },
+  "TraceLinkStateValues": {
+   "type": "string",
+   "enum": [
+    "asserted",
+    "withdrawn"
+   ],
+   "description": "The values of TraceLink.state, in the application's own words."
+  },
+  "EditionStatusValues": {
+   "type": "string",
+   "enum": [
+    "issued",
+    "not-derivable",
+    "provisional"
+   ],
+   "description": "The values of Edition.status, in the application's own words."
+  },
+  "EditionStateValues": {
+   "type": "string",
+   "enum": [
+    "issued",
+    "withdrawn"
+   ],
+   "description": "The values of Edition.state, in the application's own words."
+  },
+  "DocumentExportFormatValues": {
+   "type": "string",
+   "enum": [
+    "docx",
+    "html",
+    "ids",
+    "json",
+    "markdown",
+    "pdf",
+    "xlsx"
+   ],
+   "description": "The values of DocumentExport.format, in the application's own words."
+  },
+  "DocumentExportRenderingValues": {
+   "type": "string",
+   "enum": [
+    "full",
+    "original",
+    "reading"
+   ],
+   "description": "The values of DocumentExport.rendering, in the application's own words."
+  },
+  "DocumentExportDestinationValues": {
+   "type": "string",
+   "enum": [
+    "cde",
+    "download",
+    "folder"
+   ],
+   "description": "The values of DocumentExport.destination, in the application's own words."
+  },
+  "DocumentExportStateValues": {
+   "type": "string",
+   "enum": [
+    "written"
+   ],
+   "description": "The values of DocumentExport.state, in the application's own words."
+  },
+  "RevisionReference": {
+   "type": "object",
+   "description": "A reference that names one exact revision of a record, so what was relied on cannot drift.",
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/RecordCode"
+    },
+    "revisionId": {
+     "$ref": "#/$defs/Guid"
+    },
+    "workspace": {
+     "$ref": "#/$defs/Guid",
+     "description": "The workspace that minted the code, where it is not the package's own. A reference that names a workspace other than the package's own (issuedFrom.id) names a revision of that workspace: it is never matched to a revision the package carries, even where the identifiers are the same."
+    }
+   },
+   "required": [
+    "code",
+    "revisionId"
+   ],
+   "additionalProperties": false
+  },
+  "Party": {
+   "type": "object",
+   "description": "A person, organisation or machine taking part in the workspace.",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "The name of the person, organisation or machine, as the issuing workspace records it."
+    },
+    "kind": {
+     "$ref": "#/$defs/PartyKindValues",
+     "description": "Whether the Party is a person, an organisation or a machine."
+    },
+    "entityRole": {
+     "$ref": "#/$defs/PartyEntityRoleValues",
+     "description": "Which side of an exchange the Party sits on."
+    },
+    "iso19650Party": {
+     "$ref": "#/$defs/PartyIso19650PartyValues",
+     "description": "Which of the three parties of ISO 19650 the Party is said to be, where anybody said so. It is indicative, and does not take the place of the side of the exchange."
+    },
+    "descriptor": {
+     "type": "string",
+     "description": "A few words on who the Party is or what it does here."
+    },
+    "retired": {
+     "type": "boolean",
+     "description": "True once the Party no longer takes part. A retired Party's record is kept, never deleted."
+    },
+    "principal": {
+     "type": "string",
+     "description": "For a machine, the person who answers for what it produces, by that person's Party code."
+    }
+   },
+   "required": [
+    "name",
+    "kind"
+   ],
+   "additionalProperties": false
+  },
+  "AssetRoleHolding": {
+   "type": "object",
+   "description": "A job somebody holds on one particular asset, such as owning, designing, building or running it.",
+   "properties": {
+    "party": {
+     "type": "string",
+     "description": "The Party that holds the role, by its code."
+    },
+    "assetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "The Asset Unit the role is held on."
+    },
+    "role": {
+     "$ref": "#/$defs/AssetRoleHoldingRoleValues",
+     "description": "The Asset role the Party holds on the Asset Unit, one of the eight standard roles."
+    },
+    "uniclassRo": {
+     "type": "string",
+     "description": "The code in Uniclass's Roles table that the role is anchored to, such as Ro_10_40. Uniclass's publisher is the authority for the code."
+    },
+    "retired": {
+     "type": "boolean",
+     "description": "True once the holding has ended. An ended holding is kept, never deleted."
+    },
+    "fromHolding": {
+     "type": "string",
+     "description": "Where the Party came to hold the role by a transfer, the holding it follows, by its code. That holding ended in the same act."
+    },
+    "fromVerdict": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "Where an acceptance at an Information Gate moved the role, the exact revision of the Information Gate verdict that moved it."
+    }
+   },
+   "required": [
+    "assetUnit",
+    "role"
+   ],
+   "additionalProperties": false
+  },
+  "PartyRelationship": {
+   "type": "object",
+   "description": "A recorded link between two Parties: an appointment, a collaboration, an information exchange, an acting-for link or a supervision.",
+   "properties": {
+    "kind": {
+     "$ref": "#/$defs/PartyRelationshipKindValues",
+     "description": "What kind of relationship this is."
+    },
+    "fromParty": {
+     "type": "string",
+     "description": "The first Party, which appoints, acts or supervises, by its code."
+    },
+    "toParty": {
+     "type": "string",
+     "description": "The second Party, which is appointed, acted for or supervised, by its code."
+    },
+    "fromIso19650Party": {
+     "type": "string",
+     "description": "For an appointment, which of ISO 19650's parties the first Party is in it."
+    },
+    "toIso19650Party": {
+     "type": "string",
+     "description": "For an appointment, which of ISO 19650's parties the second Party is in it."
+    },
+    "reference": {
+     "type": "string",
+     "description": "The two Parties' own reference for the relationship, such as the number of the contract an appointment is made under."
+    },
+    "note": {
+     "type": "string",
+     "description": "A note written beside the relationship."
+    },
+    "scopeAssetUnits": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AssetUnitReference"
+     },
+     "description": "The Asset Units the relationship covers."
+    },
+    "actionStatements": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "For a supervision, the Action Statements it covers, each by its identifier. None listed means every Action Statement."
+    },
+    "state": {
+     "$ref": "#/$defs/PartyRelationshipStateValues",
+     "description": "Whether the relationship holds or has ended."
+    },
+    "summary": {
+     "type": "string",
+     "description": "For an appointment, what it covers, in words."
+    },
+    "designation": {
+     "$ref": "#/$defs/PartyRelationshipDesignation",
+     "description": "For an appointment, a designation it carries, given as a label and the scheme that gives it."
+    },
+    "contractFunctions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/PartyRelationshipContractFunctions"
+     },
+     "description": "For an appointment, what its contract asks of each end in a payment: who applies, certifies, pays, guarantees or authorises, and whether the appointing or the appointed Party does each."
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "additionalProperties": false
+  },
+  "AssetExternalIdentifier": {
+   "type": "object",
+   "description": "One of the other names an asset already has, such as a maintenance-system tag, with who issued it.",
+   "properties": {
+    "assetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "The Asset Unit the identifier is carried for."
+    },
+    "scheme": {
+     "$ref": "#/$defs/AssetExternalIdentifierSchemeValues",
+     "description": "The scheme the identifier belongs to. Every scheme is somebody else's; LITE issues none."
+    },
+    "value": {
+     "type": "string",
+     "description": "The identifier itself, as its issuer wrote it."
+    },
+    "issuer": {
+     "type": "string",
+     "description": "The authority that issued the identifier, never LITE."
+    },
+    "validity": {
+     "description": "The period the issuer's scheme gives the identifier, from and until, either of which may be absent: a year, a year and month, or a full date."
+    },
+    "note": {
+     "type": "string",
+     "description": "A note written beside the identifier. It never carries an amount."
+    },
+    "retired": {
+     "type": "boolean",
+     "description": "True once the entry is withdrawn, as one found wrong. A retired entry is kept, never deleted."
+    }
+   },
+   "required": [
+    "assetUnit",
+    "scheme",
+    "value",
+    "issuer"
+   ],
+   "additionalProperties": false
+  },
+  "TraceLink": {
+   "type": "object",
+   "description": "A stated join between two records, so a question can be walked in both directions.",
+   "properties": {
+    "predicate": {
+     "$ref": "#/$defs/TraceLinkPredicateValues",
+     "description": "What the link says of its two ends."
+    },
+    "source": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The record the link starts from, at the exact revision it was asserted against."
+    },
+    "target": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The record the link points to, at the exact revision it was asserted against, where that end is a record."
+    },
+    "targetAssetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "The Asset Unit the link points to, by its lasting identifier, where that end is an Asset Unit the package carries under assetUnits."
+    },
+    "rationale": {
+     "type": "string",
+     "description": "Why the link holds, in the words of the person who asserted it. A derivation always gives one."
+    },
+    "response": {
+     "$ref": "#/$defs/TraceLinkResponseValues",
+     "description": "What a statement that answers another does to it. A responds-to link always gives one, and no other link carries it."
+    },
+    "resolutionState": {
+     "$ref": "#/$defs/TraceLinkResolutionStateValues",
+     "description": "Where the question the link raises stands. A conflict always carries one."
+    },
+    "acceptanceDecision": {
+     "description": "What accepted a satisfaction, in words a person cites: the meeting, the sign-off or the approval."
+    },
+    "exchangeMilestone": {
+     "type": "number",
+     "description": "The number of the Information Milestone at which an exchange took place. An exchange always gives one."
+    },
+    "assertedBy": {
+     "type": "string",
+     "description": "The Party who asserted the link, by its code."
+    },
+    "note": {
+     "type": "string",
+     "description": "A note written beside the link."
+    },
+    "state": {
+     "$ref": "#/$defs/TraceLinkStateValues",
+     "description": "Whether the link stands or was withdrawn."
+    },
+    "findings": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     },
+     "description": "The Findings the link names, where it names any."
+    }
+   },
+   "required": [
+    "source"
+   ],
+   "additionalProperties": false,
+   "anyOf": [
+    {
+     "required": [
+      "target"
+     ]
+    },
+    {
+     "required": [
+      "targetAssetUnit"
+     ]
+    }
+   ]
+  },
+  "Edition": {
+   "type": "object",
+   "description": "A document frozen at the moment it was issued, with the records it cited as they then stood.",
+   "properties": {
+    "kind": {
+     "type": "string",
+     "description": "The kind of document the Edition is an issue of, by the document catalogue's key."
+    },
+    "assetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "The Asset Unit the document was compiled for. A document for the whole workspace names none."
+    },
+    "parameter": {
+     "type": "string",
+     "description": "What the document was compiled for within its kind, where its kind takes one: an Information Set, or an Information Milestone M1 to M8."
+    },
+    "issuedOn": {
+     "type": "string",
+     "anyOf": [
+      {
+       "format": "date"
+      },
+      {
+       "format": "date-time"
+      }
+     ],
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9]))?$",
+     "description": "When the Edition was issued, as a date or a date and time."
+    },
+    "status": {
+     "$ref": "#/$defs/EditionStatusValues",
+     "description": "The document's status as it was worked out from the work behind it when it was issued. It is derived, never assessed."
+    },
+    "statusWhy": {
+     "type": "string",
+     "description": "The sentence the status was worked out by, as it stood at issue. Without it the status word reads as an assessment."
+    },
+    "sections": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EditionSections"
+     },
+     "description": "The document as it was compiled: every section with its title, its rows and why it is empty where it is. It is carried as issued."
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EditionSources"
+     },
+     "description": "Every record the document cited, by its code and the revision number it was read at, with the record as it then stood. It is carried as issued."
+    },
+    "compileRules": {
+     "type": "string",
+     "description": "The version of the compile rules the document was produced under, so a reader can tell whether compiling it again would ask the same question."
+    },
+    "composition": {
+     "$ref": "#/$defs/EditionComposition",
+     "description": "How the document was put together: its definition as frozen at issue, which gives its title, and the versions and fingerprints of its template and mappings."
+    },
+    "issueContext": {
+     "$ref": "#/$defs/EditionIssueContext",
+     "description": "What it was issued about and how: its subject and scope as named at issue, and any filter or layout it was issued with. It is carried as issued."
+    },
+    "unresolvedSources": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EditionUnresolvedSources"
+     },
+     "description": "What the document cited and could not find when it was issued, each as it was cited."
+    },
+    "documentProfile": {
+     "description": "The document profile the Edition was compiled from, by its code, where it was compiled from one."
+    },
+    "informationSources": {
+     "type": "array",
+     "items": {},
+     "description": "The information about Asset Units the document cited, each by the property and the exact revision of the statement read."
+    },
+    "issuingOrganisation": {
+     "$ref": "#/$defs/EditionIssuingOrganisation",
+     "description": "The organisation that issued the Edition, as a Party by its code, the revision it was read at and the name it then carried; or none."
+    },
+    "issuingPerson": {
+     "$ref": "#/$defs/EditionIssuingPerson",
+     "description": "The person who issued it for that organisation, as a Party by its code, the revision it was read at and the name it then carried, where one is named."
+    },
+    "note": {
+     "type": "string",
+     "description": "A note written beside the Edition."
+    },
+    "state": {
+     "$ref": "#/$defs/EditionStateValues",
+     "description": "Whether the Edition stands."
+    }
+   },
+   "required": [
+    "kind",
+    "issuedOn",
+    "statusWhy",
+    "sections",
+    "sources",
+    "compileRules"
+   ],
+   "additionalProperties": false
+  },
+  "DocumentExport": {
+   "type": "object",
+   "description": "The file that actually left, with its length and fingerprint recorded, so whoever receives it can check it.",
+   "properties": {
+    "edition": {
+     "type": "string",
+     "description": "The Edition the file was written out of, by its code. Every file is written out of one."
+    },
+    "filename": {
+     "type": "string",
+     "description": "The file's name."
+    },
+    "byteLength": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "The file's length in bytes: a whole number, zero or more."
+    },
+    "checksum": {
+     "$ref": "#/$defs/Fingerprint",
+     "description": "The file's fingerprint: \"sha256-\" and 64 lowercase hex characters, the SHA-256 of the bytes written. Whoever holds the file can work it out and compare."
+    },
+    "writtenOn": {
+     "type": "string",
+     "anyOf": [
+      {
+       "format": "date"
+      },
+      {
+       "format": "date-time"
+      }
+     ],
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9]))?$",
+     "description": "When the file was written, as a date or a date and time."
+    },
+    "format": {
+     "$ref": "#/$defs/DocumentExportFormatValues",
+     "description": "The file's format."
+    },
+    "rendering": {
+     "$ref": "#/$defs/DocumentExportRenderingValues",
+     "description": "Which rendering of its Edition the file is. A file that names none is the full copy, or the original where it is JSON."
+    },
+    "mediaType": {
+     "type": "string",
+     "description": "The file's media type, which follows its format."
+    },
+    "destination": {
+     "$ref": "#/$defs/DocumentExportDestinationValues",
+     "description": "Where the file was placed."
+    },
+    "placedIn": {
+     "$ref": "#/$defs/DocumentExportPlacedIn",
+     "description": "For a file placed in a library, where it rests, as the library states it: the library, the folder, the library's own identifier and revision label for the file, and the connector contract the placement used."
+    },
+    "note": {
+     "type": "string",
+     "description": "A note written beside the file. A Word file's note says it is a copy for reuse."
+    },
+    "state": {
+     "$ref": "#/$defs/DocumentExportStateValues",
+     "description": "Whether the file was written."
+    }
+   },
+   "required": [
+    "edition",
+    "filename",
+    "byteLength",
+    "checksum",
+    "writtenOn"
+   ],
+   "additionalProperties": false,
+   "anyOf": [
+    {
+     "required": [
+      "format"
+     ]
+    },
+    {
+     "required": [
+      "rendering"
+     ]
+    }
+   ]
+  },
+  "PartyRelationshipContractFunctions": {
+   "type": "object",
+   "description": "What PartyRelationship.contractFunctions holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "function": {
+     "type": "string"
+    },
+    "heldBy": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "PartyRelationshipDesignation": {
+   "type": "object",
+   "description": "What PartyRelationship.designation holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "label": {
+     "type": "string"
+    },
+    "scheme": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionCompositionDefinitionResourceTemplate": {
+   "type": "object",
+   "description": "What Edition.composition.definition.resourceTemplate holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionCompositionDefinition": {
+   "type": "object",
+   "description": "What Edition.composition.definition holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "collates": {
+     "type": "string"
+    },
+    "compiler": {
+     "type": "string"
+    },
+    "family": {
+     "type": "string"
+    },
+    "flag": {
+     "type": "string"
+    },
+    "key": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "relationship": {
+     "type": "string"
+    },
+    "resourceTemplate": {
+     "$ref": "#/$defs/EditionCompositionDefinitionResourceTemplate"
+    },
+    "scope": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionCompositionFieldBindings": {
+   "type": "object",
+   "description": "What Edition.composition.fieldBindings holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "documents": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "field": {
+     "type": "string"
+    },
+    "set": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string"
+    },
+    "useKind": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionCompositionSectionBindings": {
+   "type": "object",
+   "description": "What Edition.composition.sectionBindings holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "fields": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "from": {
+     "type": "string"
+    },
+    "id": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    },
+    "via": {
+     "type": "string"
+    },
+    "why": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionComposition": {
+   "type": "object",
+   "description": "What Edition.composition holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "catalogueSchemaVersion": {
+     "type": "string"
+    },
+    "definition": {
+     "$ref": "#/$defs/EditionCompositionDefinition"
+    },
+    "fieldBindings": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EditionCompositionFieldBindings"
+     }
+    },
+    "mappingFingerprint": {
+     "type": "string"
+    },
+    "mappingVersion": {
+     "type": "string"
+    },
+    "sectionBindings": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EditionCompositionSectionBindings"
+     }
+    },
+    "templateFingerprint": {
+     "type": "string"
+    },
+    "templateVersion": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionIssueContextLayoutEarlier": {
+   "type": "object",
+   "description": "What Edition.issueContext.layout.earlier holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "entityId": {
+     "type": "string"
+    },
+    "issuedOn": {
+     "type": "string"
+    },
+    "rev": {
+     "type": "number"
+    },
+    "withdrawn": {
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionIssueContextLayoutInForce": {
+   "type": "object",
+   "description": "What Edition.issueContext.layout.inForce holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "kind": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionIssueContextLayout": {
+   "type": "object",
+   "description": "What Edition.issueContext.layout holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "earlier": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EditionIssueContextLayoutEarlier"
+     }
+    },
+    "inForce": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EditionIssueContextLayoutInForce"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionIssueContext": {
+   "type": "object",
+   "description": "What Edition.issueContext holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "layout": {
+     "$ref": "#/$defs/EditionIssueContextLayout"
+    },
+    "originProjectId": {
+     "type": "string"
+    },
+    "scope": {
+     "type": "string"
+    },
+    "subject": {
+     "type": "string"
+    },
+    "subjectName": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionIssuingOrganisation": {
+   "type": "object",
+   "description": "What Edition.issuingOrganisation holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "partyEntityId": {
+     "type": "string"
+    },
+    "rev": {
+     "type": "number"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionIssuingPerson": {
+   "type": "object",
+   "description": "What Edition.issuingPerson holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "partyEntityId": {
+     "type": "string"
+    },
+    "rev": {
+     "type": "number"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionSectionsDependencies": {
+   "type": "object",
+   "description": "What Edition.sections.dependencies holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "entityId": {
+     "type": "string"
+    },
+    "missing": {
+     "type": "boolean"
+    },
+    "rev": {
+     "type": "number"
+    },
+    "revisionId": {
+     "type": "string"
+    },
+    "role": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionSectionsRowsBody": {
+   "type": "object",
+   "description": "What Edition.sections.rows.body holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "acceptanceCriterion": {
+     "type": "string"
+    },
+    "acceptanceRule": {
+     "type": "string"
+    },
+    "acceptanceStatus": {
+     "type": "string"
+    },
+    "actor": {
+     "type": "string"
+    },
+    "aspect": {
+     "type": "string"
+    },
+    "assertedAt": {
+     "type": "string"
+    },
+    "assertedBy": {
+     "type": "string"
+    },
+    "autonomy": {
+     "type": "number"
+    },
+    "capturedBy": {
+     "type": "string"
+    },
+    "cdeReference": {
+     "type": "string"
+    },
+    "conditions": {
+     "type": "string"
+    },
+    "confirmedBy": {
+     "type": "string"
+    },
+    "decision": {
+     "type": "string"
+    },
+    "decisionServed": {
+     "type": "string"
+    },
+    "descriptor": {
+     "type": "string"
+    },
+    "entityRole": {
+     "type": "string"
+    },
+    "evidenceRequired": {
+     "type": "string"
+    },
+    "evidentialMoment": {
+     "type": "number"
+    },
+    "expression": {
+     "type": "string"
+    },
+    "format": {
+     "type": "string"
+    },
+    "identifier": {
+     "type": "string"
+    },
+    "informationPurpose": {
+     "type": "string"
+    },
+    "iso19650": {
+     "type": "string"
+    },
+    "issuedBy": {
+     "type": "string"
+    },
+    "issuedTo": {
+     "type": "string"
+    },
+    "kind": {
+     "type": "string"
+    },
+    "loin": {},
+    "method": {
+     "type": "string"
+    },
+    "milestone": {
+     "type": "number"
+    },
+    "modality": {},
+    "mode": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "objectScope": {
+     "type": "string"
+    },
+    "obligatedSubject": {
+     "type": "string"
+    },
+    "observed": {
+     "type": "string"
+    },
+    "owner": {
+     "type": "string"
+    },
+    "planEntityId": {
+     "type": "string"
+    },
+    "requirementEntityId": {
+     "type": "string"
+    },
+    "requirementRevision": {
+     "type": "string"
+    },
+    "responsibleParty": {
+     "type": "string"
+    },
+    "responsibleRole": {
+     "type": "string"
+    },
+    "retired": {
+     "type": "boolean"
+    },
+    "revision": {
+     "type": "string"
+    },
+    "scope": {},
+    "source": {},
+    "state": {
+     "type": "string"
+    },
+    "statement": {
+     "type": "string"
+    },
+    "store": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    },
+    "unitId": {
+     "type": "string"
+    },
+    "verdict": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "visibility": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionSectionsRowsCells": {
+   "type": "object",
+   "description": "What Edition.sections.rows.cells holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "AssetIdentifier": {
+     "type": "string"
+    },
+    "Category": {
+     "type": "string"
+    },
+    "ChildNames": {
+     "type": "string"
+    },
+    "Company": {
+     "type": "string"
+    },
+    "ComponentNames": {
+     "type": "string"
+    },
+    "Description": {
+     "type": "string"
+    },
+    "Directory": {
+     "type": "string"
+    },
+    "ExtIdentifier": {
+     "type": "string"
+    },
+    "ExtObject": {
+     "type": "string"
+    },
+    "ExtSystem": {
+     "type": "string"
+    },
+    "ExternalFacilityIdentifier": {
+     "type": "string"
+    },
+    "ExternalFacilityObject": {
+     "type": "string"
+    },
+    "ExternalIdentifier": {
+     "type": "string"
+    },
+    "ExternalObject": {
+     "type": "string"
+    },
+    "ExternalSystem": {
+     "type": "string"
+    },
+    "File": {
+     "type": "string"
+    },
+    "FloorName": {
+     "type": "string"
+    },
+    "GivenName": {
+     "type": "string"
+    },
+    "Name": {
+     "type": "string"
+    },
+    "ParentName": {
+     "type": "string"
+    },
+    "Reference": {
+     "type": "string"
+    },
+    "RowName": {
+     "type": "string"
+    },
+    "SheetName": {
+     "type": "string"
+    },
+    "SiteName": {
+     "type": "string"
+    },
+    "Space": {
+     "type": "string"
+    },
+    "TypeName": {
+     "type": "string"
+    },
+    "Value": {
+     "type": "string"
+    },
+    "code": {
+     "type": "string"
+    },
+    "system": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionSectionsRowsRevision": {
+   "type": "object",
+   "description": "What Edition.sections.rows.revision holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "rev": {
+     "type": "number"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionSectionsRows": {
+   "type": "object",
+   "description": "What Edition.sections.rows holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "body": {
+     "$ref": "#/$defs/EditionSectionsRowsBody"
+    },
+    "cells": {
+     "$ref": "#/$defs/EditionSectionsRowsCells"
+    },
+    "dependencies": {
+     "type": "array",
+     "items": {}
+    },
+    "depth": {
+     "type": "number"
+    },
+    "details": {
+     "type": "array",
+     "items": {}
+    },
+    "detailsOpen": {
+     "type": "boolean"
+    },
+    "entityId": {
+     "type": "string"
+    },
+    "entityRole": {
+     "type": "string"
+    },
+    "exchangeMilestone": {
+     "type": "number"
+    },
+    "field": {
+     "type": "string"
+    },
+    "from": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "label": {
+     "type": "string"
+    },
+    "modality": {
+     "type": "string"
+    },
+    "present": {
+     "type": "boolean"
+    },
+    "recordedAt": {
+     "type": "string"
+    },
+    "recordedBy": {
+     "type": "string"
+    },
+    "requirement": {
+     "type": "string"
+    },
+    "revision": {
+     "$ref": "#/$defs/EditionSectionsRowsRevision"
+    },
+    "sheet": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string"
+    },
+    "sourceKey": {
+     "type": "string"
+    },
+    "sourceMetadata": {
+     "type": "array",
+     "items": {}
+    },
+    "state": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    },
+    "under": {
+     "type": "string"
+    },
+    "unitId": {
+     "type": "string"
+    },
+    "value": {},
+    "verdict": {
+     "type": "string"
+    },
+    "via": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionSections": {
+   "type": "object",
+   "description": "What Edition.sections holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "dependencies": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EditionSectionsDependencies"
+     }
+    },
+    "empty": {
+     "type": "boolean"
+    },
+    "emptyReason": {
+     "type": "string"
+    },
+    "fields": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "from": {
+     "type": "string"
+    },
+    "id": {
+     "type": "string"
+    },
+    "maturity": {
+     "type": "string"
+    },
+    "recordNames": {},
+    "records": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EditionSectionsRows"
+     }
+    },
+    "title": {
+     "type": "string"
+    },
+    "via": {
+     "type": "string"
+    },
+    "why": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionSources": {
+   "type": "object",
+   "description": "What Edition.sources holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "at": {
+     "type": "string"
+    },
+    "body": {},
+    "by": {
+     "type": "string"
+    },
+    "headRevAtIssue": {
+     "type": "number"
+    },
+    "id": {
+     "type": "string"
+    },
+    "missing": {
+     "type": "boolean"
+    },
+    "originProjectId": {
+     "type": "string"
+    },
+    "rev": {
+     "type": "number"
+    },
+    "revisionId": {
+     "type": "string"
+    },
+    "roles": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EditionUnresolvedSources": {
+   "type": "object",
+   "description": "What Edition.unresolvedSources holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "entityId": {
+     "type": "string"
+    },
+    "missing": {
+     "type": "boolean"
+    },
+    "revisionId": {
+     "type": "string"
+    },
+    "role": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "DocumentExportPlacedIn": {
+   "type": "object",
+   "description": "What DocumentExport.placedIn holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "containerReference": {
+     "type": "string"
+    },
+    "containerRevision": {
+     "type": "string"
+    },
+    "contract": {
+     "type": "string"
+    },
+    "folder": {
+     "type": "string"
+    },
+    "statedBy": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ }
+}

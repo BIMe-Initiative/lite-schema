@@ -1,0 +1,84 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.3.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-worked-independent-evidence",
+ "revision": "A",
+ "title": "Conformance package from the worked-independent-evidence sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "synthetic-project-specifier",
+ "issuedOn": "2026-09-23T01:00:00.000Z",
+ "asOf": "2026-09-23T01:00:00.000Z",
+ "issuedFrom": {
+  "id": "76830cbb-c3d6-400d-8bc6-fa52095c2703",
+  "name": "worked-independent-evidence (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "synthetic-installation-recorder"
+  }
+ ],
+ "assetUnits": [
+  {
+   "guid": "e1ff3eb7-3132-474a-8e7b-3684b17559c7",
+   "name": "Synthetic door assembly 1"
+  }
+ ],
+ "actors": [
+  {
+   "id": "synthetic-project-specifier",
+   "code": "PT-0001",
+   "name": "Synthetic project specifier",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "synthetic-installation-recorder",
+   "code": "PT-0002",
+   "name": "Synthetic installation recorder",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "c587ea3b-81f0-4721-84de-7c9c728c2ebd",
+   "code": "PT-0009",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "name": "Fictional drone imagery service",
+    "kind": "machine",
+    "entityRole": "Supply Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "00000000-0000-4000-8000-000000000007",
+   "code": "VR-0003",
+   "kind": "checks:VerificationResult",
+   "rev": 1,
+   "at": "2026-09-20T06:00:00.000Z",
+   "body": {
+    "requirement": {
+     "code": "RQ-0002",
+     "revisionId": "eb4cbe55-1afe-42be-8267-c9dbdd688c86"
+    },
+    "plan": "VP-0003",
+    "method": "inspection",
+    "observed": "Synthetic drone imagery: the frame of door 2 stands plumb.",
+    "verdict": "pass",
+    "assertedAt": "2026-09-20T06:00:00.000Z",
+    "assertedBy": "PT-0009"
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+# Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026.
+name: "Comment on the LITE Schema"
+description: "A comment on one version of the LITE Schema, read and answered at that version."
+title: "Comment: "
+body:
+  - type: markdown
+    attributes:
+      value: "Each comment is answered accepted, accepted in part, or not accepted, with a reason. Comments are gathered by version of the LITE Schema, and read and answered at each version, not by a deadline. A comment on a key goes to DOCie keys on GitHub, https://github.com/docie-keys, through the comment form of the repository that publishes the key, not here."
+  - type: dropdown
+    id: version
+    attributes:
+      label: "Schema version"
+      options: ["0.3.0", "0.2.0", "0.1.0"]
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: "File"
+      description: "The file the comment is about, and where in it if you can say."
+      placeholder: "need.linkml.yaml, class Requirement"
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: "Type of comment"
+      options: ["General", "Technical", "Editorial"]
+    validations:
+      required: true
+  - type: textarea
+    id: comment
+    attributes:
+      label: "Comment"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: "Proposed change"
+      description: "The words or the change you would make, if you have one."
+  - type: dropdown
+    id: name
+    attributes:
+      label: "May we name you?"
+      description: "Your GitHub name shows on this issue whatever you choose. This asks whether we may name you where the comments on a version are answered together."
+      options: ["Yes, you may name me", "No, do not name me"]
+    validations:
+      required: true

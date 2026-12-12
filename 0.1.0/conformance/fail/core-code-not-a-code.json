@@ -1,0 +1,68 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.1.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-worked-claim",
+ "revision": "A",
+ "title": "Conformance package from the worked-claim sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "synthetic-project-specifier",
+ "issuedOn": "2026-09-23T01:00:00.000Z",
+ "asOf": "2026-09-23T01:00:00.000Z",
+ "issuedFrom": {
+  "id": "76830cbb-c3d6-400d-8bc6-fa52095c2703",
+  "name": "worked-claim (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "synthetic-installation-recorder"
+  }
+ ],
+ "actors": [
+  {
+   "id": "synthetic-project-specifier",
+   "code": "PT-0001",
+   "name": "Synthetic project specifier",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "synthetic-installation-recorder",
+   "code": "PT-0002",
+   "name": "Synthetic installation recorder",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "aec8f610-3638-4956-8724-c45e3a06d742",
+   "code": "requirement one",
+   "kind": "declaration:ClaimDependency",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "parentEntityId": "CL-0002",
+    "relation": "rests-on",
+    "state": "asserted",
+    "rationale": "This documentation claim rests on the cited source claim.",
+    "author": "PT-0003",
+    "authority": "Fictional reviewer",
+    "at": "2026-09-23T01:00:00.000Z",
+    "reason": "Explicit dependency",
+    "decisionMode": "person",
+    "child": {
+     "code": "CL-0001",
+     "revisionId": "66ab57df-bde6-42eb-87c8-161d2f6a097e"
+    }
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 1, published 12 December 2026."
+  }
+ ]
+}

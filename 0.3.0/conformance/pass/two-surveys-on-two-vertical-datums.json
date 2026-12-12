@@ -1,0 +1,173 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.3.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-worked-independent-evidence",
+ "revision": "A",
+ "title": "Conformance package from the worked-independent-evidence sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "synthetic-project-specifier",
+ "issuedOn": "2026-09-23T01:00:00.000Z",
+ "asOf": "2026-09-23T01:00:00.000Z",
+ "issuedFrom": {
+  "id": "76830cbb-c3d6-400d-8bc6-fa52095c2703",
+  "name": "worked-independent-evidence (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "synthetic-installation-recorder"
+  }
+ ],
+ "assetUnits": [
+  {
+   "guid": "e1ff3eb7-3132-474a-8e7b-3684b17559c7",
+   "name": "Synthetic door assembly 1"
+  }
+ ],
+ "actors": [
+  {
+   "id": "synthetic-project-specifier",
+   "code": "PT-0001",
+   "name": "Synthetic project specifier",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "synthetic-installation-recorder",
+   "code": "PT-0002",
+   "name": "Synthetic installation recorder",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "a78413aa-8e6f-4456-89d8-2b6e6f52d388",
+   "code": "ER-0003",
+   "kind": "delivery:EvidenceReference",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "identifier": "SYN-SURVEY-1",
+    "store": "Fictional survey archive",
+    "version": "1",
+    "checksum": "sha256-f7f0709a811effbb4b464c86395dee878688d196694c3517c337bcbeb2deed0d",
+    "capturedBy": "PT-0007",
+    "visibility": "project",
+    "note": "Synthetic survey: door 1 leans 9 mm out of plumb.",
+    "capture": {
+     "method": "survey",
+     "instrument": "Fictional total station SYN-TS-1",
+     "capturedAt": "2026-09-20",
+     "spatialReference": {
+      "horizontalCrs": "Fictional site grid",
+      "verticalDatum": "NAVD 88",
+      "units": "mm"
+     },
+     "uncertainty": {
+      "value": 1.5,
+      "unit": "mm",
+      "basis": "The instrument’s stated accuracy at the distance measured"
+     },
+     "calibrationReference": "Fictional calibration certificate SYN-CAL-1",
+     "coverage": "The leaves of door 1 and door 2",
+     "timeProof": {
+      "scheme": "Timestamp",
+      "issuer": "Fictional timestamp authority",
+      "at": "2026-09-20T05:00:00Z",
+      "value": "SYN-TSA-0001",
+      "covers": "sha256-f7f0709a811effbb4b464c86395dee878688d196694c3517c337bcbeb2deed0d"
+     }
+    }
+   }
+  },
+  {
+   "revisionId": "e6f5b654-dc1a-42ca-80d5-7ae5ad2330c3",
+   "code": "ER-0004",
+   "kind": "delivery:EvidenceReference",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "identifier": "SYN-OWN-CHECK-1",
+    "store": "Fictional site records",
+    "version": "1",
+    "capturedBy": "PT-0004",
+    "visibility": "project",
+    "note": "Synthetic: the builder’s own check of the leaves.",
+    "capture": {
+     "method": "survey",
+     "capturedAt": "2026-09-19",
+     "spatialReference": {
+      "verticalDatum": "NGVD 29",
+      "units": "mm"
+     }
+    }
+   }
+  },
+  {
+   "revisionId": "f7d56838-4c5a-42bd-8dab-db35f9c3fbe5",
+   "code": "FG-0001",
+   "kind": "checks:Finding",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "about": [
+    "e1ff3eb7-3132-474a-8e7b-3684b17559c7"
+   ],
+   "body": {
+    "requirement": {
+     "code": "RQ-0001",
+     "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+    },
+    "subjectAssetUnit": "e1ff3eb7-3132-474a-8e7b-3684b17559c7",
+    "trigger": "verification",
+    "description": "Synthetic commissioning mismatch",
+    "actor": "PT-0001",
+    "authority": "Fictional appointed reviewer for synthetic test only",
+    "at": "2026-09-23T01:00:00.000Z",
+    "reason": "Synthetic workflow exercise",
+    "owner": "PT-0002",
+    "operationalConsequence": "Keep fictional assembly out of service until reviewed.",
+    "construct": "SYN-CONSTRUCT-01: commissioning completeness, synthetic vocabulary v1",
+    "qualifiers": "SYN-QUAL-01: omitted verification",
+    "scale": "SYN-SCALE-01: installed item",
+    "evidence": [
+     {
+      "code": "ER-0003",
+      "revisionId": "a78413aa-8e6f-4456-89d8-2b6e6f52d388"
+     },
+     {
+      "code": "ER-0004",
+      "revisionId": "e6f5b654-dc1a-42ca-80d5-7ae5ad2330c3"
+     }
+    ],
+    "verificationResult": {
+     "code": "VR-0001",
+     "revisionId": "3d45f9f2-1c48-43bd-881c-391e38102479"
+    },
+    "externalSystem": "Fictional work-order system",
+    "externalReference": "SYN-NC-08"
+   },
+   "extensions": [
+    {
+     "key": "lite-p:record",
+     "value": {
+      "subjectSnapshot": {
+       "installedDate": "2026-09-21",
+       "supplier": "Synthetic installer",
+       "serialNumber": "SYN-SERIAL-001",
+       "productTypeIdentifier": "SYN-D60-A",
+       "configuration": "Synthetic arrangement B: alternate surrounding assembly; applicability not established."
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026."
+  }
+ ]
+}

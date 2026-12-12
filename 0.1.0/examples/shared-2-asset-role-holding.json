@@ -1,0 +1,80 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.1.0",
+ "status": "draft",
+ "id": "LITE-S-EXAMPLE-SHARED-2",
+ "revision": "A",
+ "title": "Shared records: Asset Role Holding RH-0003 and the records it points at (synthetic)",
+ "kind": "view",
+ "issuedBy": "larkspur-homes",
+ "issuedOn": "2026-10-30T09:00:00.000Z",
+ "asOf": "2026-10-30T09:00:00.000Z",
+ "issuedFrom": {
+  "id": "1a7c5b0e-0000-4000-8000-000000000001",
+  "name": "Larkspur Court (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "pellow-vance-architects"
+  }
+ ],
+ "actors": [
+  {
+   "id": "larkspur-homes",
+   "code": "PT-0001",
+   "name": "Larkspur Homes (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "pellow-vance-architects",
+   "code": "PT-0003",
+   "name": "Pellow Vance Architects (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "larkspur-residents-management",
+   "code": "PT-0011",
+   "name": "Larkspur Residents Management (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000070",
+   "code": "RH-0003",
+   "kind": "shared:AssetRoleHolding",
+   "rev": 1,
+   "at": "2026-10-30T09:00:00.000Z",
+   "body": {
+    "partyEntityId": "PT-0011",
+    "unitId": "1a7c5b0e-0000-4000-9000-000000000001",
+    "role": "Operator",
+    "uniclassRo": "Ro_10_40",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000011",
+   "code": "PT-0011",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "retired": false,
+    "name": "Larkspur Residents Management (synthetic)",
+    "kind": "organisation",
+    "entityRole": "Demand Entity"
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 1, published 12 December 2026."
+  }
+ ]
+}

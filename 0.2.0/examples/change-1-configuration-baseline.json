@@ -1,0 +1,1040 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.2.0",
+ "status": "draft",
+ "id": "LITE-S-EXAMPLE-CHANGE-1",
+ "revision": "A",
+ "title": "Change: Configuration Baseline BL-0001 and some of the records it points at (synthetic)",
+ "kind": "view",
+ "issuedBy": "larkspur-homes",
+ "issuedOn": "2026-10-29T15:00:00.000Z",
+ "asOf": "2026-10-29T15:00:00.000Z",
+ "issuedFrom": {
+  "id": "1a7c5b0e-0000-4000-8000-000000000001",
+  "name": "Larkspur Court (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "pellow-vance-architects"
+  }
+ ],
+ "actors": [
+  {
+   "id": "larkspur-homes",
+   "code": "PT-0001",
+   "name": "Larkspur Homes (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "pellow-vance-architects",
+   "code": "PT-0003",
+   "name": "Pellow Vance Architects (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "hana-sato",
+   "code": "PT-0013",
+   "name": "Hana Sato",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "tom-achebe",
+   "code": "PT-0004",
+   "name": "Tom Achebe",
+   "kind": "individual",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "nadia-kerr",
+   "code": "PT-0008",
+   "name": "Nadia Kerr",
+   "kind": "individual",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "imogen-hale",
+   "code": "PT-0002",
+   "name": "Imogen Hale",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "sara-lindqvist",
+   "code": "PT-0006",
+   "name": "Sara Lindqvist",
+   "kind": "individual",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "hexley-structural",
+   "code": "PT-0009",
+   "name": "Hexley Structural (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "tolland-sprinklers",
+   "code": "PT-0007",
+   "name": "Tolland Sprinklers (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000060",
+   "code": "BL-0001",
+   "kind": "change:ConfigurationBaseline",
+   "rev": 1,
+   "at": "2026-10-29T15:00:00.000Z",
+   "body": {
+    "name": "Larkspur Court accepted state before the sprinkler head substitution (synthetic)",
+    "scope": "Every record and Asset Unit of Larkspur Court (synthetic)",
+    "sourceContext": "Synthetic records only; no external source versions apply.",
+    "acceptedBy": "PT-0005",
+    "acceptedAt": "2026-10-29T15:00:00.000Z",
+    "basis": {
+     "records": [
+      {
+       "type": "competenceAttestation",
+       "record": {
+        "code": "AT-0001",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000040"
+       }
+      },
+      {
+       "type": "competenceAttestation",
+       "record": {
+        "code": "AT-0002",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000041"
+       }
+      },
+      {
+       "type": "competenceAttestation",
+       "record": {
+        "code": "AT-0003",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000042"
+       }
+      },
+      {
+       "type": "competenceAttestation",
+       "record": {
+        "code": "AT-0004",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000043"
+       }
+      },
+      {
+       "type": "shared:Edition",
+       "record": {
+        "code": "ED-0001",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000044"
+       }
+      },
+      {
+       "type": "shared:Edition",
+       "record": {
+        "code": "ED-0002",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000045"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0001",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000028"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0002",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000029"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0003",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000030"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0004",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000031"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0005",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000032"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0006",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000033"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0007",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000034"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0008",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000035"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0009",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000036"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0010",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000037"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0011",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000038"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0012",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000039"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0013",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000051"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0014",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000052"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0015",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000053"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0016",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000058"
+       }
+      },
+      {
+       "type": "delivery:EvidenceReference",
+       "record": {
+        "code": "ER-0017",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000059"
+       }
+      },
+      {
+       "type": "acceptance:InformationGateVerdict",
+       "record": {
+        "code": "GV-0001",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000057"
+       }
+      },
+      {
+       "type": "shared:AssetExternalIdentifier",
+       "record": {
+        "code": "PE-0001",
+        "revisionId": "1a7c5b0e-0000-4000-b000-000000000001"
+       }
+      },
+      {
+       "type": "shared:AssetExternalIdentifier",
+       "record": {
+        "code": "PE-0002",
+        "revisionId": "1a7c5b0e-0000-4000-b000-000000000002"
+       }
+      },
+      {
+       "type": "need:Purpose",
+       "record": {
+        "code": "PI-001",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000046"
+       }
+      },
+      {
+       "type": "shared:PartyRelationship",
+       "record": {
+        "code": "PR-0001",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000014"
+       }
+      },
+      {
+       "type": "shared:PartyRelationship",
+       "record": {
+        "code": "PR-0002",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000015"
+       }
+      },
+      {
+       "type": "shared:PartyRelationship",
+       "record": {
+        "code": "PR-0003",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000016"
+       }
+      },
+      {
+       "type": "shared:PartyRelationship",
+       "record": {
+        "code": "PR-0004",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000017"
+       }
+      },
+      {
+       "type": "shared:PartyRelationship",
+       "record": {
+        "code": "PR-0005",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000018"
+       }
+      },
+      {
+       "type": "shared:PartyRelationship",
+       "record": {
+        "code": "PR-0006",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000021"
+       }
+      },
+      {
+       "type": "shared:PartyRelationship",
+       "record": {
+        "code": "PR-0007",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000022"
+       }
+      },
+      {
+       "type": "shared:PartyRelationship",
+       "record": {
+        "code": "PR-0008",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000023"
+       }
+      },
+      {
+       "type": "shared:PartyRelationship",
+       "record": {
+        "code": "PR-0009",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000024"
+       }
+      },
+      {
+       "type": "shared:PartyRelationship",
+       "record": {
+        "code": "PR-0010",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000025"
+       }
+      },
+      {
+       "type": "shared:Party",
+       "record": {
+        "code": "PT-0001",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000001"
+       }
+      },
+      {
+       "type": "shared:Party",
+       "record": {
+        "code": "PT-0002",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000002"
+       }
+      },
+      {
+       "type": "shared:Party",
+       "record": {
+        "code": "PT-0003",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000003"
+       }
+      },
+      {
+       "type": "shared:Party",
+       "record": {
+        "code": "PT-0004",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000004"
+       }
+      },
+      {
+       "type": "shared:Party",
+       "record": {
+        "code": "PT-0005",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000005"
+       }
+      },
+      {
+       "type": "shared:Party",
+       "record": {
+        "code": "PT-0006",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000006"
+       }
+      },
+      {
+       "type": "shared:Party",
+       "record": {
+        "code": "PT-0007",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000007"
+       }
+      },
+      {
+       "type": "shared:Party",
+       "record": {
+        "code": "PT-0008",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000008"
+       }
+      },
+      {
+       "type": "shared:Party",
+       "record": {
+        "code": "PT-0009",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000009"
+       }
+      },
+      {
+       "type": "shared:Party",
+       "record": {
+        "code": "PT-0010",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000010"
+       }
+      },
+      {
+       "type": "shared:Party",
+       "record": {
+        "code": "PT-0011",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000011"
+       }
+      },
+      {
+       "type": "shared:Party",
+       "record": {
+        "code": "PT-0012",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000012"
+       }
+      },
+      {
+       "type": "shared:Party",
+       "record": {
+        "code": "PT-0013",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000013"
+       }
+      },
+      {
+       "type": "shared:AssetRoleHolding",
+       "record": {
+        "code": "RH-0001",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000026"
+       }
+      },
+      {
+       "type": "shared:AssetRoleHolding",
+       "record": {
+        "code": "RH-0002",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000027"
+       }
+      },
+      {
+       "type": "need:Requirement",
+       "record": {
+        "code": "RQ-0001",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000047"
+       }
+      },
+      {
+       "type": "need:Requirement",
+       "record": {
+        "code": "RQ-0002",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000048"
+       }
+      },
+      {
+       "type": "need:Requirement",
+       "record": {
+        "code": "RQ-0003",
+        "revisionId": "1a7c5b0e-0000-4000-d000-000000000001"
+       }
+      },
+      {
+       "type": "shared:TraceLink",
+       "record": {
+        "code": "TL-0001",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000049"
+       }
+      },
+      {
+       "type": "shared:TraceLink",
+       "record": {
+        "code": "TL-0002",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000050"
+       }
+      },
+      {
+       "type": "shared:TraceLink",
+       "record": {
+        "code": "TL-0003",
+        "revisionId": "1a7c5b0e-0000-4000-d000-000000000002"
+       }
+      },
+      {
+       "type": "plan:VerificationPlan",
+       "record": {
+        "code": "VP-0001",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000054"
+       }
+      },
+      {
+       "type": "plan:VerificationPlan",
+       "record": {
+        "code": "VP-0002",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000055"
+       }
+      }
+     ],
+     "units": [
+      {
+       "id": "1a7c5b0e-0000-4000-9000-000000000001",
+       "name": "Larkspur Court (synthetic)",
+       "status": "provisional",
+       "scaleHistory": [],
+       "ownCycle": false,
+       "members": [
+        {
+         "memberId": "1a7c5b0e-0000-4000-c000-000000000001",
+         "type": "unit",
+         "ref": "1a7c5b0e-0000-4000-9000-000000000007",
+         "relation": "dependent"
+        }
+       ],
+       "interfaces": [],
+       "purposes": [],
+       "actors": {
+        "supplyEntities": []
+       },
+       "production": {},
+       "procurement": {},
+       "dfd": {
+        "disassembly": false,
+        "reuse": false
+       },
+       "physical": {
+        "shape": "A residential building of fourteen storeys and ninety-six flats (synthetic)",
+        "size": {},
+        "functionalAttrs": [],
+        "compliance": {
+         "standards": [],
+         "codes": []
+        },
+        "performanceAttrs": [],
+        "deliveryCriteria": []
+       },
+       "informationUses": [],
+       "resources": {
+        "needed": {
+         "humanActors": [],
+         "machineActors": [],
+         "methods": []
+        },
+        "available": {
+         "assignedActors": [],
+         "deployedMethods": [],
+         "teamFormed": false
+        }
+       },
+       "actualDigital": {
+        "deliverables": []
+       },
+       "actualPhysical": {},
+       "reuse": {},
+       "reachedMilestones": [],
+       "activeMilestone": 1
+      },
+      {
+       "id": "1a7c5b0e-0000-4000-9000-000000000002",
+       "name": "Sprinkler system (synthetic)",
+       "status": "provisional",
+       "scaleHistory": [],
+       "ownCycle": false,
+       "members": [],
+       "interfaces": [],
+       "purposes": [],
+       "actors": {
+        "supplyEntities": []
+       },
+       "production": {},
+       "procurement": {},
+       "dfd": {
+        "disassembly": false,
+        "reuse": false
+       },
+       "physical": {
+        "size": {},
+        "functionalAttrs": [],
+        "compliance": {
+         "standards": [],
+         "codes": []
+        },
+        "performanceAttrs": [],
+        "deliveryCriteria": []
+       },
+       "informationUses": [],
+       "resources": {
+        "needed": {
+         "humanActors": [],
+         "machineActors": [],
+         "methods": []
+        },
+        "available": {
+         "assignedActors": [],
+         "deployedMethods": [],
+         "teamFormed": false
+        }
+       },
+       "actualDigital": {
+        "deliverables": []
+       },
+       "actualPhysical": {},
+       "reuse": {},
+       "reachedMilestones": [],
+       "activeMilestone": 1
+      },
+      {
+       "id": "1a7c5b0e-0000-4000-9000-000000000003",
+       "name": "Smoke control system (synthetic)",
+       "status": "provisional",
+       "scaleHistory": [],
+       "ownCycle": false,
+       "members": [],
+       "interfaces": [],
+       "purposes": [],
+       "actors": {
+        "supplyEntities": []
+       },
+       "production": {},
+       "procurement": {},
+       "dfd": {
+        "disassembly": false,
+        "reuse": false
+       },
+       "physical": {
+        "size": {},
+        "functionalAttrs": [],
+        "compliance": {
+         "standards": [],
+         "codes": []
+        },
+        "performanceAttrs": [],
+        "deliveryCriteria": []
+       },
+       "informationUses": [],
+       "resources": {
+        "needed": {
+         "humanActors": [],
+         "machineActors": [],
+         "methods": []
+        },
+        "available": {
+         "assignedActors": [],
+         "deployedMethods": [],
+         "teamFormed": false
+        }
+       },
+       "actualDigital": {
+        "deliverables": []
+       },
+       "actualPhysical": {},
+       "reuse": {},
+       "reachedMilestones": [],
+       "activeMilestone": 1
+      },
+      {
+       "id": "1a7c5b0e-0000-4000-9000-000000000004",
+       "name": "Flat entrance doors (synthetic)",
+       "status": "provisional",
+       "scaleHistory": [],
+       "ownCycle": false,
+       "members": [],
+       "interfaces": [],
+       "purposes": [],
+       "actors": {
+        "supplyEntities": []
+       },
+       "production": {},
+       "procurement": {},
+       "dfd": {
+        "disassembly": false,
+        "reuse": false
+       },
+       "physical": {
+        "size": {},
+        "functionalAttrs": [],
+        "compliance": {
+         "standards": [],
+         "codes": []
+        },
+        "performanceAttrs": [],
+        "deliveryCriteria": []
+       },
+       "informationUses": [],
+       "resources": {
+        "needed": {
+         "humanActors": [],
+         "machineActors": [],
+         "methods": []
+        },
+        "available": {
+         "assignedActors": [],
+         "deployedMethods": [],
+         "teamFormed": false
+        }
+       },
+       "actualDigital": {
+        "deliverables": []
+       },
+       "actualPhysical": {},
+       "reuse": {},
+       "reachedMilestones": [],
+       "activeMilestone": 1
+      },
+      {
+       "id": "1a7c5b0e-0000-4000-9000-000000000005",
+       "name": "External wall (synthetic)",
+       "status": "provisional",
+       "scaleHistory": [],
+       "ownCycle": false,
+       "members": [],
+       "interfaces": [],
+       "purposes": [],
+       "actors": {
+        "supplyEntities": []
+       },
+       "production": {},
+       "procurement": {},
+       "dfd": {
+        "disassembly": false,
+        "reuse": false
+       },
+       "physical": {
+        "size": {},
+        "functionalAttrs": [],
+        "compliance": {
+         "standards": [],
+         "codes": []
+        },
+        "performanceAttrs": [],
+        "deliveryCriteria": []
+       },
+       "informationUses": [],
+       "resources": {
+        "needed": {
+         "humanActors": [],
+         "machineActors": [],
+         "methods": []
+        },
+        "available": {
+         "assignedActors": [],
+         "deployedMethods": [],
+         "teamFormed": false
+        }
+       },
+       "actualDigital": {
+        "deliverables": []
+       },
+       "actualPhysical": {},
+       "reuse": {},
+       "reachedMilestones": [],
+       "activeMilestone": 1
+      },
+      {
+       "id": "1a7c5b0e-0000-4000-9000-000000000006",
+       "name": "Fire alarm system (synthetic)",
+       "status": "provisional",
+       "scaleHistory": [],
+       "ownCycle": false,
+       "members": [],
+       "interfaces": [],
+       "purposes": [],
+       "actors": {
+        "supplyEntities": []
+       },
+       "production": {},
+       "procurement": {},
+       "dfd": {
+        "disassembly": false,
+        "reuse": false
+       },
+       "physical": {
+        "size": {},
+        "functionalAttrs": [],
+        "compliance": {
+         "standards": [],
+         "codes": []
+        },
+        "performanceAttrs": [],
+        "deliveryCriteria": []
+       },
+       "informationUses": [],
+       "resources": {
+        "needed": {
+         "humanActors": [],
+         "machineActors": [],
+         "methods": []
+        },
+        "available": {
+         "assignedActors": [],
+         "deployedMethods": [],
+         "teamFormed": false
+        }
+       },
+       "actualDigital": {
+        "deliverables": []
+       },
+       "actualPhysical": {},
+       "reuse": {},
+       "reachedMilestones": [],
+       "activeMilestone": 1
+      },
+      {
+       "id": "1a7c5b0e-0000-4000-9000-000000000007",
+       "name": "Heating circulator (synthetic)",
+       "status": "provisional",
+       "scale": "BIME-60",
+       "scaleHistory": [
+        {
+         "scale": "BIME-60",
+         "at": "2026-10-29T09:00:00.000Z",
+         "note": "created"
+        }
+       ],
+       "ownCycle": false,
+       "members": [],
+       "interfaces": [],
+       "purposes": [],
+       "actors": {
+        "supplyEntities": []
+       },
+       "production": {},
+       "procurement": {},
+       "dfd": {
+        "disassembly": false,
+        "reuse": false
+       },
+       "physical": {
+        "size": {},
+        "functionalAttrs": [],
+        "compliance": {
+         "standards": [],
+         "codes": []
+        },
+        "performanceAttrs": [],
+        "deliveryCriteria": []
+       },
+       "informationUses": [],
+       "resources": {
+        "needed": {
+         "humanActors": [],
+         "machineActors": [],
+         "methods": []
+        },
+        "available": {
+         "assignedActors": [],
+         "deployedMethods": [],
+         "teamFormed": false
+        }
+       },
+       "actualDigital": {
+        "deliverables": []
+       },
+       "actualPhysical": {},
+       "reuse": {},
+       "reachedMilestones": [],
+       "activeMilestone": 1
+      }
+     ]
+    },
+    "state": "accepted"
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000014",
+   "code": "PR-0001",
+   "kind": "shared:PartyRelationship",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "kind": "actsFor",
+    "fromParty": "PT-0002",
+    "toParty": "PT-0001",
+    "scopeAssetUnits": [],
+    "state": "active"
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000017",
+   "code": "PR-0004",
+   "kind": "shared:PartyRelationship",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "kind": "actsFor",
+    "fromParty": "PT-0008",
+    "toParty": "PT-0007",
+    "scopeAssetUnits": [],
+    "state": "active"
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000018",
+   "code": "PR-0005",
+   "kind": "shared:PartyRelationship",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "kind": "actsFor",
+    "fromParty": "PT-0013",
+    "toParty": "PT-0011",
+    "scopeAssetUnits": [],
+    "state": "active"
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000001",
+   "code": "PT-0001",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Larkspur Homes (synthetic)",
+    "kind": "organisation",
+    "entityRole": "Demand Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000002",
+   "code": "PT-0002",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Imogen Hale",
+    "kind": "individual",
+    "entityRole": "Demand Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000004",
+   "code": "PT-0004",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Tom Achebe",
+    "kind": "individual",
+    "entityRole": "Supply Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000006",
+   "code": "PT-0006",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Sara Lindqvist",
+    "kind": "individual",
+    "entityRole": "Supply Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000007",
+   "code": "PT-0007",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Tolland Sprinklers (synthetic)",
+    "kind": "organisation",
+    "entityRole": "Supply Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000008",
+   "code": "PT-0008",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Nadia Kerr",
+    "kind": "individual",
+    "entityRole": "Supply Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000009",
+   "code": "PT-0009",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Hexley Structural (synthetic)",
+    "kind": "organisation",
+    "entityRole": "Supply Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000013",
+   "code": "PT-0013",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Hana Sato",
+    "kind": "individual",
+    "entityRole": "Demand Entity",
+    "retired": false
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026."
+  }
+ ]
+}

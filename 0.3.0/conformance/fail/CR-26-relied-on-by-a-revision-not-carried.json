@@ -1,0 +1,137 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.3.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-worked-light-receiving",
+ "revision": "A",
+ "title": "Conformance package from the worked-light-receiving sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "larkspur-homes-synthetic",
+ "issuedOn": "2026-11-21T10:15:00.000Z",
+ "asOf": "2026-11-21T10:15:00.000Z",
+ "issuedFrom": {
+  "id": "1a7c5b0e-0000-4000-8000-000000000001",
+  "name": "worked-light-receiving (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "pellow-vance-architects-synthetic"
+  }
+ ],
+ "assetUnits": [
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000001",
+   "name": "Larkspur Court (synthetic)"
+  },
+  {
+   "guid": "00000000-0000-4000-8000-000000000005",
+   "name": "Synthetic door, level 1"
+  }
+ ],
+ "actors": [
+  {
+   "id": "larkspur-homes-synthetic",
+   "code": "PT-0001",
+   "name": "Larkspur Homes (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "pellow-vance-architects-synthetic",
+   "code": "PT-0003",
+   "name": "Pellow Vance Architects (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "3fbdf001-0bd6-4faa-8fc6-37ab6415cf9b",
+   "code": "IP-0003",
+   "kind": "delivery:InformationPacket",
+   "rev": 1,
+   "at": "2026-11-21T10:15:00.000Z",
+   "about": [
+    "1a7c5b0e-0000-4000-9000-000000000001"
+   ],
+   "body": {
+    "assetUnit": "1a7c5b0e-0000-4000-9000-000000000001",
+    "milestone": 5,
+    "identification": "BWC-LKC-CB17-DECL-03",
+    "version": "B",
+    "kind": "dataset",
+    "codingProfile": "Brantwell site records numbering (synthetic)",
+    "contributions": [],
+    "evidence": [
+     "ER-0019"
+    ],
+    "citedWork": [
+     {
+      "stated": {
+       "assetUnit": "00000000-0000-4000-8000-000000000005",
+       "workspace": "1a7c5b0e-0000-4000-8000-000000000001",
+       "edition": "ED-0001",
+       "documentExport": "DX-0001",
+       "fingerprint": "sha256-0000000000000000000000000000000000000000000000000000000000000005"
+      },
+      "found": {
+       "outcome": "matched",
+       "checkedOn": "2026-10-01T09:00:00.000Z"
+      }
+     }
+    ]
+   },
+   "extensions": [
+    {
+     "key": "lite-p:record",
+     "value": {
+      "retired": false,
+      "sender": {
+       "stated": {
+        "name": "Brantwell Construction (synthetic)",
+        "kind": "organisation",
+        "identifiers": [
+         {
+          "scheme": "Invented organisation number (synthetic)",
+          "issuer": "Invented organisation register (synthetic)",
+          "value": "SYN-ORGANISATION-0001"
+         }
+        ],
+        "issuedFrom": {
+         "name": "Larkspur Court site records (synthetic)",
+         "system": "Brantwell site records (synthetic)"
+        }
+       },
+       "found": {
+        "outcome": "matched",
+        "party": "PT-0005",
+        "matchedOn": "outsideIdentifier",
+        "checkedOn": "2026-11-21"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "workReferences": [
+  {
+   "assetUnit": "00000000-0000-4000-8000-000000000005",
+   "workspace": "1a7c5b0e-0000-4000-8000-000000000001",
+   "edition": "ED-0001",
+   "documentExport": "DX-0001",
+   "fingerprint": "sha256-0000000000000000000000000000000000000000000000000000000000000005",
+   "reliedOnBy": {
+    "code": "IP-0003",
+    "revisionId": "00000000-0000-4000-8000-000000000004"
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026."
+  }
+ ]
+}

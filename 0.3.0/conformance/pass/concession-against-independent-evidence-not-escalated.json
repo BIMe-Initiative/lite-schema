@@ -1,0 +1,312 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.3.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-worked-independent-evidence",
+ "revision": "A",
+ "title": "Conformance package from the worked-independent-evidence sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "synthetic-project-specifier",
+ "issuedOn": "2026-09-23T01:00:00.000Z",
+ "asOf": "2026-09-23T01:00:00.000Z",
+ "issuedFrom": {
+  "id": "76830cbb-c3d6-400d-8bc6-fa52095c2703",
+  "name": "worked-independent-evidence (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "synthetic-installation-recorder"
+  }
+ ],
+ "assetUnits": [
+  {
+   "guid": "e1ff3eb7-3132-474a-8e7b-3684b17559c7",
+   "name": "Synthetic door assembly 1"
+  }
+ ],
+ "actors": [
+  {
+   "id": "synthetic-project-specifier",
+   "code": "PT-0001",
+   "name": "Synthetic project specifier",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "synthetic-installation-recorder",
+   "code": "PT-0002",
+   "name": "Synthetic installation recorder",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "a78413aa-8e6f-4456-89d8-2b6e6f52d388",
+   "code": "ER-0003",
+   "kind": "delivery:EvidenceReference",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "identifier": "SYN-SURVEY-1",
+    "store": "Fictional survey archive",
+    "version": "1",
+    "checksum": "sha256-f7f0709a811effbb4b464c86395dee878688d196694c3517c337bcbeb2deed0d",
+    "capturedBy": "PT-0007",
+    "visibility": "project",
+    "note": "Synthetic survey: door 1 leans 9 mm out of plumb.",
+    "capture": {
+     "method": "survey",
+     "instrument": "Fictional total station SYN-TS-1",
+     "capturedAt": "2026-09-20",
+     "spatialReference": {
+      "horizontalCrs": "Fictional site grid",
+      "verticalDatum": "Fictional site datum",
+      "units": "mm"
+     },
+     "uncertainty": {
+      "value": 1.5,
+      "unit": "mm",
+      "basis": "The instrument’s stated accuracy at the distance measured"
+     },
+     "calibrationReference": "Fictional calibration certificate SYN-CAL-1",
+     "coverage": "The leaves of door 1 and door 2",
+     "timeProof": {
+      "scheme": "Timestamp",
+      "issuer": "Fictional timestamp authority",
+      "at": "2026-09-20T05:00:00Z",
+      "value": "SYN-TSA-0001",
+      "covers": "sha256-f7f0709a811effbb4b464c86395dee878688d196694c3517c337bcbeb2deed0d"
+     }
+    }
+   }
+  },
+  {
+   "revisionId": "0577ac83-54c5-4913-8224-6917b9dbef50",
+   "code": "FC-0001",
+   "kind": "checks:FindingDecision",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "finding": {
+     "code": "FG-0001",
+     "revisionId": "f7d56838-4c5a-42bd-8dab-db35f9c3fbe5"
+    },
+    "state": "conceded",
+    "actor": "PT-0001",
+    "authority": "Fictional appointed reviewer for synthetic test only",
+    "at": "2026-09-23T01:00:00.000Z",
+    "reason": "Synthetic workflow exercise",
+    "evidence": [
+     {
+      "code": "ER-0003",
+      "revisionId": "a78413aa-8e6f-4456-89d8-2b6e6f52d388"
+     }
+    ],
+    "scope": "The fictional door 1 leaf",
+    "conditions": "Closer adjusted before handover",
+    "residualActions": "Rehang the leaf in the next maintenance window",
+    "residualOwner": "PT-0004",
+    "processPermission": "Fictional contract concession clause"
+   },
+   "extensions": [
+    {
+     "key": "lite-p:record",
+     "value": {
+      "workRevisions": []
+     }
+    }
+   ]
+  },
+  {
+   "revisionId": "f7d56838-4c5a-42bd-8dab-db35f9c3fbe5",
+   "code": "FG-0001",
+   "kind": "checks:Finding",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "about": [
+    "e1ff3eb7-3132-474a-8e7b-3684b17559c7"
+   ],
+   "body": {
+    "requirement": {
+     "code": "RQ-0001",
+     "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+    },
+    "subjectAssetUnit": "e1ff3eb7-3132-474a-8e7b-3684b17559c7",
+    "trigger": "verification",
+    "description": "Synthetic commissioning mismatch",
+    "actor": "PT-0001",
+    "authority": "Fictional appointed reviewer for synthetic test only",
+    "at": "2026-09-23T01:00:00.000Z",
+    "reason": "Synthetic workflow exercise",
+    "owner": "PT-0002",
+    "operationalConsequence": "Keep fictional assembly out of service until reviewed.",
+    "construct": "SYN-CONSTRUCT-01: commissioning completeness, synthetic vocabulary v1",
+    "qualifiers": "SYN-QUAL-01: omitted verification",
+    "scale": "SYN-SCALE-01: installed item",
+    "evidence": [
+     {
+      "code": "ER-0003",
+      "revisionId": "a78413aa-8e6f-4456-89d8-2b6e6f52d388"
+     }
+    ],
+    "verificationResult": {
+     "code": "VR-0001",
+     "revisionId": "3d45f9f2-1c48-43bd-881c-391e38102479"
+    },
+    "externalSystem": "Fictional work-order system",
+    "externalReference": "SYN-NC-08"
+   },
+   "extensions": [
+    {
+     "key": "lite-p:record",
+     "value": {
+      "subjectSnapshot": {
+       "installedDate": "2026-09-21",
+       "supplier": "Synthetic installer",
+       "serialNumber": "SYN-SERIAL-001",
+       "productTypeIdentifier": "SYN-D60-A",
+       "configuration": "Synthetic arrangement B: alternate surrounding assembly; applicability not established."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "revisionId": "0d252098-db92-4694-8154-6a1e6ccdf511",
+   "code": "GV-0001",
+   "kind": "acceptance:InformationGateVerdict",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "about": [
+    "e1ff3eb7-3132-474a-8e7b-3684b17559c7"
+   ],
+   "body": {
+    "assetUnit": "synthetic-frame",
+    "milestone": 6,
+    "verdict": "passed",
+    "checks": {
+     "accuracy": "not-assessed",
+     "timeliness": "not-assessed",
+     "completeness": "not-assessed",
+     "alignment": "not-assessed"
+    },
+    "decidedOn": "2026-09-23",
+    "restrictedTo": [],
+    "decidedBy": "PT-0006",
+    "state": "live",
+    "scope": {
+     "unitIds": [
+      "synthetic-door-1"
+     ],
+     "records": [
+      "FG-0001"
+     ]
+    },
+    "contractBasis": "Fictional contract SYN-C-1, clause 14",
+    "reviewDueAt": "2027-03-01"
+   }
+  },
+  {
+   "revisionId": "d535456f-576e-4876-8ffd-7e5e2087cfae",
+   "code": "PT-0004",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "name": "Fictional frame builder",
+    "kind": "individual",
+    "entityRole": "Supply Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "0211a176-7651-48f1-80cc-525c9ad97970",
+   "code": "PT-0006",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "name": "Fictional owner’s engineer",
+    "kind": "individual",
+    "entityRole": "Supply Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "0fa956b0-29fc-4f58-8876-4832e7fad8e4",
+   "code": "PT-0007",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "name": "Fictional surveyor",
+    "kind": "individual",
+    "entityRole": "Supply Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "183975ad-3a8a-42ad-81b6-3511606bfb0a",
+   "code": "VP-0003",
+   "kind": "plan:VerificationPlan",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "requirement": {
+     "code": "RQ-0001",
+     "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+    },
+    "method": "inspection",
+    "state": "approved",
+    "acceptanceRule": "Door leaf within 3 mm of plumb",
+    "evidenceRequired": "A survey of each leaf",
+    "responsibleParty": "PT-0005",
+    "assuranceRequired": true,
+    "assurance": {
+     "producer": "PT-0004",
+     "verifier": "PT-0005",
+     "acceptor": "PT-0006",
+     "independence": "required",
+     "declaredIndependence": "third-party",
+     "minimumIndependence": "third-party",
+     "planBasis": {
+      "method": "inspection",
+      "acceptanceRule": "Door leaf within 3 mm of plumb",
+      "evidenceRequired": "A survey of each leaf",
+      "corroboration": {
+       "minimumRoutes": 2,
+       "requiredMethods": [
+        "survey"
+       ],
+       "minimumIndependence": "second-party"
+      },
+      "requirement": {
+       "code": "RQ-0001",
+       "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+      }
+     },
+     "author": "PT-0006",
+     "reason": "The certifier is appointed by the owner, not the builder",
+     "at": "2026-09-23T01:00:00.000Z",
+     "decision": "held"
+    },
+    "measures": "dimension",
+    "corroboration": {
+     "minimumRoutes": 2,
+     "requiredMethods": [
+      "survey"
+     ],
+     "minimumIndependence": "second-party"
+    }
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026."
+  }
+ ]
+}

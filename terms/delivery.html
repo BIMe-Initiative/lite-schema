@@ -1,0 +1,254 @@
+<!doctype html>
+<!-- Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026. -->
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LITE Schema delivery terms</title><style>:root{--bg:#fbfaf7;--fg:#1d2327;--muted:#59626a;--line:#d9d6cf;--accent:#1f5f73;--panel:#f1efe9}
+@media (prefers-color-scheme:dark){:root{--bg:#14181b;--fg:#e6e3dc;--muted:#a3abb2;--line:#2f363b;--accent:#7fc0d4;--panel:#1c2125}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:56rem;margin:0 auto;padding:2rem 1rem 4rem}a{color:var(--accent)}h1{font-size:1.9rem;margin:.2rem 0 1rem}h2{margin-top:2.2rem;font-size:1.25rem}
+h3{margin:1.8rem 0 .3rem;font-size:1.05rem}.draft{border:1px solid var(--line);background:var(--panel);padding:.7rem .9rem;border-radius:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.4rem .5rem;vertical-align:top}
+code{font-size:.9em;overflow-wrap:anywhere}ul{padding-left:1.2rem}.wrap{overflow-x:auto}
+tr:has(+tr.outside) td{border-bottom:0}tr.outside td{padding-top:0;font-size:.88rem;color:var(--muted)}td:first-child code{white-space:nowrap;overflow-wrap:normal}p.outside{font-size:.93rem;color:var(--muted)}</style></head>
+<body><main>
+<p class="muted"><a href="https://w3id.org/bimei/lite-s/">LITE Schema</a> · terms of the delivery module · version 0.3.0</p>
+<h1>LITE Schema Delivery module</h1>
+<p class="draft">Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026.</p>
+<p>The record kinds of the Delivery module. A record of a loosened kind (InformationDeliverable, InformationPacket, GateSubmission, EvidenceReference) travels as a statement another tool can make in its own terms, with LITE's own fields, where it has any, beside it in the revision's extension lite-p:record.</p>
+<p>Where a class or field matches a term of the BIM Dictionary, the term is named beside it with how close the match is (exact, close or related) and links to the term's own address. The terms were read from the dictionary's release 2026.12.8. A product word is a LITE Schema word the dictionary has no entry for.</p>
+<p>Each class below has one address with no version, <code>https://w3id.org/bimei/lite-s/delivery/&lt;name&gt;</code>. A field has no address of its own: it is listed in its class's table. What a field holds, where it has a description, and what each value of a list means are said in the LinkML file. The files of this version are <a href="https://w3id.org/bimei/lite-s/0.3.0/delivery.linkml.yaml">delivery.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.3.0/delivery.schema.json">delivery.schema.json</a>.</p>
+<h2 id="Anything">Anything</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/Anything</code></p>
+<h2 id="InformationDeliverable">InformationDeliverable</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/InformationDeliverable</code> · shown in the LITE platform as Information Deliverable</p>
+<p>The information actually handed over against what was asked for, such as a model, document or dataset.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kind</code></td><td><code>InformationDeliverableKindValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>format</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>revision</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>milestone</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>issuedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuedTo</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>cdeReference</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/common-data-environment">Common Data Environment</a></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>acceptanceStatus</code></td><td><code>InformationDeliverableAcceptanceStatusValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>agreement</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="InformationPacket">InformationPacket</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/InformationPacket</code> · shown in the LITE platform as Information Packet</p>
+<p>The workspace's record of one thing exchanged: its name, version, kind, and what the sending system said about it.</p>
+<p class="dict">BIM Dictionary: exact: <a href="https://w3id.org/bimei/term/information-packet">Information Packet</a>; related: <a href="https://w3id.org/bimei/term/information-container">Information Container</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>assetUnit</code></td><td><code>AssetUnitReference</code></td><td>yes</td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>milestone</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>identification</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>version</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kind</code></td><td><code>InformationPacketKindValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>codingProfile</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>carriedState</code></td><td><code>InformationPacketCarriedState</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/information-container-state">Information Container State</a></td></tr>
+<tr><td><code>carriedSuitability</code></td><td><code>InformationPacketCarriedSuitability</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/status-code">Status Code</a></td></tr>
+<tr><td><code>container</code></td><td><code>InformationPacketContainer</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/information-container">Information Container</a></td></tr>
+<tr><td><code>responsibleParty</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>contributions</code></td><td><code>InformationPacketContributions</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>evidence</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>sentFor</code></td><td><code>InformationPacketSentFor</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>holds</code></td><td><code>InformationPacketHolds</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>checkReceipt</code></td><td><code>CheckReceiptReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>citedWork</code></td><td><code>InformationPacketCitedWork</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="GateSubmission">GateSubmission</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/GateSubmission</code> · shown in the LITE platform as Gate submission</p>
+<p>An exchange standing at a gate, waiting for somebody to say yes or no to it.</p>
+<p class="dict">BIM Dictionary: related: <a href="https://w3id.org/bimei/term/information-gate">Information Gate</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>assetUnit</code></td><td><code>AssetUnitReference</code></td><td>yes</td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>milestone</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>packets</code></td><td><code>string</code></td><td>yes</td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/information-packet">Information Packet</a></td></tr>
+<tr><td><code>receivedOn</code></td><td><code>any of several</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>via</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>receivedFrom</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>gateVerdict</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>GateSubmissionStateValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EvidenceReference">EvidenceReference</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/EvidenceReference</code> · shown in the LITE platform as Evidence Reference</p>
+<p>A pointer to evidence cited by a result: which file or record, where it lives, and its fingerprint if recorded.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>identifier</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>store</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>version</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>checksum</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>capturedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>confirmedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>visibility</code></td><td><code>EvidenceReferenceVisibilityValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>validity</code></td><td><code>EvidenceReferenceValidity</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>capture</code></td><td><code>EvidenceReferenceCapture</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/evidence-capture-profile">Evidence Capture Profile</a></td></tr>
+</tbody></table></div>
+<h2 id="InformationPacketCarriedState">InformationPacketCarriedState</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/InformationPacketCarriedState</code></p>
+<p>What InformationPacket.carriedState holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>statedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>statedOn</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>value</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="InformationPacketCarriedSuitability">InformationPacketCarriedSuitability</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/InformationPacketCarriedSuitability</code></p>
+<p>What InformationPacket.carriedSuitability holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>statedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>statedOn</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>value</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="InformationPacketCitedWorkFound">InformationPacketCitedWorkFound</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/InformationPacketCitedWorkFound</code></p>
+<p>What InformationPacket.citedWork.found holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>checkedOn</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>failedOn</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>outcome</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="InformationPacketCitedWorkStated">InformationPacketCitedWorkStated</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/InformationPacketCitedWorkStated</code></p>
+<p>What InformationPacket.citedWork.stated holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>assetUnit</code></td><td><code>AssetUnitReference</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>documentExport</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>edition</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>fingerprint</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>workspace</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="InformationPacketCitedWork">InformationPacketCitedWork</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/InformationPacketCitedWork</code></p>
+<p>What InformationPacket.citedWork holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>found</code></td><td><code>InformationPacketCitedWorkFound</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>stated</code></td><td><code>InformationPacketCitedWorkStated</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="InformationPacketContainer">InformationPacketContainer</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/InformationPacketContainer</code></p>
+<p>What InformationPacket.container holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>reference</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>revision</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/revision-code">Revision Code</a></td></tr>
+<tr><td><code>statedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>statedOn</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="InformationPacketContributions">InformationPacketContributions</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/InformationPacketContributions</code></p>
+<p>What InformationPacket.contributions holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>action</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>role</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="InformationPacketHolds">InformationPacketHolds</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/InformationPacketHolds</code></p>
+<p>What InformationPacket.holds holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>release</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>statedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>statedOn</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>term</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="InformationPacketSentFor">InformationPacketSentFor</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/InformationPacketSentFor</code></p>
+<p>What InformationPacket.sentFor holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>statedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>statedOn</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>value</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EvidenceReferenceCaptureSpatialReference">EvidenceReferenceCaptureSpatialReference</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/EvidenceReferenceCaptureSpatialReference</code></p>
+<p>What EvidenceReference.capture.spatialReference holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>horizontalCrs</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/spatial-reference">Spatial Reference</a></td></tr>
+<tr><td><code>units</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/spatial-reference">Spatial Reference</a></td></tr>
+<tr><td><code>verticalDatum</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/vertical-datum">Vertical Datum</a></td></tr>
+</tbody></table></div>
+<h2 id="EvidenceReferenceCaptureTimeProof">EvidenceReferenceCaptureTimeProof</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/EvidenceReferenceCaptureTimeProof</code></p>
+<p>What EvidenceReference.capture.timeProof holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>at</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>covers</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/trusted-timestamp">Trusted Timestamp</a></td></tr>
+<tr><td><code>issuer</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scheme</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>value</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EvidenceReferenceCaptureUncertainty">EvidenceReferenceCaptureUncertainty</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/EvidenceReferenceCaptureUncertainty</code></p>
+<p>What EvidenceReference.capture.uncertainty holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>basis</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>unit</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/measurement-uncertainty">Measurement Uncertainty</a></td></tr>
+<tr><td><code>value</code></td><td><code>float</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EvidenceReferenceCapture">EvidenceReferenceCapture</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/EvidenceReferenceCapture</code></p>
+<p>What EvidenceReference.capture holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>calibrationReference</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/instrument-calibration">Instrument Calibration</a></td></tr>
+<tr><td><code>capturedAt</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/evidence-capture-profile">Evidence Capture Profile</a></td></tr>
+<tr><td><code>coverage</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/evidence-capture-profile">Evidence Capture Profile</a></td></tr>
+<tr><td><code>instrument</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/evidence-capture-profile">Evidence Capture Profile</a></td></tr>
+<tr><td><code>method</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/evidence-capture-profile">Evidence Capture Profile</a></td></tr>
+<tr><td><code>spatialReference</code></td><td><code>EvidenceReferenceCaptureSpatialReference</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/spatial-reference">Spatial Reference</a></td></tr>
+<tr><td><code>timeProof</code></td><td><code>EvidenceReferenceCaptureTimeProof</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/trusted-timestamp">Trusted Timestamp</a></td></tr>
+<tr><td><code>uncertainty</code></td><td><code>EvidenceReferenceCaptureUncertainty</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/measurement-uncertainty">Measurement Uncertainty</a></td></tr>
+</tbody></table></div>
+<h2 id="EvidenceReferenceValidity">EvidenceReferenceValidity</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/delivery/EvidenceReferenceValidity</code></p>
+<p>What EvidenceReference.validity holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>from</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>until</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2>Value lists</h2>
+<h3 id="InformationDeliverableKindValues">InformationDeliverableKindValues</h3>
+<p><code>dataset</code>, <code>document</code>, <code>message</code>, <code>model</code>, <code>package</code></p>
+<h3 id="InformationDeliverableAcceptanceStatusValues">InformationDeliverableAcceptanceStatusValues</h3>
+<p><code>accepted</code>, <code>issued</code>, <code>received</code>, <code>rejected</code>, <code>withdrawn</code></p>
+<h3 id="InformationPacketKindValues">InformationPacketKindValues</h3>
+<p><code>dataset</code>, <code>document</code>, <code>model</code></p>
+<h3 id="GateSubmissionStateValues">GateSubmissionStateValues</h3>
+<p><code>live</code></p>
+<h3 id="EvidenceReferenceVisibilityValues">EvidenceReferenceVisibilityValues</h3>
+<p><code>external-only</code>, <code>project</code>, <code>restricted</code></p>
+<h2>Names no longer in use</h2>
+<p>Each name below was defined by an earlier version and is not in version 0.3.0. Its address is kept, and lands here: the notice names the version that defined it, and links its definition there.</p>
+<h3 id="InformationPacketFollowed">InformationPacketFollowed</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.linkml.yaml">delivery.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.schema.json">delivery.schema.json</a> of 0.1.0.</p>
+<h3 id="InformationPacketSender">InformationPacketSender</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.linkml.yaml">delivery.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.schema.json">delivery.schema.json</a> of 0.1.0.</p>
+<h3 id="InformationPacketSenderFound">InformationPacketSenderFound</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.linkml.yaml">delivery.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.schema.json">delivery.schema.json</a> of 0.1.0.</p>
+<h3 id="InformationPacketSenderStated">InformationPacketSenderStated</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.linkml.yaml">delivery.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.schema.json">delivery.schema.json</a> of 0.1.0.</p>
+<h3 id="InformationPacketSenderStatedActingFor">InformationPacketSenderStatedActingFor</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.linkml.yaml">delivery.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.schema.json">delivery.schema.json</a> of 0.1.0.</p>
+<h3 id="InformationPacketSenderStatedActingForIdentifiers">InformationPacketSenderStatedActingForIdentifiers</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.linkml.yaml">delivery.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.schema.json">delivery.schema.json</a> of 0.1.0.</p>
+<h3 id="InformationPacketSenderStatedIdentifiers">InformationPacketSenderStatedIdentifiers</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.linkml.yaml">delivery.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.schema.json">delivery.schema.json</a> of 0.1.0.</p>
+<h3 id="InformationPacketSenderStatedIssuedFrom">InformationPacketSenderStatedIssuedFrom</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.linkml.yaml">delivery.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/delivery.schema.json">delivery.schema.json</a> of 0.1.0.</p>
+</main></body></html>

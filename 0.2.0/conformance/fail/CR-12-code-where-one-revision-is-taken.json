@@ -1,0 +1,1771 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.2.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-larkspur",
+ "revision": "A",
+ "title": "Conformance package from the larkspur sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "larkspur-homes-synthetic",
+ "issuedOn": "2026-10-30T16:00:00.000Z",
+ "asOf": "2026-10-30T16:00:00.000Z",
+ "issuedFrom": {
+  "id": "1a7c5b0e-0000-4000-8000-000000000001",
+  "name": "larkspur (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "pellow-vance-architects-synthetic"
+  }
+ ],
+ "assetUnits": [
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000005",
+   "name": "External wall (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000006",
+   "name": "Fire alarm system (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000004",
+   "name": "Flat entrance doors (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000007",
+   "name": "Heating circulator (synthetic)",
+   "identifiers": [
+    {
+     "scheme": "Invented product number (synthetic)",
+     "issuer": "Invented product register (synthetic)",
+     "value": "SYN-PRODUCT-0001"
+    },
+    {
+     "scheme": "Batch or lot",
+     "issuer": "ThermaFlow Systems",
+     "value": "B-2026-114"
+    }
+   ]
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000001",
+   "name": "Larkspur Court (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000003",
+   "name": "Smoke control system (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000002",
+   "name": "Sprinkler system (synthetic)"
+  }
+ ],
+ "actors": [
+  {
+   "id": "larkspur-homes-synthetic",
+   "code": "PT-0001",
+   "name": "Larkspur Homes (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "pellow-vance-architects-synthetic",
+   "code": "PT-0003",
+   "name": "Pellow Vance Architects (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000044",
+   "code": "ED-0001",
+   "kind": "shared:Edition",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "kind": "SOA",
+    "issuedOn": "2026-10-29",
+    "status": "not-derivable",
+    "statusWhy": "no Activity Unit records work on this document's scope, so there is nothing to derive a status from",
+    "sections": [
+     {
+      "id": "chain:PT-0001",
+      "title": "Appointed by Larkspur Homes (synthetic)",
+      "maturity": "represented",
+      "why": "Every active appointment made by Larkspur Homes (synthetic), whose own appointment is not active in this workspace, and every active appointment its appointees made in turn, nested under the appointment that appointed them. Each entry is as recorded; nothing is inherited down the chain.",
+      "rows": [
+       {
+        "entityId": "PR-0006",
+        "type": "appointment",
+        "label": "Larkspur Homes (synthetic) appoints Pellow Vance Architects (synthetic) as Lead Appointed Party.",
+        "revision": {
+         "id": "1a7c5b0e-0000-4000-8000-000000000021",
+         "rev": 1
+        },
+        "state": "active",
+        "recordedAt": "2026-10-29T09:00:00.000Z",
+        "recordedBy": "the worked example",
+        "depth": 0,
+        "detailsOpen": true,
+        "details": [
+         {
+          "key": "recorded",
+          "label": "Recorded",
+          "value": "PR-0006, revision 1, recorded 2026-10-29 by the worked example."
+         },
+         {
+          "key": "scope",
+          "label": "Scope",
+          "value": "Larkspur Court (synthetic), Sprinkler system (synthetic), Smoke control system (synthetic), Flat entrance doors (synthetic), External wall (synthetic) and Fire alarm system (synthetic)."
+         },
+         {
+          "key": "summary",
+          "label": "Summary",
+          "value": "Design of Larkspur Court and its fire safety systems (synthetic)."
+         },
+         {
+          "key": "designation",
+          "label": "Designation",
+          "value": "Principal Designer, under Scheme of roles (synthetic)."
+         },
+         {
+          "key": "functions",
+          "label": "Functions",
+          "value": "Pellow Vance Architects (synthetic) holds no Asset role on the units in this appointment's scope."
+         },
+         {
+          "key": "actingFor",
+          "label": "Acting for it",
+          "value": "Tom Achebe acts for Pellow Vance Architects (synthetic) (PR-0002, the whole workspace)."
+         },
+         {
+          "key": "attestation",
+          "label": "Competence attestation",
+          "value": "Competence Attestation AT-0001. Attested on 2026-10-29 by Imogen Hale under Larkspur Homes appointment competence procedure (synthetic), Issue 1; current."
+         }
+        ],
+        "dependencies": [
+         {
+          "entityId": "PR-0006",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000021",
+          "rev": 1,
+          "role": "appointment",
+          "type": "partyRelationship"
+         },
+         {
+          "entityId": "PT-0001",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000001",
+          "rev": 1,
+          "role": "appointing-party",
+          "type": "party"
+         },
+         {
+          "entityId": "PT-0003",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000003",
+          "rev": 1,
+          "role": "appointed-party",
+          "type": "party"
+         },
+         {
+          "entityId": "PR-0002",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000015",
+          "rev": 1,
+          "role": "acting-for",
+          "type": "partyRelationship"
+         },
+         {
+          "entityId": "PT-0004",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000004",
+          "rev": 1,
+          "role": "acting-party",
+          "type": "party"
+         },
+         {
+          "entityId": "AT-0001",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000040",
+          "rev": 1,
+          "role": "competence-attestation",
+          "type": "competenceAttestation"
+         }
+        ]
+       },
+       {
+        "entityId": "PR-0010",
+        "type": "appointment",
+        "label": "Pellow Vance Architects (synthetic) appoints Hexley Structural (synthetic) as Appointed Party.",
+        "revision": {
+         "id": "1a7c5b0e-0000-4000-8000-000000000025",
+         "rev": 1
+        },
+        "state": "active",
+        "recordedAt": "2026-10-29T09:00:00.000Z",
+        "recordedBy": "the worked example",
+        "depth": 1,
+        "under": "PR-0006",
+        "detailsOpen": true,
+        "details": [
+         {
+          "key": "under",
+          "label": "Under",
+          "value": "PR-0006, the appointment of Pellow Vance Architects (synthetic)."
+         },
+         {
+          "key": "recorded",
+          "label": "Recorded",
+          "value": "PR-0010, revision 1, recorded 2026-10-29 by the worked example."
+         },
+         {
+          "key": "scope",
+          "label": "Scope",
+          "value": "Larkspur Court (synthetic)."
+         },
+         {
+          "key": "summary",
+          "label": "Summary",
+          "value": "Structural design (synthetic)."
+         },
+         {
+          "key": "functions",
+          "label": "Functions",
+          "value": "Hexley Structural (synthetic) holds no Asset role on the units in this appointment's scope."
+         },
+         {
+          "key": "actingFor",
+          "label": "Acting for it",
+          "value": "No Party is recorded as acting for Hexley Structural (synthetic)."
+         },
+         {
+          "key": "attestation",
+          "label": "Competence attestation",
+          "value": "Competence Attestation AT-0004. Held: Awaiting the engineer's registration evidence (synthetic) Next: Cite the registration evidence and assess again."
+         }
+        ],
+        "dependencies": [
+         {
+          "entityId": "PR-0010",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000025",
+          "rev": 1,
+          "role": "appointment",
+          "type": "partyRelationship"
+         },
+         {
+          "entityId": "PT-0003",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000003",
+          "rev": 1,
+          "role": "appointing-party",
+          "type": "party"
+         },
+         {
+          "entityId": "PT-0009",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000009",
+          "rev": 1,
+          "role": "appointed-party",
+          "type": "party"
+         },
+         {
+          "entityId": "AT-0004",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000043",
+          "rev": 1,
+          "role": "competence-attestation",
+          "type": "competenceAttestation"
+         }
+        ]
+       },
+       {
+        "entityId": "PR-0007",
+        "type": "appointment",
+        "label": "Larkspur Homes (synthetic) appoints Brantwell Construction (synthetic) as Lead Appointed Party.",
+        "revision": {
+         "id": "1a7c5b0e-0000-4000-8000-000000000022",
+         "rev": 1
+        },
+        "state": "active",
+        "recordedAt": "2026-10-29T09:00:00.000Z",
+        "recordedBy": "the worked example",
+        "depth": 0,
+        "detailsOpen": true,
+        "details": [
+         {
+          "key": "recorded",
+          "label": "Recorded",
+          "value": "PR-0007, revision 1, recorded 2026-10-29 by the worked example."
+         },
+         {
+          "key": "scope",
+          "label": "Scope",
+          "value": "Larkspur Court (synthetic), Sprinkler system (synthetic), Smoke control system (synthetic), Flat entrance doors (synthetic), External wall (synthetic) and Fire alarm system (synthetic)."
+         },
+         {
+          "key": "summary",
+          "label": "Summary",
+          "value": "Construction of Larkspur Court (synthetic)."
+         },
+         {
+          "key": "designation",
+          "label": "Designation",
+          "value": "Principal Contractor, under Scheme of roles (synthetic)."
+         },
+         {
+          "key": "functions",
+          "label": "Functions",
+          "value": "Operator on Larkspur Court (synthetic) and External wall (synthetic): operating, custody, monitoring performance and decommissioning."
+         },
+         {
+          "key": "actingFor",
+          "label": "Acting for it",
+          "value": "Sara Lindqvist acts for Brantwell Construction (synthetic) (PR-0003, the whole workspace)."
+         },
+         {
+          "key": "attestation",
+          "label": "Competence attestation",
+          "value": "Competence Attestation AT-0002. Attested on 2026-10-29 by Imogen Hale under Larkspur Homes appointment competence procedure (synthetic), Issue 1; current."
+         }
+        ],
+        "dependencies": [
+         {
+          "entityId": "PR-0007",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000022",
+          "rev": 1,
+          "role": "appointment",
+          "type": "partyRelationship"
+         },
+         {
+          "entityId": "PT-0001",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000001",
+          "rev": 1,
+          "role": "appointing-party",
+          "type": "party"
+         },
+         {
+          "entityId": "PT-0005",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000005",
+          "rev": 1,
+          "role": "appointed-party",
+          "type": "party"
+         },
+         {
+          "entityId": "RH-0001",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000026",
+          "rev": 1,
+          "role": "asset-role-holding",
+          "type": "partyRole"
+         },
+         {
+          "entityId": "RH-0002",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000027",
+          "rev": 1,
+          "role": "asset-role-holding",
+          "type": "partyRole"
+         },
+         {
+          "entityId": "PR-0003",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000016",
+          "rev": 1,
+          "role": "acting-for",
+          "type": "partyRelationship"
+         },
+         {
+          "entityId": "PT-0006",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000006",
+          "rev": 1,
+          "role": "acting-party",
+          "type": "party"
+         },
+         {
+          "entityId": "AT-0002",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000041",
+          "rev": 1,
+          "role": "competence-attestation",
+          "type": "competenceAttestation"
+         }
+        ]
+       },
+       {
+        "entityId": "PR-0008",
+        "type": "appointment",
+        "label": "Brantwell Construction (synthetic) appoints Tolland Sprinklers (synthetic) as Appointed Party.",
+        "revision": {
+         "id": "1a7c5b0e-0000-4000-8000-000000000023",
+         "rev": 1
+        },
+        "state": "active",
+        "recordedAt": "2026-10-29T09:00:00.000Z",
+        "recordedBy": "the worked example",
+        "depth": 1,
+        "under": "PR-0007",
+        "detailsOpen": true,
+        "details": [
+         {
+          "key": "under",
+          "label": "Under",
+          "value": "PR-0007, the appointment of Brantwell Construction (synthetic)."
+         },
+         {
+          "key": "recorded",
+          "label": "Recorded",
+          "value": "PR-0008, revision 1, recorded 2026-10-29 by the worked example."
+         },
+         {
+          "key": "scope",
+          "label": "Scope",
+          "value": "Sprinkler system (synthetic)."
+         },
+         {
+          "key": "summary",
+          "label": "Summary",
+          "value": "Installation of the sprinkler system (synthetic)."
+         },
+         {
+          "key": "functions",
+          "label": "Functions",
+          "value": "Tolland Sprinklers (synthetic) holds no Asset role on the units in this appointment's scope."
+         },
+         {
+          "key": "actingFor",
+          "label": "Acting for it",
+          "value": "Nadia Kerr acts for Tolland Sprinklers (synthetic) (PR-0004, the whole workspace)."
+         },
+         {
+          "key": "attestation",
+          "label": "Competence attestation",
+          "value": "Competence Attestation AT-0003. Attested on 2026-10-29 by Sara Lindqvist under Brantwell Construction supply-chain competence procedure (synthetic), Issue 1; current."
+         }
+        ],
+        "dependencies": [
+         {
+          "entityId": "PR-0008",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000023",
+          "rev": 1,
+          "role": "appointment",
+          "type": "partyRelationship"
+         },
+         {
+          "entityId": "PT-0005",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000005",
+          "rev": 1,
+          "role": "appointing-party",
+          "type": "party"
+         },
+         {
+          "entityId": "PT-0007",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000007",
+          "rev": 1,
+          "role": "appointed-party",
+          "type": "party"
+         },
+         {
+          "entityId": "PR-0004",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000017",
+          "rev": 1,
+          "role": "acting-for",
+          "type": "partyRelationship"
+         },
+         {
+          "entityId": "PT-0008",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000008",
+          "rev": 1,
+          "role": "acting-party",
+          "type": "party"
+         },
+         {
+          "entityId": "AT-0003",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000042",
+          "rev": 1,
+          "role": "competence-attestation",
+          "type": "competenceAttestation"
+         }
+        ]
+       },
+       {
+        "entityId": "PR-0009",
+        "type": "appointment",
+        "label": "Brantwell Construction (synthetic) appoints Rafael Ortiz as Appointed Party.",
+        "revision": {
+         "id": "1a7c5b0e-0000-4000-8000-000000000024",
+         "rev": 1
+        },
+        "state": "active",
+        "recordedAt": "2026-10-29T09:00:00.000Z",
+        "recordedBy": "the worked example",
+        "depth": 1,
+        "under": "PR-0007",
+        "detailsOpen": true,
+        "details": [
+         {
+          "key": "under",
+          "label": "Under",
+          "value": "PR-0007, the appointment of Brantwell Construction (synthetic)."
+         },
+         {
+          "key": "recorded",
+          "label": "Recorded",
+          "value": "PR-0009, revision 1, recorded 2026-10-29 by the worked example."
+         },
+         {
+          "key": "scope",
+          "label": "Scope",
+          "value": "Flat entrance doors (synthetic) and External wall (synthetic)."
+         },
+         {
+          "key": "summary",
+          "label": "Summary",
+          "value": "Fire stopping at the flat entrance doors and the external wall (synthetic)."
+         },
+         {
+          "key": "functions",
+          "label": "Functions",
+          "value": "Rafael Ortiz holds no Asset role on the units in this appointment's scope."
+         },
+         {
+          "key": "actingFor",
+          "label": "Acting for it",
+          "value": "No Party is recorded as acting for Rafael Ortiz."
+         },
+         {
+          "key": "attestation",
+          "label": "Competence attestation",
+          "value": "Attestation missing for Appointment PR-0009."
+         }
+        ],
+        "dependencies": [
+         {
+          "entityId": "PR-0009",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000024",
+          "rev": 1,
+          "role": "appointment",
+          "type": "partyRelationship"
+         },
+         {
+          "entityId": "PT-0005",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000005",
+          "rev": 1,
+          "role": "appointing-party",
+          "type": "party"
+         },
+         {
+          "entityId": "PT-0010",
+          "revisionId": "1a7c5b0e-0000-4000-8000-000000000010",
+          "rev": 1,
+          "role": "appointed-party",
+          "type": "party"
+         }
+        ]
+       }
+      ],
+      "dependencies": [
+       {
+        "entityId": "PR-0006",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000021",
+        "rev": 1,
+        "role": "appointment",
+        "type": "partyRelationship"
+       },
+       {
+        "entityId": "PT-0001",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000001",
+        "rev": 1,
+        "role": "appointing-party",
+        "type": "party"
+       },
+       {
+        "entityId": "PT-0003",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000003",
+        "rev": 1,
+        "role": "appointed-party",
+        "type": "party"
+       },
+       {
+        "entityId": "PR-0002",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000015",
+        "rev": 1,
+        "role": "acting-for",
+        "type": "partyRelationship"
+       },
+       {
+        "entityId": "PT-0004",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000004",
+        "rev": 1,
+        "role": "acting-party",
+        "type": "party"
+       },
+       {
+        "entityId": "AT-0001",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000040",
+        "rev": 1,
+        "role": "competence-attestation",
+        "type": "competenceAttestation"
+       },
+       {
+        "entityId": "PR-0010",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000025",
+        "rev": 1,
+        "role": "appointment",
+        "type": "partyRelationship"
+       },
+       {
+        "entityId": "PT-0003",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000003",
+        "rev": 1,
+        "role": "appointing-party",
+        "type": "party"
+       },
+       {
+        "entityId": "PT-0009",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000009",
+        "rev": 1,
+        "role": "appointed-party",
+        "type": "party"
+       },
+       {
+        "entityId": "AT-0004",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000043",
+        "rev": 1,
+        "role": "competence-attestation",
+        "type": "competenceAttestation"
+       },
+       {
+        "entityId": "PR-0007",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000022",
+        "rev": 1,
+        "role": "appointment",
+        "type": "partyRelationship"
+       },
+       {
+        "entityId": "PT-0005",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000005",
+        "rev": 1,
+        "role": "appointed-party",
+        "type": "party"
+       },
+       {
+        "entityId": "RH-0001",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000026",
+        "rev": 1,
+        "role": "asset-role-holding",
+        "type": "partyRole"
+       },
+       {
+        "entityId": "RH-0002",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000027",
+        "rev": 1,
+        "role": "asset-role-holding",
+        "type": "partyRole"
+       },
+       {
+        "entityId": "PR-0003",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000016",
+        "rev": 1,
+        "role": "acting-for",
+        "type": "partyRelationship"
+       },
+       {
+        "entityId": "PT-0006",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000006",
+        "rev": 1,
+        "role": "acting-party",
+        "type": "party"
+       },
+       {
+        "entityId": "AT-0002",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000041",
+        "rev": 1,
+        "role": "competence-attestation",
+        "type": "competenceAttestation"
+       },
+       {
+        "entityId": "PR-0008",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000023",
+        "rev": 1,
+        "role": "appointment",
+        "type": "partyRelationship"
+       },
+       {
+        "entityId": "PT-0005",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000005",
+        "rev": 1,
+        "role": "appointing-party",
+        "type": "party"
+       },
+       {
+        "entityId": "PT-0007",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000007",
+        "rev": 1,
+        "role": "appointed-party",
+        "type": "party"
+       },
+       {
+        "entityId": "PR-0004",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000017",
+        "rev": 1,
+        "role": "acting-for",
+        "type": "partyRelationship"
+       },
+       {
+        "entityId": "PT-0008",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000008",
+        "rev": 1,
+        "role": "acting-party",
+        "type": "party"
+       },
+       {
+        "entityId": "AT-0003",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000042",
+        "rev": 1,
+        "role": "competence-attestation",
+        "type": "competenceAttestation"
+       },
+       {
+        "entityId": "PR-0009",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000024",
+        "rev": 1,
+        "role": "appointment",
+        "type": "partyRelationship"
+       },
+       {
+        "entityId": "PT-0010",
+        "revisionId": "1a7c5b0e-0000-4000-8000-000000000010",
+        "rev": 1,
+        "role": "appointed-party",
+        "type": "party"
+       }
+      ],
+      "records": [
+       "PR-0006",
+       "PT-0001",
+       "PT-0003",
+       "PR-0002",
+       "PT-0004",
+       "AT-0001",
+       "PR-0010",
+       "PT-0009",
+       "AT-0004",
+       "PR-0007",
+       "PT-0005",
+       "RH-0001",
+       "RH-0002",
+       "PR-0003",
+       "PT-0006",
+       "AT-0002",
+       "PR-0008",
+       "PT-0007",
+       "PR-0004",
+       "PT-0008",
+       "AT-0003",
+       "PR-0009",
+       "PT-0010"
+      ],
+      "empty": false,
+      "emptyReason": "Every field this section reads is uncaptured on this Asset Unit."
+     },
+     {
+      "id": "loops",
+      "title": "Appointments whose chain returns to itself",
+      "maturity": "represented",
+      "why": "Active appointments that no chain from a first appointer reaches, because each appointer in the chain is itself appointed within it. Each is listed once, in full.",
+      "rows": [],
+      "emptyReason": "No appointment's chain of appointers returns to itself.",
+      "dependencies": [],
+      "records": [],
+      "empty": true
+     },
+     {
+      "id": "ended",
+      "title": "Ended appointments",
+      "maturity": "represented",
+      "why": "Every appointment in the workspace that has ended, with who ended it, when and why. Listed so that no appointment leaves the schedule unseen.",
+      "rows": [],
+      "emptyReason": "No appointment in this workspace has ended.",
+      "dependencies": [],
+      "records": [],
+      "empty": true
+     },
+     {
+      "id": "attestations",
+      "title": "Competence attestations not listed above",
+      "maturity": "represented",
+      "why": "Every Competence Attestation in this workspace whose appointment no entry above lists, because that appointment is not held here or is no longer an appointment. Listed so that no attestation leaves the schedule unseen.",
+      "rows": [],
+      "emptyReason": "Every Competence Attestation recorded in this workspace is shown above, with its appointment.",
+      "dependencies": [],
+      "records": [],
+      "empty": true
+     }
+    ],
+    "sources": [
+     {
+      "id": "AT-0001",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000040",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "competenceAttestation",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "appointmentEntityId": "PR-0006",
+       "appointmentRevisionId": "1a7c5b0e-0000-4000-8000-000000000021",
+       "attestor": "PT-0002",
+       "method": {
+        "evidenceRevisionId": "1a7c5b0e-0000-4000-8000-000000000028",
+        "copy": {
+         "title": "Larkspur Homes appointment competence procedure (synthetic)",
+         "identifier": "LH-ACP",
+         "edition": "Issue 1",
+         "issuer": "Larkspur Homes (synthetic)",
+         "stepKinds": [
+          {
+           "key": "requirement",
+           "label": "Set the competence requirement",
+           "purpose": "State the Action Statements the appointment needs."
+          },
+          {
+           "key": "assess",
+           "label": "Assess the people",
+           "purpose": "Assess each person named against the requirement."
+          },
+          {
+           "key": "conduct",
+           "label": "Check past conduct",
+           "purpose": "Ask about serious sanctions and consider misconduct information, under the issuer's own procedure."
+          }
+         ],
+         "reviewTriggers": [
+          {
+           "kind": "interval",
+           "period": "every twelve months"
+          },
+          {
+           "kind": "person-changed"
+          }
+         ]
+        }
+       },
+       "requirement": {
+        "statements": [
+         {
+          "statementIri": "urn:synthetic:action:lc-design-fire-safety",
+          "statementVersion": "SYN-LC-1",
+          "statementHash": "synthetic-signature-lc-design-fire-safety-v1",
+          "statementWording": "Design the building's fire safety arrangements to the stated requirements.",
+          "mappingStatus": "synthetic"
+         }
+        ],
+        "targets": []
+       },
+       "steps": [
+        {
+         "stepKey": "requirement",
+         "performedBy": "PT-0002",
+         "at": "2026-10-29",
+         "outcome": "done",
+         "evidence": [
+          "1a7c5b0e-0000-4000-8000-000000000031"
+         ]
+        },
+        {
+         "stepKey": "assess",
+         "performedBy": "PT-0002",
+         "at": "2026-10-29",
+         "outcome": "done",
+         "evidence": [
+          "1a7c5b0e-0000-4000-8000-000000000031"
+         ]
+        },
+        {
+         "stepKey": "conduct",
+         "performedBy": "PT-0002",
+         "at": "2026-10-29",
+         "outcome": "done",
+         "evidence": [
+          "1a7c5b0e-0000-4000-8000-000000000034"
+         ]
+        }
+       ],
+       "individualsAssured": [
+        {
+         "partyEntityId": "PT-0004",
+         "statementIri": "urn:synthetic:action:lc-design-fire-safety",
+         "statementVersion": "SYN-LC-1",
+         "statementHash": "synthetic-signature-lc-design-fire-safety-v1",
+         "evidence": [
+          "1a7c5b0e-0000-4000-8000-000000000031"
+         ],
+         "assessor": "PT-0002",
+         "decision": "sufficient",
+         "reason": "The cited assessment covers this Action Statement on comparable synthetic work."
+        }
+       ],
+       "organisationEvidence": [
+        "1a7c5b0e-0000-4000-8000-000000000037"
+       ],
+       "decision": {
+        "value": "attested",
+        "reason": "Pellow Vance Architects and Tom Achebe assessed for the principal designer role (synthetic).",
+        "at": "2026-10-29T09:00:00.000Z"
+       },
+       "statement": "Having taken the steps recorded here under Larkspur Homes appointment competence procedure (synthetic), Issue 1, I am satisfied that Pellow Vance Architects (synthetic) meets the competence requirement for the scope of Appointment PR-0006.",
+       "reviewDueAt": "2027-10-29T09:00:00.000Z",
+       "partyRevisions": [
+        "1a7c5b0e-0000-4000-8000-000000000001",
+        "1a7c5b0e-0000-4000-8000-000000000002",
+        "1a7c5b0e-0000-4000-8000-000000000003",
+        "1a7c5b0e-0000-4000-8000-000000000004"
+       ],
+       "linkRevisions": [
+        "1a7c5b0e-0000-4000-8000-000000000014",
+        "1a7c5b0e-0000-4000-8000-000000000015"
+       ],
+       "reviewedChanges": [],
+       "declarations": []
+      },
+      "roles": [
+       "competence-attestation"
+      ],
+      "missing": false
+     },
+     {
+      "id": "AT-0002",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000041",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "competenceAttestation",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "appointmentEntityId": "PR-0007",
+       "appointmentRevisionId": "1a7c5b0e-0000-4000-8000-000000000022",
+       "attestor": "PT-0002",
+       "method": {
+        "evidenceRevisionId": "1a7c5b0e-0000-4000-8000-000000000028",
+        "copy": {
+         "title": "Larkspur Homes appointment competence procedure (synthetic)",
+         "identifier": "LH-ACP",
+         "edition": "Issue 1",
+         "issuer": "Larkspur Homes (synthetic)",
+         "stepKinds": [
+          {
+           "key": "requirement",
+           "label": "Set the competence requirement",
+           "purpose": "State the Action Statements the appointment needs."
+          },
+          {
+           "key": "assess",
+           "label": "Assess the people",
+           "purpose": "Assess each person named against the requirement."
+          },
+          {
+           "key": "conduct",
+           "label": "Check past conduct",
+           "purpose": "Ask about serious sanctions and consider misconduct information, under the issuer's own procedure."
+          }
+         ],
+         "reviewTriggers": [
+          {
+           "kind": "interval",
+           "period": "every twelve months"
+          },
+          {
+           "kind": "person-changed"
+          }
+         ]
+        }
+       },
+       "requirement": {
+        "statements": [
+         {
+          "statementIri": "urn:synthetic:action:lc-construct-fire-safety",
+          "statementVersion": "SYN-LC-1",
+          "statementHash": "synthetic-signature-lc-construct-fire-safety-v1",
+          "statementWording": "Build the fire safety arrangements as designed.",
+          "mappingStatus": "synthetic"
+         }
+        ],
+        "targets": []
+       },
+       "steps": [
+        {
+         "stepKey": "requirement",
+         "performedBy": "PT-0002",
+         "at": "2026-10-29",
+         "outcome": "done",
+         "evidence": [
+          "1a7c5b0e-0000-4000-8000-000000000032"
+         ]
+        },
+        {
+         "stepKey": "assess",
+         "performedBy": "PT-0002",
+         "at": "2026-10-29",
+         "outcome": "done",
+         "evidence": [
+          "1a7c5b0e-0000-4000-8000-000000000032"
+         ]
+        },
+        {
+         "stepKey": "conduct",
+         "performedBy": "PT-0002",
+         "at": "2026-10-29",
+         "outcome": "done",
+         "evidence": [
+          "1a7c5b0e-0000-4000-8000-000000000034"
+         ]
+        }
+       ],
+       "individualsAssured": [
+        {
+         "partyEntityId": "PT-0006",
+         "statementIri": "urn:synthetic:action:lc-construct-fire-safety",
+         "statementVersion": "SYN-LC-1",
+         "statementHash": "synthetic-signature-lc-construct-fire-safety-v1",
+         "evidence": [
+          "1a7c5b0e-0000-4000-8000-000000000032"
+         ],
+         "assessor": "PT-0002",
+         "decision": "sufficient",
+         "reason": "The cited assessment covers this Action Statement on comparable synthetic work."
+        }
+       ],
+       "organisationEvidence": [
+        "1a7c5b0e-0000-4000-8000-000000000038"
+       ],
+       "decision": {
+        "value": "attested",
+        "reason": "Brantwell Construction and Sara Lindqvist assessed for the principal contractor role (synthetic).",
+        "at": "2026-10-29T09:00:00.000Z"
+       },
+       "statement": "Having taken the steps recorded here under Larkspur Homes appointment competence procedure (synthetic), Issue 1, I am satisfied that Brantwell Construction (synthetic) meets the competence requirement for the scope of Appointment PR-0007.",
+       "reviewDueAt": "2027-10-29T09:00:00.000Z",
+       "partyRevisions": [
+        "1a7c5b0e-0000-4000-8000-000000000001",
+        "1a7c5b0e-0000-4000-8000-000000000002",
+        "1a7c5b0e-0000-4000-8000-000000000005",
+        "1a7c5b0e-0000-4000-8000-000000000006"
+       ],
+       "linkRevisions": [
+        "1a7c5b0e-0000-4000-8000-000000000014",
+        "1a7c5b0e-0000-4000-8000-000000000016"
+       ],
+       "reviewedChanges": [],
+       "declarations": []
+      },
+      "roles": [
+       "competence-attestation"
+      ],
+      "missing": false
+     },
+     {
+      "id": "AT-0003",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000042",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "competenceAttestation",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "appointmentEntityId": "PR-0008",
+       "appointmentRevisionId": "1a7c5b0e-0000-4000-8000-000000000023",
+       "attestor": "PT-0006",
+       "method": {
+        "evidenceRevisionId": "1a7c5b0e-0000-4000-8000-000000000029",
+        "copy": {
+         "title": "Brantwell Construction supply-chain competence procedure (synthetic)",
+         "identifier": "BC-SCP",
+         "edition": "Issue 1",
+         "issuer": "Brantwell Construction (synthetic)",
+         "stepKinds": [
+          {
+           "key": "requirement",
+           "label": "Set the competence requirement",
+           "purpose": "State the Action Statements the appointment needs."
+          },
+          {
+           "key": "assess",
+           "label": "Assess the people",
+           "purpose": "Assess each person named against the requirement."
+          },
+          {
+           "key": "conduct",
+           "label": "Check past conduct",
+           "purpose": "Ask about serious sanctions and consider misconduct information, under the issuer's own procedure."
+          }
+         ],
+         "reviewTriggers": [
+          {
+           "kind": "interval",
+           "period": "every twelve months"
+          },
+          {
+           "kind": "person-changed"
+          }
+         ]
+        }
+       },
+       "requirement": {
+        "statements": [
+         {
+          "statementIri": "urn:synthetic:action:lc-install-sprinklers",
+          "statementVersion": "SYN-LC-1",
+          "statementHash": "synthetic-signature-lc-install-sprinklers-v1",
+          "statementWording": "Install sprinkler systems to the stated design.",
+          "mappingStatus": "synthetic"
+         }
+        ],
+        "targets": []
+       },
+       "steps": [
+        {
+         "stepKey": "requirement",
+         "performedBy": "PT-0006",
+         "at": "2026-10-29",
+         "outcome": "done",
+         "evidence": [
+          "1a7c5b0e-0000-4000-8000-000000000033"
+         ]
+        },
+        {
+         "stepKey": "assess",
+         "performedBy": "PT-0006",
+         "at": "2026-10-29",
+         "outcome": "done",
+         "evidence": [
+          "1a7c5b0e-0000-4000-8000-000000000033"
+         ]
+        },
+        {
+         "stepKey": "conduct",
+         "performedBy": "PT-0006",
+         "at": "2026-10-29",
+         "outcome": "done",
+         "evidence": [
+          "1a7c5b0e-0000-4000-8000-000000000035"
+         ]
+        }
+       ],
+       "individualsAssured": [
+        {
+         "partyEntityId": "PT-0008",
+         "statementIri": "urn:synthetic:action:lc-install-sprinklers",
+         "statementVersion": "SYN-LC-1",
+         "statementHash": "synthetic-signature-lc-install-sprinklers-v1",
+         "evidence": [
+          "1a7c5b0e-0000-4000-8000-000000000033"
+         ],
+         "assessor": "PT-0006",
+         "decision": "sufficient",
+         "reason": "The cited assessment covers this Action Statement on comparable synthetic work."
+        }
+       ],
+       "organisationEvidence": [
+        "1a7c5b0e-0000-4000-8000-000000000039"
+       ],
+       "decision": {
+        "value": "attested",
+        "reason": "Tolland Sprinklers and its installer assessed before they were permitted to work (synthetic).",
+        "at": "2026-10-29T09:00:00.000Z"
+       },
+       "statement": "Having taken the steps recorded here under Brantwell Construction supply-chain competence procedure (synthetic), Issue 1, I am satisfied that Tolland Sprinklers (synthetic) meets the competence requirement for the scope of Appointment PR-0008.",
+       "reviewDueAt": "2027-10-29T09:00:00.000Z",
+       "partyRevisions": [
+        "1a7c5b0e-0000-4000-8000-000000000005",
+        "1a7c5b0e-0000-4000-8000-000000000006",
+        "1a7c5b0e-0000-4000-8000-000000000007",
+        "1a7c5b0e-0000-4000-8000-000000000008"
+       ],
+       "linkRevisions": [
+        "1a7c5b0e-0000-4000-8000-000000000016",
+        "1a7c5b0e-0000-4000-8000-000000000017"
+       ],
+       "reviewedChanges": [],
+       "declarations": []
+      },
+      "roles": [
+       "competence-attestation"
+      ],
+      "missing": false
+     },
+     {
+      "id": "AT-0004",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000043",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "competenceAttestation",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "appointmentEntityId": "PR-0010",
+       "appointmentRevisionId": "1a7c5b0e-0000-4000-8000-000000000025",
+       "attestor": "PT-0004",
+       "method": {
+        "evidenceRevisionId": "1a7c5b0e-0000-4000-8000-000000000030",
+        "copy": {
+         "title": "Pellow Vance Architects consultant competence procedure (synthetic)",
+         "identifier": "PV-CCP",
+         "edition": "Issue 1",
+         "issuer": "Pellow Vance Architects (synthetic)",
+         "stepKinds": [
+          {
+           "key": "requirement",
+           "label": "Set the competence requirement",
+           "purpose": "State the Action Statements the appointment needs."
+          },
+          {
+           "key": "assess",
+           "label": "Assess the people",
+           "purpose": "Assess each person named against the requirement."
+          },
+          {
+           "key": "conduct",
+           "label": "Check past conduct",
+           "purpose": "Ask about serious sanctions and consider misconduct information, under the issuer's own procedure."
+          }
+         ],
+         "reviewTriggers": [
+          {
+           "kind": "interval",
+           "period": "every twelve months"
+          },
+          {
+           "kind": "person-changed"
+          }
+         ]
+        }
+       },
+       "requirement": {
+        "statements": [
+         {
+          "statementIri": "urn:synthetic:action:lc-structural-design",
+          "statementVersion": "SYN-LC-1",
+          "statementHash": "synthetic-signature-lc-structural-design-v1",
+          "statementWording": "Design the structure to the stated requirements.",
+          "mappingStatus": "synthetic"
+         }
+        ],
+        "targets": []
+       },
+       "steps": [
+        {
+         "stepKey": "requirement",
+         "performedBy": "PT-0004",
+         "at": "2026-10-29",
+         "outcome": "done",
+         "evidence": [
+          "1a7c5b0e-0000-4000-8000-000000000030"
+         ]
+        },
+        {
+         "stepKey": "conduct",
+         "performedBy": "PT-0004",
+         "at": "2026-10-29",
+         "outcome": "done",
+         "evidence": [
+          "1a7c5b0e-0000-4000-8000-000000000036"
+         ]
+        }
+       ],
+       "individualsAssured": [],
+       "organisationEvidence": [],
+       "decision": {
+        "value": "held",
+        "reason": "Not yet assessed (synthetic).",
+        "issue": "Awaiting the engineer's registration evidence (synthetic)",
+        "nextAction": "Cite the registration evidence and assess again.",
+        "at": "2026-10-29T09:00:00.000Z"
+       },
+       "partyRevisions": [
+        "1a7c5b0e-0000-4000-8000-000000000003",
+        "1a7c5b0e-0000-4000-8000-000000000004",
+        "1a7c5b0e-0000-4000-8000-000000000009"
+       ],
+       "linkRevisions": [
+        "1a7c5b0e-0000-4000-8000-000000000015"
+       ],
+       "reviewedChanges": []
+      },
+      "roles": [
+       "competence-attestation"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PR-0002",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "PR-0002",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "partyRelationship",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "fromPartyEntityId": "PT-0004",
+       "toPartyEntityId": "PT-0003",
+       "kind": "actsFor",
+       "scopeUnitIds": [],
+       "reference": "SYN-PV-DESIG-01: Pellow Vance Architects' written designation of Tom Achebe to manage the principal designer role (synthetic)",
+       "state": "active"
+      },
+      "roles": [
+       "acting-for"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PR-0003",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000016",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "partyRelationship",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "fromPartyEntityId": "PT-0006",
+       "toPartyEntityId": "PT-0005",
+       "kind": "actsFor",
+       "scopeUnitIds": [],
+       "reference": "SYN-BC-DESIG-01: Brantwell Construction's written designation of Sara Lindqvist to manage the principal contractor role (synthetic)",
+       "state": "active"
+      },
+      "roles": [
+       "acting-for"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PR-0004",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000017",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "partyRelationship",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "fromPartyEntityId": "PT-0008",
+       "toPartyEntityId": "PT-0007",
+       "kind": "actsFor",
+       "scopeUnitIds": [],
+       "state": "active"
+      },
+      "roles": [
+       "acting-for"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PR-0006",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000021",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "partyRelationship",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "fromPartyEntityId": "PT-0001",
+       "toPartyEntityId": "PT-0003",
+       "kind": "appointment",
+       "scopeUnitIds": [
+        "@unit:Larkspur Court (synthetic)",
+        "@unit:Sprinkler system (synthetic)",
+        "@unit:Smoke control system (synthetic)",
+        "@unit:Flat entrance doors (synthetic)",
+        "@unit:External wall (synthetic)",
+        "@unit:Fire alarm system (synthetic)"
+       ],
+       "fromPosition": "Appointing Party",
+       "toPosition": "Lead Appointed Party",
+       "state": "active",
+       "summary": "Design of Larkspur Court and its fire safety systems (synthetic).",
+       "designation": {
+        "label": "Principal Designer",
+        "scheme": "Scheme of roles (synthetic)"
+       }
+      },
+      "roles": [
+       "appointment"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PR-0007",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000022",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "partyRelationship",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "fromPartyEntityId": "PT-0001",
+       "toPartyEntityId": "PT-0005",
+       "kind": "appointment",
+       "scopeUnitIds": [
+        "@unit:Larkspur Court (synthetic)",
+        "@unit:Sprinkler system (synthetic)",
+        "@unit:Smoke control system (synthetic)",
+        "@unit:Flat entrance doors (synthetic)",
+        "@unit:External wall (synthetic)",
+        "@unit:Fire alarm system (synthetic)"
+       ],
+       "fromPosition": "Appointing Party",
+       "toPosition": "Lead Appointed Party",
+       "state": "active",
+       "summary": "Construction of Larkspur Court (synthetic).",
+       "designation": {
+        "label": "Principal Contractor",
+        "scheme": "Scheme of roles (synthetic)"
+       }
+      },
+      "roles": [
+       "appointment"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PR-0008",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000023",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "partyRelationship",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "fromPartyEntityId": "PT-0005",
+       "toPartyEntityId": "PT-0007",
+       "kind": "appointment",
+       "scopeUnitIds": [
+        "@unit:Sprinkler system (synthetic)"
+       ],
+       "fromPosition": "Lead Appointed Party",
+       "toPosition": "Appointed Party",
+       "state": "active",
+       "summary": "Installation of the sprinkler system (synthetic)."
+      },
+      "roles": [
+       "appointment"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PR-0009",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000024",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "partyRelationship",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "fromPartyEntityId": "PT-0005",
+       "toPartyEntityId": "PT-0010",
+       "kind": "appointment",
+       "scopeUnitIds": [
+        "@unit:Flat entrance doors (synthetic)",
+        "@unit:External wall (synthetic)"
+       ],
+       "fromPosition": "Lead Appointed Party",
+       "toPosition": "Appointed Party",
+       "state": "active",
+       "summary": "Fire stopping at the flat entrance doors and the external wall (synthetic)."
+      },
+      "roles": [
+       "appointment"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PR-0010",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000025",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "partyRelationship",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "fromPartyEntityId": "PT-0003",
+       "toPartyEntityId": "PT-0009",
+       "kind": "appointment",
+       "scopeUnitIds": [
+        "@unit:Larkspur Court (synthetic)"
+       ],
+       "fromPosition": "Lead Appointed Party",
+       "toPosition": "Appointed Party",
+       "state": "active",
+       "summary": "Structural design (synthetic)."
+      },
+      "roles": [
+       "appointment"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PT-0001",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "party",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "retired": false,
+       "name": "Larkspur Homes (synthetic)",
+       "kind": "organisation",
+       "entityRole": "Demand Entity"
+      },
+      "roles": [
+       "appointing-party"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PT-0003",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000003",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "party",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "retired": false,
+       "name": "Pellow Vance Architects (synthetic)",
+       "kind": "organisation",
+       "entityRole": "Supply Entity"
+      },
+      "roles": [
+       "appointed-party",
+       "appointing-party"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PT-0004",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000004",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "party",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "retired": false,
+       "name": "Tom Achebe",
+       "kind": "individual",
+       "entityRole": "Supply Entity"
+      },
+      "roles": [
+       "acting-party"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PT-0005",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000005",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "party",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "retired": false,
+       "name": "Brantwell Construction (synthetic)",
+       "kind": "organisation",
+       "entityRole": "Supply Entity"
+      },
+      "roles": [
+       "appointed-party",
+       "appointing-party"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PT-0006",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000006",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "party",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "retired": false,
+       "name": "Sara Lindqvist",
+       "kind": "individual",
+       "entityRole": "Supply Entity"
+      },
+      "roles": [
+       "acting-party"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PT-0007",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000007",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "party",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "retired": false,
+       "name": "Tolland Sprinklers (synthetic)",
+       "kind": "organisation",
+       "entityRole": "Supply Entity"
+      },
+      "roles": [
+       "appointed-party"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PT-0008",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000008",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "party",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "retired": false,
+       "name": "Nadia Kerr",
+       "kind": "individual",
+       "entityRole": "Supply Entity"
+      },
+      "roles": [
+       "acting-party"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PT-0009",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000009",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "party",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "retired": false,
+       "name": "Hexley Structural (synthetic)",
+       "kind": "organisation",
+       "entityRole": "Supply Entity"
+      },
+      "roles": [
+       "appointed-party"
+      ],
+      "missing": false
+     },
+     {
+      "id": "PT-0010",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000010",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "party",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "descriptor": "Sole trader, fire stopping (synthetic)",
+       "retired": false,
+       "name": "Rafael Ortiz",
+       "kind": "individual",
+       "entityRole": "Supply Entity"
+      },
+      "roles": [
+       "appointed-party"
+      ],
+      "missing": false
+     },
+     {
+      "id": "RH-0001",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000026",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "partyRole",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "partyEntityId": "PT-0005",
+       "unitId": "@unit:Larkspur Court (synthetic)",
+       "role": "Operator",
+       "uniclassRo": "Ro_10_40",
+       "retired": false
+      },
+      "roles": [
+       "asset-role-holding"
+      ],
+      "missing": false
+     },
+     {
+      "id": "RH-0002",
+      "rev": 1,
+      "headRevAtIssue": 1,
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000027",
+      "originProjectId": "1a7c5b0e-0000-4000-8000-000000000001",
+      "type": "partyRole",
+      "at": "2026-10-29T09:00:00.000Z",
+      "by": "the worked example",
+      "body": {
+       "partyEntityId": "PT-0005",
+       "unitId": "@unit:External wall (synthetic)",
+       "role": "Operator",
+       "uniclassRo": "Ro_10_40",
+       "retired": false
+      },
+      "roles": [
+       "asset-role-holding"
+      ],
+      "missing": false
+     }
+    ],
+    "compileRules": "3.3.0",
+    "unresolvedSources": [],
+    "informationSources": [],
+    "note": "Issued on the day the appointments were recorded (synthetic).",
+    "state": "issued"
+   },
+   "extensions": [
+    {
+     "key": "lite-p:record",
+     "value": {
+      "renderVersion": "4.0.0"
+     }
+    }
+   ]
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000015",
+   "code": "PR-0002",
+   "kind": "shared:PartyRelationship",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "kind": "actsFor",
+    "fromParty": "PT-0004",
+    "toParty": "PT-0003",
+    "reference": "SYN-PV-DESIG-01: Pellow Vance Architects' written designation of Tom Achebe to manage the principal designer role (synthetic)",
+    "scopeAssetUnits": [],
+    "state": "active"
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026."
+  }
+ ]
+}

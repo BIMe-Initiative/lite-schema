@@ -1,0 +1,83 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.3.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-worked-evidence-window",
+ "revision": "A",
+ "title": "Conformance package from the worked-evidence-window sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "synthetic-project-specifier",
+ "issuedOn": "2026-09-23T01:00:00.000Z",
+ "asOf": "2026-09-23T01:00:00.000Z",
+ "issuedFrom": {
+  "id": "76830cbb-c3d6-400d-8bc6-fa52095c2703",
+  "name": "worked-evidence-window (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "synthetic-installation-recorder"
+  }
+ ],
+ "actors": [
+  {
+   "id": "synthetic-project-specifier",
+   "code": "PT-0001",
+   "name": "Synthetic project specifier",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "synthetic-installation-recorder",
+   "code": "PT-0002",
+   "name": "Synthetic installation recorder",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "587802ca-3925-44bd-8a42-fca781bbc0a1",
+   "code": "VP-0001",
+   "kind": "plan:VerificationPlan",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "requirement": {
+     "code": "RQ-0001",
+     "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+    },
+    "method": "review",
+    "state": "approved",
+    "acceptanceRule": "Exact specified type and installed identity, current declaration and expressly equivalent configuration supported by cited review evidence.",
+    "evidenceRequired": "Synthetic review record, exact identity and configuration evidence.",
+    "responsibleParty": "PT-0003"
+   }
+  },
+  {
+   "revisionId": "a785ec79-eae3-45d9-863c-ae9acf36a0b7",
+   "code": "VR-0001",
+   "kind": "checks:VerificationResult",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "requirement": {
+     "code": "RQ-0001",
+     "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+    },
+    "plan": "VP-0001",
+    "method": "review",
+    "observed": "Pre-existing synthetic evidence review, retained to test currentness when product dependencies are recorded.",
+    "verdict": "pass",
+    "assertedAt": "2026-09-22T08:00:00.000Z",
+    "assertedBy": "PT-0003"
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026."
+  }
+ ]
+}

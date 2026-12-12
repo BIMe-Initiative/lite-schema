@@ -1,0 +1,279 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.3.0",
+ "status": "draft",
+ "id": "LITE-S-EXAMPLE-PLAN-2",
+ "revision": "A",
+ "title": "Plan: Verification Plan VP-0002 and the records it points at (synthetic)",
+ "kind": "view",
+ "issuedBy": "larkspur-homes",
+ "issuedOn": "2026-10-29T09:00:00.000Z",
+ "asOf": "2026-10-29T09:00:00.000Z",
+ "issuedFrom": {
+  "id": "1a7c5b0e-0000-4000-8000-000000000001",
+  "name": "Larkspur Court (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "pellow-vance-architects"
+  }
+ ],
+ "actors": [
+  {
+   "id": "larkspur-homes",
+   "code": "PT-0001",
+   "name": "Larkspur Homes (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "pellow-vance-architects",
+   "code": "PT-0003",
+   "name": "Pellow Vance Architects (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "imogen-hale",
+   "code": "PT-0002",
+   "name": "Imogen Hale",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "sara-lindqvist",
+   "code": "PT-0006",
+   "name": "Sara Lindqvist",
+   "kind": "individual",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "nadia-kerr",
+   "code": "PT-0008",
+   "name": "Nadia Kerr",
+   "kind": "individual",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "leah-moran",
+   "code": "PT-0012",
+   "name": "Leah Moran",
+   "kind": "individual",
+   "entityRole": "Supply Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000055",
+   "code": "VP-0002",
+   "kind": "plan:VerificationPlan",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "requirement": {
+     "code": "RQ-0002",
+     "revisionId": "1a7c5b0e-0000-4000-8000-000000000048"
+    },
+    "method": "review",
+    "state": "approved",
+    "acceptanceRule": "Every synthetic alarm commissioning record reviewed against the design.",
+    "evidenceRequired": "Synthetic review record per commissioning record.",
+    "responsibleParty": "PT-0012",
+    "assuranceRequired": true,
+    "assurance": {
+     "consequence": "Fictional unreviewed commissioning records could let an unproven system into occupation; no engineering judgement.",
+     "approach": "Documentary review of every synthetic commissioning record",
+     "rationale": "Few synthetic records are in scope, so every one is reviewed.",
+     "source": "Synthetic assurance agreement SYN-LC-AA-01 v1",
+     "coverage": "Every synthetic commissioning record for the system.",
+     "timing": "Before the handover gate passes.",
+     "author": "PT-0002",
+     "competenceAssessor": "PT-0006",
+     "authorityGrantor": "PT-0002",
+     "authorityBasis": "Fictional appointment for this check only.",
+     "authorityDecision": "granted",
+     "authorityEvidence": [
+      {
+       "code": "ER-0013",
+       "revisionId": "1a7c5b0e-0000-4000-8000-000000000051"
+      }
+     ],
+     "independence": "required",
+     "independenceReason": "Different synthetic people for producing and verifying",
+     "selfCertificationDecision": "unresolved",
+     "competenceDecision": "sufficient",
+     "competenceReason": "Synthetic evidence shows the cited review action for this scope; no certification.",
+     "decision": "accepted",
+     "reason": "Evidence and appointments reviewed for the synthetic exercise.",
+     "at": "2026-10-29T09:00:00.000Z",
+     "profileId": "SYN-LC-PROFILE-REVIEW",
+     "profileVersion": "1",
+     "statementIri": "urn:synthetic:action:lc-review-commissioning",
+     "statementVersion": "SYN-LC-1",
+     "statementHash": "synthetic-signature-lc-review-commissioning-v1",
+     "statementWording": "Review commissioning records against the design.",
+     "rpfItemId": "SYN-LC-RPF-01",
+     "rpfItemVersion": "1",
+     "mappingStatus": "synthetic",
+     "competenceStatementIri": "urn:synthetic:action:lc-review-commissioning",
+     "competenceStatementVersion": "SYN-LC-1",
+     "competenceStatementHash": "synthetic-signature-lc-review-commissioning-v1",
+     "competenceEvidence": [
+      {
+       "code": "ER-0014",
+       "revisionId": "1a7c5b0e-0000-4000-8000-000000000052"
+      }
+     ],
+     "producer": "PT-0008",
+     "verifier": "PT-0012",
+     "acceptor": "PT-0002",
+     "planBasis": {
+      "method": "review",
+      "acceptanceRule": "Every synthetic alarm commissioning record reviewed against the design.",
+      "evidenceRequired": "Synthetic review record per commissioning record.",
+      "requirement": {
+       "code": "RQ-0002",
+       "revisionId": "1a7c5b0e-0000-4000-8000-000000000048"
+      }
+     },
+     "partyRevisions": [
+      {
+       "code": "PT-0002",
+       "revisionId": "1a7c5b0e-0000-4000-8000-000000000002"
+      },
+      {
+       "code": "PT-0006",
+       "revisionId": "1a7c5b0e-0000-4000-8000-000000000006"
+      },
+      {
+       "code": "PT-0008",
+       "revisionId": "1a7c5b0e-0000-4000-8000-000000000008"
+      },
+      {
+       "code": "PT-0012",
+       "revisionId": "1a7c5b0e-0000-4000-8000-000000000012"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000051",
+   "code": "ER-0013",
+   "kind": "delivery:EvidenceReference",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "identifier": "SYN-LC-APPT-COMM-01",
+    "store": "Fictional Larkspur Court project archive",
+    "version": "1",
+    "capturedBy": "PT-0006",
+    "visibility": "project",
+    "note": "Synthetic appointments for the commissioning reviews. Synthetic; no real person, qualification or check."
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000052",
+   "code": "ER-0014",
+   "kind": "delivery:EvidenceReference",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "identifier": "SYN-LC-LM-REVIEW-01",
+    "store": "Fictional Larkspur Court project archive",
+    "version": "1",
+    "capturedBy": "PT-0006",
+    "visibility": "project",
+    "note": "Synthetic observed review exercise for Leah Moran. Synthetic; no real person, qualification or check."
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000002",
+   "code": "PT-0002",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Imogen Hale",
+    "kind": "individual",
+    "entityRole": "Demand Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000006",
+   "code": "PT-0006",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Sara Lindqvist",
+    "kind": "individual",
+    "entityRole": "Supply Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000008",
+   "code": "PT-0008",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Nadia Kerr",
+    "kind": "individual",
+    "entityRole": "Supply Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000012",
+   "code": "PT-0012",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Leah Moran",
+    "kind": "individual",
+    "entityRole": "Supply Entity",
+    "descriptor": "Fire engineer (synthetic)",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000048",
+   "code": "RQ-0002",
+   "kind": "need:Requirement",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "statement": "The fire alarm system (synthetic) shall have reviewed commissioning records.",
+    "mode": "native",
+    "type": "functional",
+    "obligatedSubject": "Fire alarm system (synthetic)",
+    "modality": {
+     "value": "shall",
+     "capture": "confirmed",
+     "source": "person",
+     "confirmedBy": "PT-0002"
+    },
+    "acceptanceCriterion": "Every synthetic alarm commissioning record reviewed against the design.",
+    "owner": "PT-0002",
+    "state": "approved",
+    "scope": {
+     "unitIds": [
+      "1a7c5b0e-0000-4000-9000-000000000006"
+     ]
+    },
+    "expression": "prose"
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026."
+  }
+ ]
+}

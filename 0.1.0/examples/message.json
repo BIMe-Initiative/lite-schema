@@ -1,0 +1,94 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.1.0",
+ "status": "draft",
+ "id": "LKC-LKH-ZZ-ZZ-IE-K-0001",
+ "revision": "C01",
+ "title": "Information need: firestopping of compartment walls (synthetic)",
+ "kind": "message",
+ "issuedBy": "imogen-hale",
+ "issuedOn": "2027-01-15T10:00:00Z",
+ "issuedFrom": {
+  "id": "1a7c5b0e-0000-4000-8000-000000000001",
+  "name": "Larkspur Court (synthetic)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "brantwell",
+   "readWith": "the Brantwell planning tool"
+  }
+ ],
+ "assetUnits": [
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000001",
+   "name": "Larkspur Court (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000017",
+   "name": "Compartment wall CB-17 (synthetic)",
+   "partOf": "1a7c5b0e-0000-4000-9000-000000000001",
+   "identifiers": [
+    {
+     "scheme": "Fire strategy drawing label",
+     "issuer": "Pellow Vance Architects (synthetic)",
+     "value": "CB-17"
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "larkspur-homes",
+   "code": "PT-0001",
+   "name": "Larkspur Homes (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "brantwell",
+   "code": "PT-0002",
+   "name": "Brantwell Construction (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "imogen-hale",
+   "code": "PT-0003",
+   "name": "Imogen Hale (synthetic)",
+   "kind": "individual",
+   "actingFor": "larkspur-homes",
+   "capacity": "information manager for the client"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-0000000000a1",
+   "code": "RQ-0001",
+   "kind": "need:Requirement",
+   "rev": 1,
+   "at": "2027-01-15T09:30:00Z",
+   "by": "imogen-hale",
+   "about": [
+    "1a7c5b0e-0000-4000-9000-000000000017"
+   ],
+   "body": {
+    "mode": "native",
+    "statement": "Every service penetration through a compartment wall is sealed to a tested detail that matches its use (synthetic).",
+    "modality": {
+     "value": "shall",
+     "capture": "confirmed",
+     "source": "person",
+     "confirmedBy": "PT-0003"
+    },
+    "state": "approved"
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 1, published 12 December 2026."
+  }
+ ]
+}

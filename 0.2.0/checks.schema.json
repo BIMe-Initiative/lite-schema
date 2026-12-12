@@ -1,0 +1,907 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/bimei/lite-s/0.2.0/checks.schema.json",
+ "$comment": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026. Generated from lite_s_checks 0.2.0. Do not edit. Status: draft below 1.0; may break. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), © 2026 ChangeAgents AEC Pty Ltd. Address: Classes: https://w3id.org/bimei/lite-s/<module>/<name>, with no version; a field has no address of its own. Files: https://w3id.org/bimei/lite-s/<version>/<file>.",
+ "title": "LITE Schema Checks module 0.2.0",
+ "description": "The record kinds of the Checks module. A record of a loosened kind (ProductDeclaration, InstalledItemAssertion, ProductJoinReview, VerificationResult, EvidenceOpportunityReview, Finding, CorrectiveWork, FindingDecision) travels as a statement another tool can make in its own terms, with LITE's own fields, where it has any, beside it in the revision's extension lite-p:record.",
+ "$defs": {
+  "RecordCode": {
+   "type": "string",
+   "pattern": "^[A-Z]{2,3}-[0-9]{1,8}$",
+   "description": "A record's code inside the workspace that minted it, such as RQ-0001. Unique only inside that workspace, so it is never cited without the workspace."
+  },
+  "Guid": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+   "description": "An identifier that survives copying, import, merge and exchange."
+  },
+  "AssetUnitReference": {
+   "type": "string",
+   "description": "An Asset Unit, by its identifier. Every statement field that names only an Asset Unit takes this one type, and one that may name a record or an Asset Unit takes RecordOrAssetUnitReference. A Trace link's Asset Unit end gives the unit's lasting identifier, the one that survives a copy, and only for a unit the package carries. Any other field still gives the issuing workspace's own unit identifier, and it is not checked for being carried."
+  },
+  "ProductDeclarationIssuerRoleValues": {
+   "type": "string",
+   "enum": [
+    "certifier",
+    "manufacturer",
+    "product-library",
+    "test-house"
+   ],
+   "description": "The values of ProductDeclaration.issuerRole, in the application's own words."
+  },
+  "ProductDeclarationObservedStateValues": {
+   "type": "string",
+   "enum": [
+    "current",
+    "superseded",
+    "unknown",
+    "withdrawn"
+   ],
+   "description": "The values of ProductDeclaration.observedState, in the application's own words."
+  },
+  "InstalledItemAssertionIdentityBasisValues": {
+   "type": "string",
+   "enum": [
+    "exact-type",
+    "range-name"
+   ],
+   "description": "The values of InstalledItemAssertion.identityBasis, in the application's own words."
+  },
+  "ProductJoinReviewIdentifierResultValues": {
+   "type": "string",
+   "enum": [
+    "fail",
+    "inconclusive",
+    "pass"
+   ],
+   "description": "The values of ProductJoinReview.identifierResult, in the application's own words."
+  },
+  "ProductJoinReviewCurrencyResultValues": {
+   "type": "string",
+   "enum": [
+    "fail",
+    "inconclusive",
+    "pass"
+   ],
+   "description": "The values of ProductJoinReview.currencyResult, in the application's own words."
+  },
+  "ProductJoinReviewConfigurationResultValues": {
+   "type": "string",
+   "enum": [
+    "fail",
+    "inconclusive",
+    "pass"
+   ],
+   "description": "The values of ProductJoinReview.configurationResult, in the application's own words."
+  },
+  "ProductJoinReviewConfigurationEquivalenceValues": {
+   "type": "string",
+   "enum": [
+    "equivalent",
+    "incompatible",
+    "undetermined"
+   ],
+   "description": "The values of ProductJoinReview.configurationEquivalence, in the application's own words."
+  },
+  "VerificationResultMethodValues": {
+   "type": "string",
+   "enum": [
+    "analysis",
+    "automated-check",
+    "demonstration",
+    "inspection",
+    "review",
+    "test"
+   ],
+   "description": "The values of VerificationResult.method, in the application's own words."
+  },
+  "VerificationResultVerdictValues": {
+   "type": "string",
+   "enum": [
+    "fail",
+    "inconclusive",
+    "pass"
+   ],
+   "description": "The values of VerificationResult.verdict, in the application's own words."
+  },
+  "EvidenceOpportunityReviewOpportunityValues": {
+   "type": "string",
+   "enum": [
+    "closed",
+    "open"
+   ],
+   "description": "The values of EvidenceOpportunityReview.opportunity, in the application's own words."
+  },
+  "FindingTriggerValues": {
+   "type": "string",
+   "enum": [
+    "external",
+    "inspection",
+    "near-miss",
+    "verification"
+   ],
+   "description": "The values of Finding.trigger, in the application's own words."
+  },
+  "CorrectiveWorkWorkKindValues": {
+   "type": "string",
+   "enum": [
+    "activity",
+    "external"
+   ],
+   "description": "The values of CorrectiveWork.workKind, in the application's own words."
+  },
+  "CorrectiveWorkStateValues": {
+   "type": "string",
+   "enum": [
+    "assigned",
+    "completed"
+   ],
+   "description": "The values of CorrectiveWork.state, in the application's own words."
+  },
+  "FindingDecisionStateValues": {
+   "type": "string",
+   "enum": [
+    "closed",
+    "conceded",
+    "reopened"
+   ],
+   "description": "The values of FindingDecision.state, in the application's own words."
+  },
+  "RevisionReference": {
+   "type": "object",
+   "description": "A reference that names one exact revision of a record, so what was relied on cannot drift.",
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/RecordCode"
+    },
+    "revisionId": {
+     "$ref": "#/$defs/Guid"
+    },
+    "workspace": {
+     "$ref": "#/$defs/Guid",
+     "description": "The workspace that minted the code, where it is not the package's own."
+    }
+   },
+   "required": [
+    "code",
+    "revisionId"
+   ],
+   "additionalProperties": false
+  },
+  "ProductDeclaration": {
+   "type": "object",
+   "description": "A citation of a published product document, such as a manufacturer's or certifier's, with the state it was seen in.",
+   "properties": {
+    "title": {
+     "type": "string",
+     "description": "The title of the published product document cited, such as a declaration of performance or a certificate."
+    },
+    "issuer": {
+     "type": "string",
+     "description": "Who published the document, by name."
+    },
+    "issuerRole": {
+     "$ref": "#/$defs/ProductDeclarationIssuerRoleValues",
+     "description": "What the publisher is to the product."
+    },
+    "sourceReference": {
+     "type": "string",
+     "description": "Where the document is found, as a reference in words or an address. The document stays there; the record holds no bytes of it."
+    },
+    "documentVersion": {
+     "type": "string",
+     "description": "The version of the document cited."
+    },
+    "productTypeIdentifier": {
+     "type": "string",
+     "description": "The product type the document covers, by the identifier its publisher gives it."
+    },
+    "observedBy": {
+     "type": "string",
+     "description": "The Party who looked at the document and recorded its state, by its code."
+    },
+    "authorityBasis": {
+     "type": "string",
+     "description": "On what authority the observer records the document, in their own words."
+    },
+    "observedState": {
+     "$ref": "#/$defs/ProductDeclarationObservedStateValues",
+     "description": "The state the observer saw the document in at the source."
+    },
+    "testedConfiguration": {
+     "type": "string",
+     "description": "The configuration the product was tested or declared in, as the document states it."
+    },
+    "observationEvidence": {
+     "type": "string",
+     "description": "What the observer saw that shows the document's state, in words."
+    },
+    "observedAt": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When the observer looked at the document."
+    },
+    "validUntil": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When the document says it stops holding, where it says so."
+    }
+   },
+   "required": [
+    "title",
+    "issuer",
+    "issuerRole",
+    "sourceReference",
+    "documentVersion",
+    "productTypeIdentifier",
+    "observedBy",
+    "authorityBasis",
+    "observedState"
+   ],
+   "additionalProperties": false
+  },
+  "InstalledItemAssertion": {
+   "type": "object",
+   "description": "A person's statement that the item installed in an asset is the declared product type it was specified as.",
+   "properties": {
+    "requirement": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Requirement the installed item is to meet, at its exact revision."
+    },
+    "definition": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Deliverable definition that specified the product type, at its exact revision."
+    },
+    "declaration": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Product declaration the item is said to match, at its exact revision."
+    },
+    "assetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "The Asset Unit the item is installed in."
+    },
+    "assertedBy": {
+     "type": "string",
+     "description": "The Party who states that the installed item is the declared product, by its code."
+    },
+    "identityBasis": {
+     "$ref": "#/$defs/InstalledItemAssertionIdentityBasisValues",
+     "description": "How exactly the installed item's identifier names the product."
+    },
+    "assertionReason": {
+     "type": "string",
+     "description": "Why the person states it, in their own words."
+    },
+    "identityEvidence": {
+     "type": "string",
+     "description": "What shows the installed item's identity, such as a label read on site, in words."
+    },
+    "assertedAt": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When the person made the statement."
+    },
+    "installation": {
+     "$ref": "#/$defs/InstalledItemAssertionInstallation",
+     "description": "The installed item as recorded where it was installed: its installation date, supplier, serial number, product type identifier and configuration. LITE takes it from the Asset Unit's as-built record; another tool states its own."
+    }
+   },
+   "required": [
+    "requirement",
+    "definition",
+    "declaration",
+    "assetUnit",
+    "assertedBy",
+    "identityBasis"
+   ],
+   "additionalProperties": false
+  },
+  "ProductJoinReview": {
+   "type": "object",
+   "description": "A reviewer's check of an installed-item statement, judging identity, currency and configuration separately.",
+   "properties": {
+    "installedItemAssertion": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Installed-item assertion reviewed, at its exact revision."
+    },
+    "reviewedBy": {
+     "type": "string",
+     "description": "The Party who reviewed the statement, by its code."
+    },
+    "authorityBasis": {
+     "type": "string",
+     "description": "On what authority the reviewer judges, in their own words."
+    },
+    "identifierResult": {
+     "$ref": "#/$defs/ProductJoinReviewIdentifierResultValues",
+     "description": "Whether the installed item's identifier is the exact type both declared and specified."
+    },
+    "currencyResult": {
+     "$ref": "#/$defs/ProductJoinReviewCurrencyResultValues",
+     "description": "Whether the product document was current when the review was made."
+    },
+    "configurationResult": {
+     "$ref": "#/$defs/ProductJoinReviewConfigurationResultValues",
+     "description": "Whether the item is installed in the configuration the product was tested in."
+    },
+    "configurationEquivalence": {
+     "$ref": "#/$defs/ProductJoinReviewConfigurationEquivalenceValues",
+     "description": "The reviewer's own decision on whether the installed configuration is the tested one. A configuration pass needs it equivalent."
+    },
+    "identifierReason": {
+     "type": "string",
+     "description": "Why the reviewer judged the identifier as they did."
+    },
+    "currencyReason": {
+     "type": "string",
+     "description": "Why the reviewer judged the document's currency as they did."
+    },
+    "configurationReason": {
+     "type": "string",
+     "description": "Why the reviewer judged the configuration as they did."
+    },
+    "reviewEvidence": {
+     "type": "string",
+     "description": "What the reviewer looked at, in words."
+    },
+    "limitations": {
+     "type": "string",
+     "description": "What the review did not cover. It never certifies that two products perform alike."
+    },
+    "reviewedAt": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When the review was made."
+    }
+   },
+   "required": [
+    "installedItemAssertion",
+    "reviewedBy",
+    "authorityBasis",
+    "identifierResult",
+    "currencyResult",
+    "configurationResult",
+    "configurationEquivalence"
+   ],
+   "additionalProperties": false
+  },
+  "VerificationResult": {
+   "type": "object",
+   "description": "What a check against a requirement found, recorded as a judgement under stated conditions.",
+   "properties": {
+    "requirement": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Requirement judged, at the exact revision judged. A result does not carry across to another revision."
+    },
+    "assuredPlan": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "Where the plan requires assurance, the Verification Plan at the exact revision whose assurance agreement the result was recorded under. A plan change asks for the result to be reviewed again."
+    },
+    "plan": {
+     "type": "string",
+     "description": "The Verification Plan the result was recorded under, by its code."
+    },
+    "method": {
+     "$ref": "#/$defs/VerificationResultMethodValues",
+     "description": "How the Requirement was judged."
+    },
+    "observed": {
+     "type": "string",
+     "description": "What was observed or found. A pass or a fail always says; an inconclusive result may leave it empty."
+    },
+    "verdict": {
+     "$ref": "#/$defs/VerificationResultVerdictValues",
+     "description": "The judgement."
+    },
+    "assertedAt": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When the judgement was made."
+    },
+    "assertedBy": {
+     "type": "string",
+     "description": "The Party who asserts the result, by its code. A result is always asserted by a Party, never inferred."
+    },
+    "decision": {
+     "type": "string",
+     "description": "What was decided on the result, in words."
+    },
+    "conditions": {
+     "type": "string",
+     "description": "The conditions the judgement holds under, in words."
+    },
+    "evidenceOpportunityReview": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Evidence opportunity review the result relies on, at its exact revision, where the plan sets a window for capturing evidence."
+    },
+    "measurementAction": {
+     "type": "string",
+     "description": "The Measurement Action the check was made for, by its code, where it was made for one."
+    }
+   },
+   "required": [
+    "requirement",
+    "observed",
+    "assertedAt"
+   ],
+   "additionalProperties": false
+  },
+  "EvidenceOpportunityReview": {
+   "type": "object",
+   "description": "A named reviewer's record of whether evidence was captured while it could be, and whether it still applies.",
+   "properties": {
+    "plan": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Verification Plan whose window for capturing evidence is reviewed, at its exact revision."
+    },
+    "actor": {
+     "type": "string",
+     "description": "The Party who reviewed, by its code: the review owner the plan names."
+    },
+    "authority": {
+     "type": "string",
+     "description": "On what authority the reviewer decides, in their own words."
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When the review was made."
+    },
+    "reason": {
+     "type": "string",
+     "description": "Why the reviewer decided as they did, in their own words."
+    },
+    "opportunity": {
+     "$ref": "#/$defs/EvidenceOpportunityReviewOpportunityValues",
+     "description": "Whether the chance to capture the evidence was seen open or closed."
+    },
+    "openingObservedAt": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When the event that opens the chance was observed."
+    },
+    "closingObservedAt": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When the event that closes the chance was observed, where it closed."
+    },
+    "captureDecision": {
+     "type": "string",
+     "description": "What happened to the evidence: captured-in-window (captured while the chance was open), not-captured, or alternative-evidence (replaced by other evidence the reviewer judged possible and adequate)."
+    },
+    "captureBy": {
+     "type": "string",
+     "description": "The Party who captured the evidence, by its code, where it was captured."
+    },
+    "capturedAt": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When the evidence was captured, where it was."
+    },
+    "eventEvidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     },
+     "description": "The Evidence References that show the events were observed, each at its exact revision."
+    },
+    "captureEvidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     },
+     "description": "The Evidence References captured, each at its exact revision, where any were."
+    },
+    "alternativeDecision": {
+     "type": "string",
+     "description": "The reviewer's judgement on other evidence: unassessed (not yet judged), possible (possible and adequate, within stated limits), impossible (no other evidence can now be had) or not-needed."
+    },
+    "alternativeReason": {
+     "type": "string",
+     "description": "Why the reviewer judged other evidence as they did."
+    },
+    "decision": {
+     "type": "string",
+     "description": "The reviewer's decision on whether the Requirement can still be checked: current (the evidence holds and still applies), review-needed, or unverifiable (a person declares that nothing was captured and nothing else can be)."
+    },
+    "actionDue": {
+     "type": "string",
+     "description": "What is to be done next, and by when, in words."
+    },
+    "requirement": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Requirement the plan judges, at the exact revision the plan was written against, as the review read it. LITE copies it from the plan on saving; another tool states its own, and a receiver checks it against the plan."
+    },
+    "planBasis": {
+     "$ref": "#/$defs/EvidenceOpportunityReviewPlanBasis",
+     "description": "The plan's wording and window as the review read them: the Requirement, the method, the acceptance rule, the evidence required and the window. LITE copies them from the plan on saving; another tool states its own, and the rules between records read who was to review and capture from it."
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "Finding": {
+   "type": "object",
+   "description": "Something found that falls short of a requirement, such as a failed check, a defect or a near miss.",
+   "properties": {
+    "requirement": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Requirement the shortfall is against, at its exact revision."
+    },
+    "subject": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The record the shortfall was found in, at its exact revision, where it is a record and not an Asset Unit."
+    },
+    "subjectAssetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "The Asset Unit the shortfall was found in, where it is one. A Finding names one subject, a record or an Asset Unit."
+    },
+    "trigger": {
+     "$ref": "#/$defs/FindingTriggerValues",
+     "description": "How the shortfall came to light."
+    },
+    "description": {
+     "type": "string",
+     "description": "What falls short, in words."
+    },
+    "actor": {
+     "type": "string",
+     "description": "The Party who recorded the Finding, by its code."
+    },
+    "authority": {
+     "type": "string",
+     "description": "On what authority they record it, in their own words."
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When it was recorded."
+    },
+    "reason": {
+     "type": "string",
+     "description": "Why it was recorded, in their own words."
+    },
+    "owner": {
+     "type": "string",
+     "description": "The Party who owns the Finding until it is decided, by its code."
+    },
+    "operationalConsequence": {
+     "type": "string",
+     "description": "What the shortfall means for the asset in use, in words."
+    },
+    "construct": {
+     "type": "string",
+     "description": "What was measured or judged, in words."
+    },
+    "qualifiers": {
+     "type": "string",
+     "description": "The conditions the Finding holds under, in words."
+    },
+    "scale": {
+     "type": "string",
+     "description": "How large the shortfall is, on the scale its recorder uses, in words."
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     },
+     "description": "The Evidence References the Finding cites, each at its exact revision."
+    },
+    "verificationResult": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Verification Result that failed or could not tell, at its exact revision, where a check found the shortfall."
+    },
+    "externalSystem": {
+     "type": "string",
+     "description": "The other system that keeps the Finding, where one does."
+    },
+    "externalReference": {
+     "type": "string",
+     "description": "The Finding's reference in that system."
+    }
+   },
+   "required": [
+    "requirement",
+    "trigger",
+    "description",
+    "actor",
+    "authority",
+    "at"
+   ],
+   "additionalProperties": false
+  },
+  "CorrectiveWork": {
+   "type": "object",
+   "description": "Work assigned to put right a shortfall that was found, marked completed only with evidence.",
+   "properties": {
+    "finding": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Finding the work puts right, at its exact revision."
+    },
+    "description": {
+     "type": "string",
+     "description": "The work, in words."
+    },
+    "workKind": {
+     "$ref": "#/$defs/CorrectiveWorkWorkKindValues",
+     "description": "Where the work is done and tracked."
+    },
+    "state": {
+     "$ref": "#/$defs/CorrectiveWorkStateValues",
+     "description": "Where the work stands."
+    },
+    "actor": {
+     "type": "string",
+     "description": "The Party who recorded the work, by its code."
+    },
+    "authority": {
+     "type": "string",
+     "description": "On what authority they record it, in their own words."
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When it was recorded."
+    },
+    "reason": {
+     "type": "string",
+     "description": "Why it was recorded, in their own words."
+    },
+    "owner": {
+     "type": "string",
+     "description": "The Party who owns the work, by its code."
+    },
+    "activityAssetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "The Asset Unit whose Activity Unit carries the work, where it is done in one."
+    },
+    "activityMilestone": {
+     "description": "The number, 1 to 8, of the Information Milestone of that Activity Unit."
+    },
+    "externalSystem": {
+     "type": "string",
+     "description": "The other system that keeps the work, where one does."
+    },
+    "externalReference": {
+     "type": "string",
+     "description": "The work's reference in that system."
+    },
+    "awaitedAcknowledgement": {
+     "type": "string",
+     "description": "The acknowledgement awaited from that system, in words."
+    },
+    "acknowledgement": {
+     "type": "string",
+     "description": "The acknowledgement received, in words, once the work is completed there."
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     },
+     "description": "The Evidence References that show the work done, each at its exact revision."
+    }
+   },
+   "required": [
+    "finding",
+    "description",
+    "workKind",
+    "state",
+    "actor",
+    "authority",
+    "at"
+   ],
+   "additionalProperties": false
+  },
+  "FindingDecision": {
+   "type": "object",
+   "description": "A person's decision to close, concede or reopen a recorded shortfall, citing the evidence it rests on.",
+   "properties": {
+    "finding": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Finding decided, at its exact revision."
+    },
+    "state": {
+     "$ref": "#/$defs/FindingDecisionStateValues",
+     "description": "The decision."
+    },
+    "actor": {
+     "type": "string",
+     "description": "The Party who decided, by its code."
+    },
+    "authority": {
+     "type": "string",
+     "description": "On what authority they decide, in their own words."
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When they decided."
+    },
+    "reason": {
+     "type": "string",
+     "description": "Why they decided as they did, in their own words."
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     },
+     "description": "The Evidence References the decision rests on, each at its exact revision."
+    },
+    "scope": {
+     "type": "string",
+     "description": "What a concession covers, and so what it does not."
+    },
+    "conditions": {
+     "type": "string",
+     "description": "The conditions a concession holds under."
+    },
+    "residualActions": {
+     "type": "string",
+     "description": "What is left to do under a concession."
+    },
+    "residualOwner": {
+     "type": "string",
+     "description": "The Party who owns what is left, by its code."
+    },
+    "processPermission": {
+     "type": "string",
+     "description": "What a concession lets the work go on to do, in words."
+    },
+    "escalation": {
+     "$ref": "#/$defs/FindingDecisionEscalation",
+     "description": "Where the Finding cites contrary evidence, evidence whose route reaches the independence an approved Verification Plan for the Requirement asks for, a concession is escalated: to the acceptor that plan's assurance agreement names, by Party code, with when, on what authority and why, and the independence the acceptor declares, which must reach the contrary evidence's. A concession that needs an escalation and lacks one is incomplete."
+    },
+    "relianceNotices": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/FindingDecisionRelianceNotices"
+     },
+     "description": "Who was told of the concession among those who rely on the work, such as an owner, a lender or a surety: for each, the Reliance Party and the Party who told them, by Party code, when and how. It records notices given outside LITE, which sends none. A concession against contrary evidence needs at least one."
+    }
+   },
+   "required": [
+    "state",
+    "actor",
+    "authority",
+    "at"
+   ],
+   "additionalProperties": false
+  },
+  "InstalledItemAssertionInstallation": {
+   "type": "object",
+   "description": "What InstalledItemAssertion.installation holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "configuration": {
+     "type": "string"
+    },
+    "installedDate": {
+     "type": "string"
+    },
+    "productTypeIdentifier": {
+     "type": "string"
+    },
+    "serialNumber": {
+     "type": "string"
+    },
+    "supplier": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EvidenceOpportunityReviewPlanBasisEvidenceWindow": {
+   "type": "object",
+   "description": "What EvidenceOpportunityReview.planBasis.evidenceWindow holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "actionDue": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string"
+    },
+    "authoredBy": {
+     "type": "string"
+    },
+    "captureOwner": {
+     "type": "string"
+    },
+    "closeAt": {
+     "type": "string"
+    },
+    "closingEvent": {
+     "type": "string"
+    },
+    "dateSubstitute": {
+     "type": "boolean"
+    },
+    "openingEvent": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "renewalCondition": {
+     "type": "string"
+    },
+    "renewalDueAt": {
+     "type": "string"
+    },
+    "reviewOwner": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EvidenceOpportunityReviewPlanBasis": {
+   "type": "object",
+   "description": "What EvidenceOpportunityReview.planBasis holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "acceptanceRule": {
+     "type": "string"
+    },
+    "evidenceRequired": {
+     "type": "string"
+    },
+    "evidenceWindow": {
+     "$ref": "#/$defs/EvidenceOpportunityReviewPlanBasisEvidenceWindow"
+    },
+    "method": {
+     "type": "string"
+    },
+    "requirement": {
+     "$ref": "#/$defs/RevisionReference"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "FindingDecisionEscalation": {
+   "type": "object",
+   "description": "What FindingDecision.escalation holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "acceptor": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string"
+    },
+    "authorityBasis": {
+     "type": "string"
+    },
+    "declaredIndependence": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "FindingDecisionRelianceNotices": {
+   "type": "object",
+   "description": "What FindingDecision.relianceNotices holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "at": {
+     "type": "string"
+    },
+    "how": {
+     "type": "string"
+    },
+    "notifiedBy": {
+     "type": "string"
+    },
+    "party": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ }
+}

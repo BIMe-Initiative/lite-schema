@@ -1,0 +1,800 @@
+{
+ "notice": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 1, published 12 December 2026.",
+ "liteS": "0.1.0",
+ "release": 1,
+ "published": "2026-12-12",
+ "writtenFrom": {
+  "repository": "bimei-lite",
+  "commit": "3efcdb208ea74483795a3f1a453041788afde2eb"
+ },
+ "licence": "https://creativecommons.org/licenses/by/4.0/",
+ "credit": "The LITE Schema, by the BIMe Initiative (https://w3id.org/bimei/lite-s/), CC BY 4.0",
+ "says": "Every file of this version but two, each with its size in bytes and the sha-256 of exactly its bytes. The two are this file and the version's page, index.html, which is written from it.",
+ "files": [
+  {
+   "path": "LICENCE.md",
+   "bytes": 942,
+   "sha256": "265956c174c2c8d32ff93f88b4248d6a01dd50d26d28d1d4770927bc7e38914e"
+  },
+  {
+   "path": "README.md",
+   "bytes": 13883,
+   "sha256": "8eaf259b6a9e1339c69b8c2da067e69fc73ec0dad48c737dffa1c494673d55da"
+  },
+  {
+   "path": "REFERENCES.md",
+   "bytes": 28508,
+   "sha256": "8d44973e495ff32509de686d2bbabdf7f560c6d5af1fcb0aeb50e057b145c32d"
+  },
+  {
+   "path": "acceptance.linkml.yaml",
+   "bytes": 23483,
+   "sha256": "426bd1d2eb702d6cf4186957e7042ff509445ba88bd0a983b6994bbc440e8db4"
+  },
+  {
+   "path": "acceptance.schema.json",
+   "bytes": 11413,
+   "sha256": "d2748493067d80a71bd24e5aa7cbd8b886dcc28fb7e56da00772b35e3af23a8a"
+  },
+  {
+   "path": "change.linkml.yaml",
+   "bytes": 112663,
+   "sha256": "b831db950d9fd68f37a091a9aea7bb869502eae08ff14e868134e1564800bba0"
+  },
+  {
+   "path": "change.schema.json",
+   "bytes": 60607,
+   "sha256": "3fb138840cbc3a1f98563077f630137449244c91e9a916f0b2b0d9f1632e09ea"
+  },
+  {
+   "path": "checks.linkml.yaml",
+   "bytes": 45030,
+   "sha256": "299b13b4eec8817e6dc0a2ad1bf3d702c7895797470b58e322bc2e59400b99e0"
+  },
+  {
+   "path": "checks.schema.json",
+   "bytes": 19025,
+   "sha256": "ecadc708e47c10b8169a2ad2211e119d7d4e9116e10cf1820179b743a9f84710"
+  },
+  {
+   "path": "conformance/cases.json",
+   "bytes": 15167,
+   "sha256": "2c0ae9d09558fb8c0c95008cc915d34b889c51ee8d0280af8a38fa8d0e0cc05e"
+  },
+  {
+   "path": "conformance/fail/CR-1-two-actors-one-id.json",
+   "bytes": 2640,
+   "sha256": "35f084bc444c5157e4040568164207518bcbf1c7892c38af802f31f0b53714f6"
+  },
+  {
+   "path": "conformance/fail/CR-10-pin-calls-the-record-by-another-code.json",
+   "bytes": 3103,
+   "sha256": "7c2841659ee42e1209328caa0baaae21f43fcdfd567ba45bcf9828a755bdaec8"
+  },
+  {
+   "path": "conformance/fail/CR-10-pin-to-a-kind-the-field-does-not-take.json",
+   "bytes": 3512,
+   "sha256": "e638602f60fa4384948ef96ba7d71e8810b83484520d1276f4660845a47d3aef"
+  },
+  {
+   "path": "conformance/fail/CR-11-code-of-a-kind-the-field-does-not-take.json",
+   "bytes": 3625,
+   "sha256": "939f88af17ed808aa0fb9169eb2f15ca05ab42fb4ecc1e492dbc92ff9cbeb599"
+  },
+  {
+   "path": "conformance/fail/CR-12-code-where-one-revision-is-taken.json",
+   "bytes": 2596,
+   "sha256": "9bdaf01a1fe6fd9905caa19756e98619c55254ba8d16031e35e0dea07034b540"
+  },
+  {
+   "path": "conformance/fail/CR-13-relationship-of-a-party-with-itself.json",
+   "bytes": 2498,
+   "sha256": "cc22f2fa008c59c755c4f572b695cee6fb3153f6bf394ab0d265035feeb08569"
+  },
+  {
+   "path": "conformance/fail/CR-14-list-names-one-revision-twice.json",
+   "bytes": 3042,
+   "sha256": "fd06d369a1c9935dfb73adc142d0e275c5bac7c00360bec6b761f343801f8386"
+  },
+  {
+   "path": "conformance/fail/CR-15-record-and-revision-of-two-records.json",
+   "bytes": 2609,
+   "sha256": "92b66d25a89f9c6779aeb3c39c3dfb5488596a87121fb6fa6dec76542321ec22"
+  },
+  {
+   "path": "conformance/fail/CR-16-plan-named-by-a-revision-of-another-kind.json",
+   "bytes": 2390,
+   "sha256": "6f65f9ad1878dcf2cd0393cd4d3f7e1d63eccccfe837db763f8d53e42ea83270"
+  },
+  {
+   "path": "conformance/fail/CR-16-result-judges-another-requirement-revision.json",
+   "bytes": 2412,
+   "sha256": "c55c755c0081d313dbcd704d3364ecb54d3141c29a7590a522e67160cc669c00"
+  },
+  {
+   "path": "conformance/fail/CR-17-finding-on-a-result-that-passed.json",
+   "bytes": 3328,
+   "sha256": "d9e7592c20933449052fd4616fa2ea4c43b03ff9fa8b0e489235cf789b270436"
+  },
+  {
+   "path": "conformance/fail/CR-18-organisation-where-a-person-is-asked.json",
+   "bytes": 5461,
+   "sha256": "615a18cf4a9eb33c4ca3deeb40ff62f4a1fe81bcc03ea9084c2bcb002b2d88fd"
+  },
+  {
+   "path": "conformance/fail/CR-19-two-fields-two-parties.json",
+   "bytes": 5049,
+   "sha256": "b2c85a1514197516596576fd6cbca9221a323a404b7593caf2c11020d5db699b"
+  },
+  {
+   "path": "conformance/fail/CR-2-acts-for-itself.json",
+   "bytes": 2520,
+   "sha256": "da37e0de1a5b7f3ee65009cbbb57f31bc88f6852b7811235bd2c1a9bfbd1d2f1"
+  },
+  {
+   "path": "conformance/fail/CR-2-issuer-not-carried.json",
+   "bytes": 2455,
+   "sha256": "62686fa50cc445306160d5687dbb1f6aa328081784490e5d10a60425bc3555ab"
+  },
+  {
+   "path": "conformance/fail/CR-20-later-revision-changes-its-subject.json",
+   "bytes": 3097,
+   "sha256": "19441883fcca9318c7a917a6eaf75e6223c2e8d65ac91aaa610c25e60c7152c3"
+  },
+  {
+   "path": "conformance/fail/CR-21-outside-the-units-it-covers.json",
+   "bytes": 2838,
+   "sha256": "bef891bf70d1c91371635895477cc5af06b4aeb02c3dcd60d8530ffdfa166544"
+  },
+  {
+   "path": "conformance/fail/CR-22-link-not-written-by-the-replacing-author.json",
+   "bytes": 3623,
+   "sha256": "761496d810fb99ec6d979ad24592776aaf8f6639c1305f74f7480fbd87c16d0a"
+  },
+  {
+   "path": "conformance/fail/CR-23-author-replaces-their-own-claim.json",
+   "bytes": 5222,
+   "sha256": "89dd87db2e7b7da3bba526c30401bef4f2f9eeec6525f397ef1c34095fc84691"
+  },
+  {
+   "path": "conformance/fail/CR-24-replaced-by-a-claim-of-another-kind.json",
+   "bytes": 5228,
+   "sha256": "41373c0c1949b734e12c3bd6d871b96eee1b7a91f9c1f4660a2bb026d0cd9c1e"
+  },
+  {
+   "path": "conformance/fail/CR-25-one-revision-replaced-twice.json",
+   "bytes": 2678,
+   "sha256": "f88e1e350371dfe1e61168df439bc0ffbaa5f862791cb35a993b36c080b267ba"
+  },
+  {
+   "path": "conformance/fail/CR-26-relied-on-by-a-revision-not-carried.json",
+   "bytes": 2469,
+   "sha256": "05f80e1f94c9cae93d32baa9d363bf57dc300d629638b7cee89cee571349a338"
+  },
+  {
+   "path": "conformance/fail/CR-3-asset-unit-twice.json",
+   "bytes": 2566,
+   "sha256": "ebc996299ff9b2243303127a2db4cafb6ab4a71234bb60a4a4d064efe499942f"
+  },
+  {
+   "path": "conformance/fail/CR-4-revision-twice.json",
+   "bytes": 3166,
+   "sha256": "aa7a9a35958651432582856c349919050e0e45287a02678036a1a2f2dabc51ab"
+  },
+  {
+   "path": "conformance/fail/CR-5-about-a-unit-not-carried.json",
+   "bytes": 2469,
+   "sha256": "9ec22fec35bf54cc120af1a1990ca06d8d8f201036c3f62852fbcd0b0e7acf93"
+  },
+  {
+   "path": "conformance/fail/CR-6-first-revision-with-predecessor.json",
+   "bytes": 2527,
+   "sha256": "d94d67a24cfbb9ffe007e799f978c657d1df0daa56f855215a4c19904f085657"
+  },
+  {
+   "path": "conformance/fail/CR-6-later-revision-without-predecessor.json",
+   "bytes": 3050,
+   "sha256": "c73ba2fa8d768ff605684b1a871c01b292ead96edfd7953dcc62dc8eb831ccc4"
+  },
+  {
+   "path": "conformance/fail/CR-7-extension-key-twice.json",
+   "bytes": 2518,
+   "sha256": "f79f1b90c56178f62a2f6a344eda59dad5b7951b7ecd8414975b387eb27cc956"
+  },
+  {
+   "path": "conformance/fail/CR-8-message-with-a-moment.json",
+   "bytes": 2472,
+   "sha256": "ce0bea7e7a85e10fea3659dbf5c3052ab51a9b596f8564087299e43eb8717af6"
+  },
+  {
+   "path": "conformance/fail/CR-8-view-of-a-later-moment.json",
+   "bytes": 2465,
+   "sha256": "7cffa6f71e3d2cf2f7e0ad5f480ec4362eb93ed756607327cee04d5e11252baf"
+  },
+  {
+   "path": "conformance/fail/CR-9-two-actors-one-code.json",
+   "bytes": 2469,
+   "sha256": "9f172887e4e703241f562db6343d911173c86ec1f6b459efffc73814958d391a"
+  },
+  {
+   "path": "conformance/fail/another-version.json",
+   "bytes": 1142,
+   "sha256": "7652724564d09104ca5451858d916a7d8229c7e1e2a8a68f3ddece22972b520d"
+  },
+  {
+   "path": "conformance/fail/core-code-not-a-code.json",
+   "bytes": 1785,
+   "sha256": "57a00f74fca582c76a02c185dfcdc7295d0f15bd7fa101caebef90bed68e6af8"
+  },
+  {
+   "path": "conformance/fail/core-field-named-like-a-built-in.json",
+   "bytes": 1166,
+   "sha256": "91e45f1a9bb741f862c6500e2c4bb5bf836e4806d36a3fce862bfb610ecd8b0f"
+  },
+  {
+   "path": "conformance/fail/core-machine-acts-for-nobody.json",
+   "bytes": 1228,
+   "sha256": "fadb89dc2163e4b390b1958f3d962f10d0b7a6968c1fe361ef2fb9150c8a419d"
+  },
+  {
+   "path": "conformance/fail/core-no-issuer.json",
+   "bytes": 1098,
+   "sha256": "29858fdc951caf1602167fbccb2593d667cb3aa4e124b2584975e2e9e24bf570"
+  },
+  {
+   "path": "conformance/fail/core-null-field.json",
+   "bytes": 1161,
+   "sha256": "2e23975b81647e2520332acfdb37d3a6556f90adcd2222e403c017b29852a523"
+  },
+  {
+   "path": "conformance/fail/core-time-of-day-that-does-not-exist.json",
+   "bytes": 1142,
+   "sha256": "ca38cee6f83d1279417433ada8ff3dd04204b0290e64dc37d4fe8dec338e1d92"
+  },
+  {
+   "path": "conformance/fail/core-unknown-field.json",
+   "bytes": 1167,
+   "sha256": "7f98b8f3c6faf01637d0195f15ca15f36de35fee615889c7891af1739e0dcf08"
+  },
+  {
+   "path": "conformance/fail/core-view-without-moment.json",
+   "bytes": 1105,
+   "sha256": "77e9df69257ae95f6df5b136c8f8b5c490ed6afae44c545a4e299ab84bc7c357"
+  },
+  {
+   "path": "conformance/fail/not-lite-s.json",
+   "bytes": 1150,
+   "sha256": "65b9039978827d96aba1aaff1c3220273e6b867cd8b5118d4899c1ad1b47c1b2"
+  },
+  {
+   "path": "conformance/fail/records-code-where-a-reference-is-asked.json",
+   "bytes": 2860,
+   "sha256": "a1a1659174299156ea180f0476751ba8a25418f30763fa1cb715098fb5be9d66"
+  },
+  {
+   "path": "conformance/fail/records-field-named-constructor.json",
+   "bytes": 1996,
+   "sha256": "763c5e01f9a170846d59cc67046ed56d05787025d93a74403f64aeb919e1f352"
+  },
+  {
+   "path": "conformance/fail/records-field-named-like-a-built-in.json",
+   "bytes": 1984,
+   "sha256": "3eae502ce1eda85fe3cebf548eea127b31ac5c0337eb3187421f1a76fb2a5551"
+  },
+  {
+   "path": "conformance/fail/records-one-of-group-missing.json",
+   "bytes": 1537,
+   "sha256": "a3b02aa2a3e1363fd324fbab890e8707d39709bb3f7e4afb7d67c40e8e3d0189"
+  },
+  {
+   "path": "conformance/fail/records-required-field-missing.json",
+   "bytes": 1749,
+   "sha256": "ce6b4c509628fcb39f05aebc4d2e3043e1e270a519d8ae0d60b8d016ac0c6fa7"
+  },
+  {
+   "path": "conformance/fail/records-unknown-field.json",
+   "bytes": 1986,
+   "sha256": "9dbf7246bae7df09c7a305317a9b17e996268ba46edee444dd1d081618bd1291"
+  },
+  {
+   "path": "conformance/fail/records-unknown-kind.json",
+   "bytes": 1967,
+   "sha256": "27785f7af7662750020fcc4173b599b89dc06b54fa8fc8452be4aa945675a24e"
+  },
+  {
+   "path": "conformance/fail/records-value-not-listed.json",
+   "bytes": 1780,
+   "sha256": "86c21b6d637c8fe99bf4573969dc1687761db9ad71400a5c3d02a783468d5004"
+  },
+  {
+   "path": "conformance/pass/CR-1-two-actors-one-id.json",
+   "bytes": 2469,
+   "sha256": "cfb79a739a6adf7406ebadd6d3a8b7302ffc096bc440fd4dd9585ef795db8cb3"
+  },
+  {
+   "path": "conformance/pass/CR-10-pin-calls-the-record-by-another-code.json",
+   "bytes": 3103,
+   "sha256": "776532d13440ebf0dd747cb94aff9c4ecdfcde3de4097d2a9a840b93aed9d6af"
+  },
+  {
+   "path": "conformance/pass/CR-10-pin-to-a-kind-the-field-does-not-take.json",
+   "bytes": 3512,
+   "sha256": "94699593f86741a3e03cde5d27a64e5eef4eee3076c5bb28f959817677ebb640"
+  },
+  {
+   "path": "conformance/pass/CR-11-code-of-a-kind-the-field-does-not-take.json",
+   "bytes": 4458,
+   "sha256": "6b06496e887b567f348982a9eb177d7c2e347f2bf0e59ab5586c439885b80797"
+  },
+  {
+   "path": "conformance/pass/CR-12-code-where-one-revision-is-taken.json",
+   "bytes": 2609,
+   "sha256": "fa63ee23748fe8e57f53549f530ca3e197c81411ac524b5bcea7fc60334fd6ad"
+  },
+  {
+   "path": "conformance/pass/CR-13-relationship-of-a-party-with-itself.json",
+   "bytes": 2498,
+   "sha256": "1a3d1566ba91151138151f730a3c71d5b0995e220f0b6428326dbc5a7f8c669d"
+  },
+  {
+   "path": "conformance/pass/CR-14-list-names-one-revision-twice.json",
+   "bytes": 2943,
+   "sha256": "07fbe0fa92acc8c9cd6a92d3c901fde10b4f71d62b78bc4356d088371e95f1d9"
+  },
+  {
+   "path": "conformance/pass/CR-15-record-and-revision-of-two-records.json",
+   "bytes": 3254,
+   "sha256": "736dc8244aaf95cd15b4852ffaa90645e9dffc576afec36943881f3299c6a0b2"
+  },
+  {
+   "path": "conformance/pass/CR-16-plan-named-by-a-revision-of-another-kind.json",
+   "bytes": 7595,
+   "sha256": "f018a6153b9c1a8d5cd7a73c923704b40d6f9372bb068b250fb8912c31d89fd0"
+  },
+  {
+   "path": "conformance/pass/CR-16-result-judges-another-requirement-revision.json",
+   "bytes": 2412,
+   "sha256": "5688f462ce5d9c9e615ecaae1208792a50436d06ae6a6f79dc9327dccae39582"
+  },
+  {
+   "path": "conformance/pass/CR-17-finding-on-a-result-that-passed.json",
+   "bytes": 3328,
+   "sha256": "7bb7efc23454e3cad80f060dcdccfaf3a23b1208c629f79bc99a8f054c3981ef"
+  },
+  {
+   "path": "conformance/pass/CR-18-organisation-where-a-person-is-asked.json",
+   "bytes": 5751,
+   "sha256": "322b2b219612f58a7dec4bf691915f8adce307818bb596247f4f6125e3aa0dc3"
+  },
+  {
+   "path": "conformance/pass/CR-19-two-fields-two-parties.json",
+   "bytes": 5049,
+   "sha256": "82a706193a653e2cdf22c3b77855473d53f4077cc83b768ef09791080115c181"
+  },
+  {
+   "path": "conformance/pass/CR-2-acts-for-itself.json",
+   "bytes": 2469,
+   "sha256": "cfb79a739a6adf7406ebadd6d3a8b7302ffc096bc440fd4dd9585ef795db8cb3"
+  },
+  {
+   "path": "conformance/pass/CR-2-issuer-not-carried.json",
+   "bytes": 2469,
+   "sha256": "cfb79a739a6adf7406ebadd6d3a8b7302ffc096bc440fd4dd9585ef795db8cb3"
+  },
+  {
+   "path": "conformance/pass/CR-20-later-revision-changes-its-subject.json",
+   "bytes": 3097,
+   "sha256": "5b936ac83fd4c106d1502d8b94f2e146540de7f9904c454cf2d82f4daec14012"
+  },
+  {
+   "path": "conformance/pass/CR-21-outside-the-units-it-covers.json",
+   "bytes": 2817,
+   "sha256": "d7dd5e18f8317d1dd75bf932cbc1ce720ed58fbce4f8555db8afc1e7c36887c5"
+  },
+  {
+   "path": "conformance/pass/CR-22-link-not-written-by-the-replacing-author.json",
+   "bytes": 3623,
+   "sha256": "d188fc22ad29564071633302c249979b40ff987ad5aa0483e95ffd780698b64a"
+  },
+  {
+   "path": "conformance/pass/CR-23-author-replaces-their-own-claim.json",
+   "bytes": 5222,
+   "sha256": "f02a9bec8a967dd27a1c50dc517db6f69e19cfb0a57572be360083486618e70f"
+  },
+  {
+   "path": "conformance/pass/CR-24-replaced-by-a-claim-of-another-kind.json",
+   "bytes": 5222,
+   "sha256": "f02a9bec8a967dd27a1c50dc517db6f69e19cfb0a57572be360083486618e70f"
+  },
+  {
+   "path": "conformance/pass/CR-25-one-revision-replaced-twice.json",
+   "bytes": 1924,
+   "sha256": "fd66d18bb340c898131511a4e2de004dd33a205e9d97cc5fb340321d656d7279"
+  },
+  {
+   "path": "conformance/pass/CR-26-relied-on-by-a-revision-not-carried.json",
+   "bytes": 2469,
+   "sha256": "cfb79a739a6adf7406ebadd6d3a8b7302ffc096bc440fd4dd9585ef795db8cb3"
+  },
+  {
+   "path": "conformance/pass/CR-3-asset-unit-twice.json",
+   "bytes": 2469,
+   "sha256": "cfb79a739a6adf7406ebadd6d3a8b7302ffc096bc440fd4dd9585ef795db8cb3"
+  },
+  {
+   "path": "conformance/pass/CR-4-revision-twice.json",
+   "bytes": 2469,
+   "sha256": "cfb79a739a6adf7406ebadd6d3a8b7302ffc096bc440fd4dd9585ef795db8cb3"
+  },
+  {
+   "path": "conformance/pass/CR-5-about-a-unit-not-carried.json",
+   "bytes": 2469,
+   "sha256": "cfb79a739a6adf7406ebadd6d3a8b7302ffc096bc440fd4dd9585ef795db8cb3"
+  },
+  {
+   "path": "conformance/pass/CR-6-first-revision-with-predecessor.json",
+   "bytes": 2469,
+   "sha256": "cfb79a739a6adf7406ebadd6d3a8b7302ffc096bc440fd4dd9585ef795db8cb3"
+  },
+  {
+   "path": "conformance/pass/CR-6-later-revision-without-predecessor.json",
+   "bytes": 3108,
+   "sha256": "3ee8c33fa96213622653b1f5bbe88b033a346232764e76df31630e6e889b2443"
+  },
+  {
+   "path": "conformance/pass/CR-7-extension-key-twice.json",
+   "bytes": 2469,
+   "sha256": "cfb79a739a6adf7406ebadd6d3a8b7302ffc096bc440fd4dd9585ef795db8cb3"
+  },
+  {
+   "path": "conformance/pass/CR-8-message-with-a-moment.json",
+   "bytes": 2469,
+   "sha256": "cfb79a739a6adf7406ebadd6d3a8b7302ffc096bc440fd4dd9585ef795db8cb3"
+  },
+  {
+   "path": "conformance/pass/CR-8-view-of-a-later-moment.json",
+   "bytes": 2469,
+   "sha256": "cfb79a739a6adf7406ebadd6d3a8b7302ffc096bc440fd4dd9585ef795db8cb3"
+  },
+  {
+   "path": "conformance/pass/CR-9-two-actors-one-code.json",
+   "bytes": 2469,
+   "sha256": "cfb79a739a6adf7406ebadd6d3a8b7302ffc096bc440fd4dd9585ef795db8cb3"
+  },
+  {
+   "path": "conformance/pass/another-version.json",
+   "bytes": 1142,
+   "sha256": "812c0f726f8fc1641d11ab9d1fbb7016a9932571b832e345355c707980a37f44"
+  },
+  {
+   "path": "conformance/pass/core-code-not-a-code.json",
+   "bytes": 1777,
+   "sha256": "add3b8ca33b4cef56da70f7b31a9fa0ccbf4498a8351cd3666f32abc99973bf0"
+  },
+  {
+   "path": "conformance/pass/core-field-named-like-a-built-in.json",
+   "bytes": 1142,
+   "sha256": "812c0f726f8fc1641d11ab9d1fbb7016a9932571b832e345355c707980a37f44"
+  },
+  {
+   "path": "conformance/pass/core-machine-acts-for-nobody.json",
+   "bytes": 1142,
+   "sha256": "812c0f726f8fc1641d11ab9d1fbb7016a9932571b832e345355c707980a37f44"
+  },
+  {
+   "path": "conformance/pass/core-no-issuer.json",
+   "bytes": 1142,
+   "sha256": "812c0f726f8fc1641d11ab9d1fbb7016a9932571b832e345355c707980a37f44"
+  },
+  {
+   "path": "conformance/pass/core-null-field.json",
+   "bytes": 1142,
+   "sha256": "812c0f726f8fc1641d11ab9d1fbb7016a9932571b832e345355c707980a37f44"
+  },
+  {
+   "path": "conformance/pass/core-time-of-day-that-does-not-exist.json",
+   "bytes": 1142,
+   "sha256": "812c0f726f8fc1641d11ab9d1fbb7016a9932571b832e345355c707980a37f44"
+  },
+  {
+   "path": "conformance/pass/core-unknown-field.json",
+   "bytes": 1142,
+   "sha256": "812c0f726f8fc1641d11ab9d1fbb7016a9932571b832e345355c707980a37f44"
+  },
+  {
+   "path": "conformance/pass/core-view-without-moment.json",
+   "bytes": 1142,
+   "sha256": "812c0f726f8fc1641d11ab9d1fbb7016a9932571b832e345355c707980a37f44"
+  },
+  {
+   "path": "conformance/pass/folded-pair-sent-as-the-application-holds-it.json",
+   "bytes": 5521,
+   "sha256": "290913c3f9c1e7e12d06dabb7f35b972ebe43f845959619b5d37c55b4446c0c4"
+  },
+  {
+   "path": "conformance/pass/not-lite-s.json",
+   "bytes": 1142,
+   "sha256": "812c0f726f8fc1641d11ab9d1fbb7016a9932571b832e345355c707980a37f44"
+  },
+  {
+   "path": "conformance/pass/profile-not-handed-to-the-reader.json",
+   "bytes": 16411,
+   "sha256": "554c6df2a2a41f65217b918f6601b3a45e1d71af05b2af771c096ca7b0d86072"
+  },
+  {
+   "path": "conformance/pass/records-code-where-a-reference-is-asked.json",
+   "bytes": 2943,
+   "sha256": "07fbe0fa92acc8c9cd6a92d3c901fde10b4f71d62b78bc4356d088371e95f1d9"
+  },
+  {
+   "path": "conformance/pass/records-field-named-constructor.json",
+   "bytes": 1966,
+   "sha256": "a4e859a0544a3768b6ad868cc39cb5568f0e68ebfaff79bc7933e03454e684e1"
+  },
+  {
+   "path": "conformance/pass/records-field-named-like-a-built-in.json",
+   "bytes": 1966,
+   "sha256": "a4e859a0544a3768b6ad868cc39cb5568f0e68ebfaff79bc7933e03454e684e1"
+  },
+  {
+   "path": "conformance/pass/records-one-of-group-missing.json",
+   "bytes": 1557,
+   "sha256": "e5e8269415857db67647222a15ec2b8dd09f46e101237f8cba71c66c5fd5adce"
+  },
+  {
+   "path": "conformance/pass/records-required-field-missing.json",
+   "bytes": 1777,
+   "sha256": "add3b8ca33b4cef56da70f7b31a9fa0ccbf4498a8351cd3666f32abc99973bf0"
+  },
+  {
+   "path": "conformance/pass/records-unknown-field.json",
+   "bytes": 1966,
+   "sha256": "a4e859a0544a3768b6ad868cc39cb5568f0e68ebfaff79bc7933e03454e684e1"
+  },
+  {
+   "path": "conformance/pass/records-unknown-kind.json",
+   "bytes": 1966,
+   "sha256": "a4e859a0544a3768b6ad868cc39cb5568f0e68ebfaff79bc7933e03454e684e1"
+  },
+  {
+   "path": "conformance/pass/records-value-not-listed.json",
+   "bytes": 1777,
+   "sha256": "add3b8ca33b4cef56da70f7b31a9fa0ccbf4498a8351cd3666f32abc99973bf0"
+  },
+  {
+   "path": "conformance/pass/reference-shaped-value-in-an-untyped-place.json",
+   "bytes": 5470,
+   "sha256": "d2a1565ee97f50566f63720b7fb7e676312e7d6d1da4e408a849437ef3c5c299"
+  },
+  {
+   "path": "core.linkml.yaml",
+   "bytes": 53099,
+   "sha256": "5f7492c1172d5dde28ea00eebfb9b90c13f86dcce48253d8ffd1ed9501844ce5"
+  },
+  {
+   "path": "core.schema.json",
+   "bytes": 40350,
+   "sha256": "6f748eef815cc1a62c6af2f261c458134b928ccdc7bee6e63db432f2f6f0531a"
+  },
+  {
+   "path": "declaration.linkml.yaml",
+   "bytes": 21474,
+   "sha256": "fd637f2c9de8e70b5c16b424a939a703a592b783ec65a57e6feb9f8bc9c1fb1f"
+  },
+  {
+   "path": "declaration.schema.json",
+   "bytes": 10409,
+   "sha256": "c26dd89b1072baa9c7586285e21739ff6b602f204ec9e097bc07f07119d7852d"
+  },
+  {
+   "path": "delivery.linkml.yaml",
+   "bytes": 27873,
+   "sha256": "1199ce704c17cd5fc3b0e441b63bd80db68952208fd3156d5f77c9dbac1958c4"
+  },
+  {
+   "path": "delivery.schema.json",
+   "bytes": 19690,
+   "sha256": "b50e8bf9fd75ff3566f5da039916d33b17f360bab04bebe982da307d4eb41df9"
+  },
+  {
+   "path": "examples/EXAMPLES.md",
+   "bytes": 6285,
+   "sha256": "3f3831dbdde8ebd0ec3843ea60b73e1647b239dc2dfbc5e21a5b74ab0176a4fb"
+  },
+  {
+   "path": "examples/acceptance-1-receiving-review.json",
+   "bytes": 3898,
+   "sha256": "0df96319258b2bcd6f2f6b4bf8c010148ff74771e723aa0b423ebe6321fc4998"
+  },
+  {
+   "path": "examples/acceptance-2-handover-acknowledgement.json",
+   "bytes": 6832,
+   "sha256": "358e500e58ff72c4cabaff22e006fda22b11c9ef3d50ad99eb4c5a9bd95dde7b"
+  },
+  {
+   "path": "examples/acceptance-3-information-gate-verdict.json",
+   "bytes": 2263,
+   "sha256": "f6300fe24364c2174230f6f5cc8021a7d78de002c387ea405e4f6111558344ce"
+  },
+  {
+   "path": "examples/change-1-configuration-baseline.json",
+   "bytes": 25091,
+   "sha256": "94a9fd76ebb69236bb58efce6da66f40887cca04efad852852c9216bea144d6e"
+  },
+  {
+   "path": "examples/change-2-asset-change.json",
+   "bytes": 22300,
+   "sha256": "e05c1937842aa11c72872cdd3da03da8226253c0c553916daeb6e15de876b79a"
+  },
+  {
+   "path": "examples/change-3-impact-review.json",
+   "bytes": 34260,
+   "sha256": "1e4243438eceb95acc439d575a8680ea467e39952ae4d9d98482a3b4a5705731"
+  },
+  {
+   "path": "examples/checks-1-product-declaration.json",
+   "bytes": 2402,
+   "sha256": "979b3731ae880c05fd27d67f854bf21cb5350618f945ebdb148cbc21d5d2d28a"
+  },
+  {
+   "path": "examples/checks-2-installed-item-assertion.json",
+   "bytes": 4866,
+   "sha256": "cf1843f03efc066ba28fd1f153cfaa79a1579cd7b8d2d5e5fdfa36c19a10dc43"
+  },
+  {
+   "path": "examples/checks-3-product-join-review.json",
+   "bytes": 4178,
+   "sha256": "b44af8a58f5921c8b65846bdc7b0ded38a06dc0b0baf7b54ea43e27b83048e7c"
+  },
+  {
+   "path": "examples/declaration-1-accountable-claim.json",
+   "bytes": 4376,
+   "sha256": "be863e102e2bcff1a79249d189e96e2889450fcc1348e872ef637ef56b780575"
+  },
+  {
+   "path": "examples/declaration-2-claim-dependency.json",
+   "bytes": 5683,
+   "sha256": "b5cf636ea14a85f9de0e6b314118a81e90ebd235074985774bfa450a6aaad711"
+  },
+  {
+   "path": "examples/declaration-3-claim-dependency-replaces.json",
+   "bytes": 5531,
+   "sha256": "095024ac687c3e4e95972177c2455e9ad344d0f409293242247a975ec9c1b07e"
+  },
+  {
+   "path": "examples/delivery-1-information-deliverable.json",
+   "bytes": 2644,
+   "sha256": "3ab770e166bffe28810cca8df9db8dd84761c10327b170b96e1c99d510403ccd"
+  },
+  {
+   "path": "examples/delivery-2-information-packet.json",
+   "bytes": 2149,
+   "sha256": "2c8738a875c82a69207c0e54263f14cd9ebfaa0e20ed243786e40db1f0bb87e7"
+  },
+  {
+   "path": "examples/delivery-3-gate-submission.json",
+   "bytes": 3323,
+   "sha256": "9d151059e48876a19d99c8ccac22b85668f0a8b72eb6dafcfd7ac15e83e768cf"
+  },
+  {
+   "path": "examples/message.json",
+   "bytes": 2305,
+   "sha256": "893c2b2c6f16ce974d35bae16583f80730cc5a8f1c002194e49d7519dba33092"
+  },
+  {
+   "path": "examples/need-1-purpose.json",
+   "bytes": 3628,
+   "sha256": "488e5813917a5cfca8e571b58dc75515238928b4674c2d652e557dba0f3b50a2"
+  },
+  {
+   "path": "examples/need-2-decision-record.json",
+   "bytes": 8338,
+   "sha256": "07ce58dc1f161c9edcbaad1e66c3eb75476acd05ccffa46ff4c3dbfeff8244f7"
+  },
+  {
+   "path": "examples/need-3-requirement.json",
+   "bytes": 2319,
+   "sha256": "f998f4c5eb734dd377b4b4f72e592df7b93b447f61b5a63d72a283f102eb8815"
+  },
+  {
+   "path": "examples/plan-1-information-agreement.json",
+   "bytes": 4923,
+   "sha256": "2a369cc0bdf560de9b77fac838f3c0039ba85cf98b43b6dd9dc2638f6cd0f292"
+  },
+  {
+   "path": "examples/plan-2-verification-plan.json",
+   "bytes": 8219,
+   "sha256": "1d88f4b00ef4d6f0ad7a488717a73e08a6ffd619548fccc185d7a1af47cb95c5"
+  },
+  {
+   "path": "examples/shared-1-party.json",
+   "bytes": 2081,
+   "sha256": "4c316189b74e19535908f982807c1f7eded2d9ff5b6fae19fd5bb77d75fe1dfb"
+  },
+  {
+   "path": "examples/shared-2-asset-role-holding.json",
+   "bytes": 1993,
+   "sha256": "24c2d4dcdff596ee95eed32da3704c9900f74fbf59488b007d08bbf40d1b15e1"
+  },
+  {
+   "path": "examples/shared-3-party-relationship.json",
+   "bytes": 2199,
+   "sha256": "df282911af13a0bdb91336d9330c01aff157b1cbb6a783ae779a16999c1b9714"
+  },
+  {
+   "path": "folds.json",
+   "bytes": 4679,
+   "sha256": "3232281f56f5f6e3d0352cd81e56b8af3f360732bc0a3360f959098a2196afc4"
+  },
+  {
+   "path": "kinds.json",
+   "bytes": 2070,
+   "sha256": "ba24924749c9ccacee2b372d98ff609c5a31f630a42c742be6763041da042bb9"
+  },
+  {
+   "path": "need.linkml.yaml",
+   "bytes": 40679,
+   "sha256": "a975dd2cf687666a3cdae6ba331cbfc849238fb32fa2103f1715aa8783cbcaaa"
+  },
+  {
+   "path": "need.schema.json",
+   "bytes": 21277,
+   "sha256": "cc976ccd3072220e23118de035abb501b2efa56afe819035bbcfbdaef7d91c52"
+  },
+  {
+   "path": "plan.linkml.yaml",
+   "bytes": 21173,
+   "sha256": "fa46ffba18fae4220072f73befdf52f21ed0710081a4ee8e02e519317d0a0770"
+  },
+  {
+   "path": "plan.schema.json",
+   "bytes": 10916,
+   "sha256": "41a6cf9818e685e712f1e4e0a4fd6caf68aca20647bfe3fda88dd5659c67b2bd"
+  },
+  {
+   "path": "reader/read.mjs",
+   "bytes": 9025,
+   "sha256": "2f0a170abb6b2aaeeec0291cd156da053ec14f652e48e8f245c0b70fe91056b0"
+  },
+  {
+   "path": "reader/reader.mjs",
+   "bytes": 22137,
+   "sha256": "54e97dc949bc97307ae75f06bcf31a76ad5355f1b02e652d2520bfa39674d078"
+  },
+  {
+   "path": "reader/rules.mjs",
+   "bytes": 47952,
+   "sha256": "36d274c028be82f42e0f6728b8e2078f28f8e6bf9bd41ad0df665d344e1286c2"
+  },
+  {
+   "path": "reader/schema.mjs",
+   "bytes": 9371,
+   "sha256": "35383d002f30785b7b1ea3ecf29d9257af72e8f86d62bcf8975e1867e80e43a1"
+  },
+  {
+   "path": "references.json",
+   "bytes": 100599,
+   "sha256": "f47f919cb17e843908bdff4697ebf9afd85bf45f2fa5e8c6c2ffc1f32c3c81dd"
+  },
+  {
+   "path": "rules-in-package.json",
+   "bytes": 20733,
+   "sha256": "1604ba9a9f9f821426eae7d36fa5d99bdc45077a61734c898a5482d6b5047acf"
+  },
+  {
+   "path": "shared.linkml.yaml",
+   "bytes": 57060,
+   "sha256": "b7d737c7d3788d6b3900d34607907915b4776bfa25ca8cb390b30590d081405d"
+  },
+  {
+   "path": "shared.schema.json",
+   "bytes": 29905,
+   "sha256": "df115e831ef92334038a8709e344e80b6463ec5d4b09b04ae030870d28d7a99a"
+  },
+  {
+   "path": "words.json",
+   "bytes": 52414,
+   "sha256": "26d1e5d2f3b9101323c513df33b6d4960030dcced7decfd4ac9baf083fa721e5"
+  }
+ ]
+}

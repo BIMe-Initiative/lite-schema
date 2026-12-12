@@ -1,0 +1,312 @@
+<!doctype html>
+<!-- Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026. -->
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LITE Schema need terms</title><style>:root{--bg:#fbfaf7;--fg:#1d2327;--muted:#59626a;--line:#d9d6cf;--accent:#1f5f73;--panel:#f1efe9}
+@media (prefers-color-scheme:dark){:root{--bg:#14181b;--fg:#e6e3dc;--muted:#a3abb2;--line:#2f363b;--accent:#7fc0d4;--panel:#1c2125}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:56rem;margin:0 auto;padding:2rem 1rem 4rem}a{color:var(--accent)}h1{font-size:1.9rem;margin:.2rem 0 1rem}h2{margin-top:2.2rem;font-size:1.25rem}
+h3{margin:1.8rem 0 .3rem;font-size:1.05rem}.draft{border:1px solid var(--line);background:var(--panel);padding:.7rem .9rem;border-radius:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.4rem .5rem;vertical-align:top}
+code{font-size:.9em;overflow-wrap:anywhere}ul{padding-left:1.2rem}.wrap{overflow-x:auto}
+tr:has(+tr.outside) td{border-bottom:0}tr.outside td{padding-top:0;font-size:.88rem;color:var(--muted)}td:first-child code{white-space:nowrap;overflow-wrap:normal}p.outside{font-size:.93rem;color:var(--muted)}</style></head>
+<body><main>
+<p class="muted"><a href="https://w3id.org/bimei/lite-s/">LITE Schema</a> · terms of the need module · version 0.3.0</p>
+<h1>LITE Schema Need module</h1>
+<p class="draft">Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026.</p>
+<p>The record kinds of the Need module. A record of a loosened kind (Purpose, DecisionRecord, Requirement, DeliverableDefinition, InformationRequirement, Outcome, StakeholderNeed) travels as a statement another tool can make in its own terms, with LITE's own fields, where it has any, beside it in the revision's extension lite-p:record.</p>
+<p>Where a class or field matches a term of the BIM Dictionary, the term is named beside it with how close the match is (exact, close or related) and links to the term's own address. The terms were read from the dictionary's release 2026.12.8. A product word is a LITE Schema word the dictionary has no entry for.</p>
+<p>Each class below has one address with no version, <code>https://w3id.org/bimei/lite-s/need/&lt;name&gt;</code>. A field has no address of its own: it is listed in its class's table. What a field holds, where it has a description, and what each value of a list means are said in the LinkML file. The files of this version are <a href="https://w3id.org/bimei/lite-s/0.3.0/need.linkml.yaml">need.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.3.0/need.schema.json">need.schema.json</a>.</p>
+<h2 id="Anything">Anything</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/Anything</code></p>
+<h2 id="Purpose">Purpose</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/Purpose</code> · shown in the LITE platform as Purpose</p>
+<p>Why the asset exists, written as something it has to do rather than as a wish.</p>
+<p class="dict">BIM Dictionary: close: <a href="https://w3id.org/bimei/term/defined-purpose">Defined Purpose</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>statement</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>verb</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kinds</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>criticalAlignment</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scope</code></td><td><code>PurposeScope</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>parent</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>order</code></td><td><code>float</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>rationale</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>priority</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>measurementDisposition</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>owner</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>effectiveFrom</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>effectiveTo</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>PurposeStateValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>labels</code></td><td><code>PurposeLabels</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>measures</code></td><td><code>PurposeMeasures</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>outcomes</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>decisionsServed</code></td><td><code>PurposeDecisionsServed</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>maturityLevel</code></td><td><code>PurposeMaturityLevelValues</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/purpose-maturity-level">Purpose Maturity Level</a></td></tr>
+<tr><td><code>valueProtocols</code></td><td><code>PurposeValueProtocols</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/value-based-protocol">Value-based Protocol</a></td></tr>
+<tr><td><code>outsideReferences</code></td><td><code>OutsideReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="DecisionRecord">DecisionRecord</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/DecisionRecord</code> · shown in the LITE platform as Decision record</p>
+<p>The record of a choice: the question, owner and deadline, the options, and which was taken and why.</p>
+<p class="dict">BIM Dictionary: related: <a href="https://w3id.org/bimei/term/asset-information-lifecycle-decision-thread">Asset Information Lifecycle Decision Thread</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>question</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>owner</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>deadline</code></td><td><code>date</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>milestone</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>phase</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>assetUnit</code></td><td><code>AssetUnitReference</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>state</code></td><td><code>DecisionRecordStateValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>purpose</code></td><td><code>RevisionReference</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/defined-purpose">Defined Purpose</a></td></tr>
+<tr><td><code>gateVerdict</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>informationAction</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-action">Information Action</a></td></tr>
+<tr><td><code>m8Transition</code></td><td><code>RevisionReference</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>candidateActions</code></td><td><code>DecisionRecordCandidateActions</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>valueOfInformation</code></td><td><code>DecisionRecordValueOfInformation</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/value-of-information">Value of Information</a></td></tr>
+<tr><td><code>evidence</code></td><td><code>DecisionRecordEvidence</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reasoning</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>dissent</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>chosenAction</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>rejected</code></td><td><code>DecisionRecordRejected</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="Requirement">Requirement</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/Requirement</code> · shown in the LITE platform as Requirement</p>
+<p>Something that has to be true about the asset, stated so that somebody can later check it.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>statement</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>mode</code></td><td><code>RequirementModeValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>RequirementTypeValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>obligatedSubject</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>modality</code></td><td><code>RequirementModality</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>conditions</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>acceptanceCriterion</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/acceptance-criteria">Acceptance Criteria</a></td></tr>
+<tr><td><code>rationale</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>source</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>owner</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>RequirementStateValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>parent</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>order</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scope</code></td><td><code>RequirementScope</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reference</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>expression</code></td><td><code>RequirementExpressionValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>autonomy</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/degree-of-autonomy">Degree of Autonomy</a></td></tr>
+<tr><td><code>unverifiable</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>outsideReferences</code></td><td><code>OutsideReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="DeliverableDefinition">DeliverableDefinition</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/DeliverableDefinition</code> · shown in the LITE platform as Deliverable definition</p>
+<p>The condition expected to be built, changed, retained, reused or removed on an asset, separate from what was actually built.</p>
+<p class="dict">BIM Dictionary: related: <a href="https://w3id.org/bimei/term/expected-physical-deliverable">Expected Physical Deliverable</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>statement</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>aspect</code></td><td><code>DeliverableDefinitionAspectValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>assetUnit</code></td><td><code>AssetUnitReference</code></td><td>yes</td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>productTypeIdentifier</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="InformationRequirement">InformationRequirement</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/InformationRequirement</code> · shown in the LITE platform as Information Requirement</p>
+<p>What information has to be handed over, and to what level of detail.</p>
+<p class="dict">BIM Dictionary: exact: <a href="https://w3id.org/bimei/term/information-requirement">Information Requirement</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>statement</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>informationPurpose</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>decisionServed</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>decisionRecords</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>actor</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>milestone</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>exchangeNote</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>objectScope</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>format</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>acceptanceRule</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/acceptance-criteria">Acceptance Criteria</a></td></tr>
+<tr><td><code>levelOfInformationNeed</code></td><td><code>InformationRequirementLoin</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/level-of-information-need">Level of Information Need</a></td></tr>
+<tr><td><code>owner</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scope</code></td><td><code>InformationRequirementScope</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>InformationRequirementStateValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>outsideReferences</code></td><td><code>OutsideReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="Outcome">Outcome</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/Outcome</code> · shown in the LITE platform as Outcome</p>
+<p>A statement of the change, good or harmful, intended or not, against which a Purpose's success is judged.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>statement</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>direction</code></td><td><code>OutcomeDirectionValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>beneficiary</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>boundary</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>horizon</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>externalInfluences</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>OutcomeStateValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>outsideReferences</code></td><td><code>OutsideReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="StakeholderNeed">StakeholderNeed</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/StakeholderNeed</code> · shown in the LITE platform as Stakeholder Need</p>
+<p>A capability or effect somebody needs from the asset, stated without a pass mark to check it against.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>statement</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>recipient</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>context</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>successIndication</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>source</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>owner</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>parent</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>order</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>StakeholderNeedStateValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>outsideReferences</code></td><td><code>OutsideReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="PurposeDecisionsServed">PurposeDecisionsServed</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/PurposeDecisionsServed</code></p>
+<p>What Purpose.decisionsServed holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>decisionRecordEntityId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="PurposeLabels">PurposeLabels</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/PurposeLabels</code></p>
+<p>What Purpose.labels holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>auto</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>id</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>label</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="PurposeMeasures">PurposeMeasures</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/PurposeMeasures</code></p>
+<p>What Purpose.measures holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>level</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/measure-of-performance">Measure of Performance</a>; close: <a href="https://w3id.org/bimei/term/measure-of-effectiveness">Measure of Effectiveness</a>; close: <a href="https://w3id.org/bimei/term/measure-of-outcome">Measure of Outcome</a></td></tr>
+<tr><td><code>question</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="PurposeScope">PurposeScope</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/PurposeScope</code></p>
+<p>What Purpose.scope holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>unitIds</code></td><td><code>AssetUnitReference</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+</tbody></table></div>
+<h2 id="PurposeValueProtocols">PurposeValueProtocols</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/PurposeValueProtocols</code></p>
+<p>What Purpose.valueProtocols holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>edition</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>identifier</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>selectedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="DecisionRecordCandidateActions">DecisionRecordCandidateActions</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/DecisionRecordCandidateActions</code></p>
+<p>What DecisionRecord.candidateActions holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>admissibilityReason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>admissible</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>assumption</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>breakCondition</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>key</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kind</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>statement</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="DecisionRecordEvidence">DecisionRecordEvidence</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/DecisionRecordEvidence</code></p>
+<p>What DecisionRecord.evidence holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>readAt</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>record</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="DecisionRecordRejected">DecisionRecordRejected</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/DecisionRecordRejected</code></p>
+<p>What DecisionRecord.rejected holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>why</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="DecisionRecordValueOfInformation">DecisionRecordValueOfInformation</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/DecisionRecordValueOfInformation</code></p>
+<p>What DecisionRecord.valueOfInformation holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>changesActions</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>laterDecisions</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>nowOrNever</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>requiredBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="RequirementModality">RequirementModality</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/RequirementModality</code></p>
+<p>What Requirement.modality holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>capture</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>confirmedAt</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>confirmedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>parserVersion</code></td><td><code>float</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>proposedAt</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>proposedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>source</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>value</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="RequirementScope">RequirementScope</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/RequirementScope</code></p>
+<p>What Requirement.scope holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>unitIds</code></td><td><code>AssetUnitReference</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+</tbody></table></div>
+<h2 id="InformationRequirementLoin">InformationRequirementLoin</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/InformationRequirementLoin</code></p>
+<p>What InformationRequirement.loin holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>alphanumerical</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/level-of-information-need">Level of Information Need</a></td></tr>
+<tr><td><code>documentation</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/level-of-information-need">Level of Information Need</a></td></tr>
+<tr><td><code>geometrical</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/level-of-information-need">Level of Information Need</a></td></tr>
+</tbody></table></div>
+<h2 id="InformationRequirementScope">InformationRequirementScope</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/need/InformationRequirementScope</code></p>
+<p>What InformationRequirement.scope holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>unitIds</code></td><td><code>AssetUnitReference</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+</tbody></table></div>
+<h2>Value lists</h2>
+<h3 id="PurposeStateValues">PurposeStateValues</h3>
+<p><code>approved</code>, <code>draft</code>, <code>proposed</code>, <code>retired</code></p>
+<h3 id="PurposeMaturityLevelValues">PurposeMaturityLevelValues</h3>
+<p><code>ad-hoc</code>, <code>defined</code>, <code>integrated</code>, <code>managed</code>, <code>optimised</code></p>
+<h3 id="DecisionRecordStateValues">DecisionRecordStateValues</h3>
+<p><code>decided</code>, <code>open</code>, <code>withdrawn</code></p>
+<h3 id="RequirementModeValues">RequirementModeValues</h3>
+<p><code>imported</code>, <code>native</code>, <code>referenced</code></p>
+<h3 id="RequirementTypeValues">RequirementTypeValues</h3>
+<p><code>constraint</code>, <code>functional</code>, <code>interface</code>, <code>performance</code>, <code>process</code>, <code>regulatory</code></p>
+<h3 id="RequirementStateValues">RequirementStateValues</h3>
+<p><code>approved</code>, <code>draft</code>, <code>proposed</code>, <code>retired</code></p>
+<h3 id="RequirementExpressionValues">RequirementExpressionValues</h3>
+<p><code>enumerated</code>, <code>measurable</code>, <code>prose</code>, <code>referenced-clause</code></p>
+<h3 id="DeliverableDefinitionAspectValues">DeliverableDefinitionAspectValues</h3>
+<p><code>constraint</code>, <code>function</code>, <code>property</code></p>
+<h3 id="InformationRequirementStateValues">InformationRequirementStateValues</h3>
+<p><code>approved</code>, <code>draft</code>, <code>proposed</code>, <code>retired</code></p>
+<h3 id="OutcomeDirectionValues">OutcomeDirectionValues</h3>
+<p><code>benefit</code>, <code>disbenefit</code></p>
+<h3 id="OutcomeStateValues">OutcomeStateValues</h3>
+<p><code>approved</code>, <code>draft</code>, <code>retired</code></p>
+<h3 id="StakeholderNeedStateValues">StakeholderNeedStateValues</h3>
+<p><code>approved</code>, <code>draft</code>, <code>proposed</code>, <code>retired</code></p>
+<h2>Names no longer in use</h2>
+<p>Each name below was defined by an earlier version and is not in version 0.3.0. Its address is kept, and lands here: the notice names the version that defined it, and links its definition there.</p>
+<h3 id="DeliverableDefinitionSource">DeliverableDefinitionSource</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/need.linkml.yaml">need.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/need.schema.json">need.schema.json</a> of 0.1.0.</p>
+<h3 id="PurposeEffective">PurposeEffective</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/need.linkml.yaml">need.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/need.schema.json">need.schema.json</a> of 0.1.0.</p>
+<h3 id="PurposeOnt">PurposeOnt</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/need.linkml.yaml">need.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/need.schema.json">need.schema.json</a> of 0.1.0.</p>
+<h3 id="PurposeRpf">PurposeRpf</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/need.linkml.yaml">need.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/need.schema.json">need.schema.json</a> of 0.1.0.</p>
+</main></body></html>

@@ -1,0 +1,849 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/bimei/lite-s/0.1.0/checks.schema.json",
+ "$comment": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 1, published 12 December 2026. Generated from lite_s_checks 0.1.0. Do not edit. Status: draft below 1.0; may break. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), © 2026 ChangeAgents AEC Pty Ltd. Address: Classes: https://w3id.org/bimei/lite-s/<module>/<name>, with no version; a field has no address of its own. Files: https://w3id.org/bimei/lite-s/<version>/<file>.",
+ "title": "LITE Schema Checks module 0.1.0",
+ "description": "The record kinds of the Checks module, each in the shape the application holds it. A record of one of these kinds travels as the body of a RecordRevision of the core.",
+ "$defs": {
+  "RecordCode": {
+   "type": "string",
+   "pattern": "^[A-Z]{2,3}-[0-9]{1,8}$",
+   "description": "A record's code inside the workspace that minted it, such as RQ-0001. Unique only inside that workspace, so it is never cited without the workspace."
+  },
+  "Guid": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+   "description": "An identifier that survives copying, import, merge and exchange."
+  },
+  "ProductDeclarationIssuerRoleValues": {
+   "type": "string",
+   "enum": [
+    "certifier",
+    "manufacturer",
+    "product-library",
+    "test-house"
+   ]
+  },
+  "ProductDeclarationObservedStateValues": {
+   "type": "string",
+   "enum": [
+    "current",
+    "superseded",
+    "unknown",
+    "withdrawn"
+   ]
+  },
+  "InstalledItemAssertionIdentityBasisValues": {
+   "type": "string",
+   "enum": [
+    "exact-type",
+    "range-name"
+   ]
+  },
+  "ProductJoinReviewConfigurationEquivalenceValues": {
+   "type": "string",
+   "enum": [
+    "equivalent",
+    "incompatible",
+    "undetermined"
+   ]
+  },
+  "ProductJoinReviewConfigurationResultValues": {
+   "type": "string",
+   "enum": [
+    "fail",
+    "inconclusive",
+    "pass"
+   ]
+  },
+  "ProductJoinReviewCurrencyResultValues": {
+   "type": "string",
+   "enum": [
+    "fail",
+    "inconclusive",
+    "pass"
+   ]
+  },
+  "ProductJoinReviewIdentifierResultValues": {
+   "type": "string",
+   "enum": [
+    "fail",
+    "inconclusive",
+    "pass"
+   ]
+  },
+  "VerificationResultMethodValues": {
+   "type": "string",
+   "enum": [
+    "analysis",
+    "automated-check",
+    "demonstration",
+    "inspection",
+    "review",
+    "test"
+   ]
+  },
+  "VerificationResultVerdictValues": {
+   "type": "string",
+   "enum": [
+    "fail",
+    "inconclusive",
+    "pass"
+   ]
+  },
+  "EvidenceOpportunityReviewOpportunityValues": {
+   "type": "string",
+   "enum": [
+    "closed",
+    "open"
+   ]
+  },
+  "FindingTriggerValues": {
+   "type": "string",
+   "enum": [
+    "external",
+    "inspection",
+    "near-miss",
+    "verification"
+   ]
+  },
+  "CorrectiveWorkStateValues": {
+   "type": "string",
+   "enum": [
+    "assigned",
+    "completed"
+   ]
+  },
+  "CorrectiveWorkWorkKindValues": {
+   "type": "string",
+   "enum": [
+    "activity",
+    "external"
+   ]
+  },
+  "FindingDecisionStateValues": {
+   "type": "string",
+   "enum": [
+    "closed",
+    "conceded",
+    "reopened"
+   ]
+  },
+  "RevisionReference": {
+   "type": "object",
+   "description": "A reference that names one exact revision of a record, so what was relied on cannot drift.",
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/RecordCode"
+    },
+    "revisionId": {
+     "$ref": "#/$defs/Guid"
+    },
+    "workspace": {
+     "$ref": "#/$defs/Guid",
+     "description": "The workspace that minted the code, where it is not the package's own."
+    }
+   },
+   "required": [
+    "code",
+    "revisionId"
+   ],
+   "additionalProperties": false
+  },
+  "ProductDeclaration": {
+   "type": "object",
+   "description": "A citation of a published product document, such as a manufacturer's or certifier's, with the state it was seen in.",
+   "properties": {
+    "authorityBasis": {
+     "type": "string"
+    },
+    "documentVersion": {
+     "type": "string"
+    },
+    "issuer": {
+     "type": "string"
+    },
+    "issuerRole": {
+     "$ref": "#/$defs/ProductDeclarationIssuerRoleValues"
+    },
+    "observationEvidence": {
+     "type": "string"
+    },
+    "observedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "observedBy": {
+     "type": "string"
+    },
+    "observedState": {
+     "$ref": "#/$defs/ProductDeclarationObservedStateValues"
+    },
+    "productTypeIdentifier": {
+     "type": "string"
+    },
+    "sourceReference": {
+     "type": "string"
+    },
+    "testedConfiguration": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    },
+    "validUntil": {
+     "type": "string",
+     "format": "date-time"
+    }
+   },
+   "required": [
+    "authorityBasis",
+    "documentVersion",
+    "issuer",
+    "issuerRole",
+    "observationEvidence",
+    "observedBy",
+    "observedState",
+    "productTypeIdentifier",
+    "sourceReference",
+    "testedConfiguration",
+    "title"
+   ],
+   "additionalProperties": false
+  },
+  "InstalledItemAssertion": {
+   "type": "object",
+   "description": "A person's statement that the item installed in an asset is the declared product type it was specified as.",
+   "properties": {
+    "assertedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "assertedBy": {
+     "type": "string"
+    },
+    "assertionReason": {
+     "type": "string"
+    },
+    "declaration": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "definition": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "identityBasis": {
+     "$ref": "#/$defs/InstalledItemAssertionIdentityBasisValues"
+    },
+    "identityEvidence": {
+     "type": "string"
+    },
+    "installation": {
+     "$ref": "#/$defs/InstalledItemAssertionInstallation"
+    },
+    "requirement": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "unitId": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "assertedBy",
+    "assertionReason",
+    "declaration",
+    "definition",
+    "identityBasis",
+    "identityEvidence",
+    "requirement",
+    "unitId"
+   ],
+   "additionalProperties": false
+  },
+  "ProductJoinReview": {
+   "type": "object",
+   "description": "A reviewer's check of an installed-item statement, judging identity, currency and configuration separately.",
+   "properties": {
+    "authorityBasis": {
+     "type": "string"
+    },
+    "configurationEquivalence": {
+     "$ref": "#/$defs/ProductJoinReviewConfigurationEquivalenceValues"
+    },
+    "configurationReason": {
+     "type": "string"
+    },
+    "configurationResult": {
+     "$ref": "#/$defs/ProductJoinReviewConfigurationResultValues"
+    },
+    "currencyReason": {
+     "type": "string"
+    },
+    "currencyResult": {
+     "$ref": "#/$defs/ProductJoinReviewCurrencyResultValues"
+    },
+    "identifierReason": {
+     "type": "string"
+    },
+    "identifierResult": {
+     "$ref": "#/$defs/ProductJoinReviewIdentifierResultValues"
+    },
+    "joinEntityId": {
+     "type": "string"
+    },
+    "joinRevision": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "limitations": {
+     "type": "string"
+    },
+    "reviewEvidence": {
+     "type": "string"
+    },
+    "reviewedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "reviewedBy": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "authorityBasis",
+    "configurationEquivalence",
+    "configurationReason",
+    "configurationResult",
+    "currencyReason",
+    "currencyResult",
+    "identifierReason",
+    "identifierResult",
+    "joinEntityId",
+    "joinRevision",
+    "limitations",
+    "reviewEvidence",
+    "reviewedBy"
+   ],
+   "additionalProperties": false
+  },
+  "VerificationResult": {
+   "type": "object",
+   "description": "What a check against a requirement found, recorded as a judgement under stated conditions.",
+   "properties": {
+    "assertedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "assertedBy": {
+     "type": "string"
+    },
+    "conditions": {
+     "type": "string"
+    },
+    "decision": {
+     "type": "string"
+    },
+    "evidenceReviewRevision": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "measurementActionEntityId": {
+     "type": "string"
+    },
+    "method": {
+     "$ref": "#/$defs/VerificationResultMethodValues"
+    },
+    "observed": {
+     "type": "string"
+    },
+    "planEntityId": {
+     "type": "string"
+    },
+    "planRevision": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "requirementRevision": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "verdict": {
+     "$ref": "#/$defs/VerificationResultVerdictValues"
+    }
+   },
+   "required": [
+    "assertedAt",
+    "observed",
+    "requirementRevision"
+   ],
+   "additionalProperties": false
+  },
+  "EvidenceOpportunityReview": {
+   "type": "object",
+   "description": "A named reviewer's record of whether evidence was captured while it could be, and whether it still applies.",
+   "properties": {
+    "actionDue": {
+     "type": "string"
+    },
+    "actor": {
+     "type": "string"
+    },
+    "alternativeDecision": {
+     "type": "string"
+    },
+    "alternativeReason": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "authority": {
+     "type": "string"
+    },
+    "captureBy": {
+     "type": "string"
+    },
+    "captureDecision": {
+     "type": "string"
+    },
+    "captureEvidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    },
+    "capturedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "closingObservedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "decision": {
+     "type": "string"
+    },
+    "eventEvidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    },
+    "openingObservedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "opportunity": {
+     "$ref": "#/$defs/EvidenceOpportunityReviewOpportunityValues"
+    },
+    "physicalBasis": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EvidenceOpportunityReviewPhysicalBasis"
+     }
+    },
+    "planBasis": {
+     "$ref": "#/$defs/EvidenceOpportunityReviewPlanBasis"
+    },
+    "plan": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "requirementRevision": {
+     "$ref": "#/$defs/RevisionReference"
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "Finding": {
+   "type": "object",
+   "description": "Something found that falls short of a requirement, such as a failed check, a defect or a near miss.",
+   "properties": {
+    "actor": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "authority": {
+     "type": "string"
+    },
+    "construct": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "evidenceRevisions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    },
+    "externalReference": {
+     "type": "string"
+    },
+    "externalSystem": {
+     "type": "string"
+    },
+    "operationalConsequence": {
+     "type": "string"
+    },
+    "owner": {
+     "type": "string"
+    },
+    "qualifiers": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "requirement": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "scale": {
+     "type": "string"
+    },
+    "subjectEntityId": {},
+    "subjectRevision": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "subjectSnapshot": {
+     "$ref": "#/$defs/FindingSubjectSnapshot"
+    },
+    "trigger": {
+     "$ref": "#/$defs/FindingTriggerValues"
+    },
+    "unitId": {
+     "type": "string"
+    },
+    "verificationRevision": {
+     "$ref": "#/$defs/RevisionReference"
+    }
+   },
+   "required": [
+    "actor",
+    "at",
+    "authority",
+    "construct",
+    "description",
+    "operationalConsequence",
+    "qualifiers",
+    "reason",
+    "requirement",
+    "scale",
+    "trigger"
+   ],
+   "additionalProperties": false
+  },
+  "CorrectiveWork": {
+   "type": "object",
+   "description": "Work assigned to put right a shortfall that was found, marked completed only with evidence.",
+   "properties": {
+    "acknowledgement": {
+     "type": "string"
+    },
+    "activityMilestone": {},
+    "activityRevisions": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "activityUnitId": {},
+    "actor": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "authority": {
+     "type": "string"
+    },
+    "awaitedAcknowledgement": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "evidenceRevisions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    },
+    "externalReference": {
+     "type": "string"
+    },
+    "externalSystem": {
+     "type": "string"
+    },
+    "finding": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "owner": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "state": {
+     "$ref": "#/$defs/CorrectiveWorkStateValues"
+    },
+    "workKind": {
+     "$ref": "#/$defs/CorrectiveWorkWorkKindValues"
+    },
+    "workRevisions": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [
+    "actor",
+    "at",
+    "authority",
+    "description",
+    "finding",
+    "reason",
+    "state",
+    "workKind"
+   ],
+   "additionalProperties": false
+  },
+  "FindingDecision": {
+   "type": "object",
+   "description": "A person's decision to close, concede or reopen a recorded shortfall, citing the evidence it rests on.",
+   "properties": {
+    "actor": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "authority": {
+     "type": "string"
+    },
+    "conditions": {
+     "type": "string"
+    },
+    "evidenceRevisions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    },
+    "finding": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "processPermission": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "residualActions": {
+     "type": "string"
+    },
+    "residualOwner": {
+     "type": "string"
+    },
+    "scope": {
+     "type": "string"
+    },
+    "state": {
+     "$ref": "#/$defs/FindingDecisionStateValues"
+    },
+    "workRevisions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    }
+   },
+   "required": [
+    "actor",
+    "at",
+    "authority",
+    "reason",
+    "state"
+   ],
+   "additionalProperties": false
+  },
+  "InstalledItemAssertionInstallation": {
+   "type": "object",
+   "description": "What InstalledItemAssertion.installation holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "configuration": {
+     "type": "string"
+    },
+    "installedDate": {
+     "type": "string"
+    },
+    "productTypeIdentifier": {
+     "type": "string"
+    },
+    "serialNumber": {
+     "type": "string"
+    },
+    "supplier": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EvidenceOpportunityReviewPhysicalBasisPhysicalActualPhysical": {
+   "type": "object",
+   "description": "What EvidenceOpportunityReview.physicalBasis.physical.actualPhysical holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "configuration": {
+     "type": "string"
+    },
+    "installedDate": {
+     "type": "string"
+    },
+    "productTypeIdentifier": {
+     "type": "string"
+    },
+    "serialNumber": {
+     "type": "string"
+    },
+    "supplier": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EvidenceOpportunityReviewPhysicalBasisPhysical": {
+   "type": "object",
+   "description": "What EvidenceOpportunityReview.physicalBasis.physical holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "actualPhysical": {
+     "$ref": "#/$defs/EvidenceOpportunityReviewPhysicalBasisPhysicalActualPhysical"
+    },
+    "members": {
+     "type": "array",
+     "items": {}
+    },
+    "name": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EvidenceOpportunityReviewPhysicalBasis": {
+   "type": "object",
+   "description": "What EvidenceOpportunityReview.physicalBasis holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "physical": {
+     "$ref": "#/$defs/EvidenceOpportunityReviewPhysicalBasisPhysical"
+    },
+    "unitId": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EvidenceOpportunityReviewPlanBasisEvidenceWindow": {
+   "type": "object",
+   "description": "What EvidenceOpportunityReview.planBasis.evidenceWindow holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "actionDue": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string"
+    },
+    "authoredBy": {
+     "type": "string"
+    },
+    "captureOwner": {
+     "type": "string"
+    },
+    "closeAt": {
+     "type": "string"
+    },
+    "closingEvent": {
+     "type": "string"
+    },
+    "dateSubstitute": {
+     "type": "boolean"
+    },
+    "openingEvent": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "renewalCondition": {
+     "type": "string"
+    },
+    "renewalDueAt": {
+     "type": "string"
+    },
+    "reviewOwner": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "EvidenceOpportunityReviewPlanBasis": {
+   "type": "object",
+   "description": "What EvidenceOpportunityReview.planBasis holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "acceptanceRule": {
+     "type": "string"
+    },
+    "evidenceRequired": {
+     "type": "string"
+    },
+    "evidenceWindow": {
+     "$ref": "#/$defs/EvidenceOpportunityReviewPlanBasisEvidenceWindow"
+    },
+    "method": {
+     "type": "string"
+    },
+    "requirement": {
+     "$ref": "#/$defs/RevisionReference"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "FindingSubjectSnapshot": {
+   "type": "object",
+   "description": "What Finding.subjectSnapshot holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "condition": {
+     "type": "string"
+    },
+    "configuration": {
+     "type": "string"
+    },
+    "installedDate": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "productTypeIdentifier": {
+     "type": "string"
+    },
+    "serialNumber": {
+     "type": "string"
+    },
+    "supplier": {
+     "type": "string"
+    },
+    "warranty": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ }
+}

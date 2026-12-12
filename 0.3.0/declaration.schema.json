@@ -1,0 +1,321 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/bimei/lite-s/0.3.0/declaration.schema.json",
+ "$comment": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026. Generated from lite_s_declaration 0.3.0. Do not edit. Status: draft below 1.0; may break. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), © 2026 ChangeAgents AEC Pty Ltd. Address: Classes: https://w3id.org/bimei/lite-s/<module>/<name>, with no version; a field has no address of its own. Files: https://w3id.org/bimei/lite-s/<version>/<file>.",
+ "title": "LITE Schema Declaration module 0.3.0",
+ "description": "The record kinds of the Declaration module. A record of a loosened kind (AccountableClaim, ClaimDependency) travels as a statement another tool can make in its own terms, with LITE's own fields, where it has any, beside it in the revision's extension lite-p:record.",
+ "$defs": {
+  "RecordCode": {
+   "type": "string",
+   "pattern": "^[A-Z]{2,3}-[0-9]{1,8}$",
+   "description": "A record's code inside the workspace that minted it, such as RQ-0001. Unique only inside that workspace, so it is never cited without the workspace."
+  },
+  "Guid": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+   "description": "An identifier that survives copying, import, merge and exchange."
+  },
+  "AssetUnitReference": {
+   "type": "string",
+   "description": "An Asset Unit, by its identifier. Every statement field that names only an Asset Unit takes this one type, and one that may name a record or an Asset Unit takes RecordOrAssetUnitReference. A Trace link's Asset Unit end, and the subjectAssetUnit of an Accountable Claim and of a Finding, give the unit's lasting identifier, the one that survives a copy, and only for a unit the package carries; rule CR-33 checks the last two. Any other field of this type still gives the issuing workspace's own unit identifier, and it is not checked for being carried."
+  },
+  "AccountableClaimStandingValues": {
+   "type": "string",
+   "enum": [
+    "contradicted",
+    "supported",
+    "unresolved"
+   ],
+   "description": "The values of AccountableClaim.standing, in the application's own words."
+  },
+  "AccountableClaimDecisionModeValues": {
+   "type": "string",
+   "enum": [
+    "person"
+   ],
+   "description": "The values of AccountableClaim.decisionMode, in the application's own words."
+  },
+  "ClaimDependencyRelationValues": {
+   "type": "string",
+   "enum": [
+    "replaces",
+    "rests-on"
+   ],
+   "description": "The values of ClaimDependency.relation, in the application's own words."
+  },
+  "ClaimDependencyDecisionModeValues": {
+   "type": "string",
+   "enum": [
+    "person"
+   ],
+   "description": "The values of ClaimDependency.decisionMode, in the application's own words."
+  },
+  "ClaimDependencyStateValues": {
+   "type": "string",
+   "enum": [
+    "asserted",
+    "withdrawn"
+   ],
+   "description": "The values of ClaimDependency.state, in the application's own words."
+  },
+  "RevisionReference": {
+   "type": "object",
+   "description": "A reference that names one exact revision of a record, so what was relied on cannot drift.",
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/RecordCode"
+    },
+    "revisionId": {
+     "$ref": "#/$defs/Guid"
+    },
+    "workspace": {
+     "$ref": "#/$defs/Guid",
+     "description": "The workspace that minted the code, where it is not the package's own. A reference that names a workspace other than the package's own (issuedFrom.id) names a revision of that workspace: it is never matched to a revision the package carries, even where the identifiers are the same."
+    }
+   },
+   "required": [
+    "code",
+    "revisionId"
+   ],
+   "additionalProperties": false
+  },
+  "AccountableClaim": {
+   "type": "object",
+   "description": "A statement someone puts their name to about what the evidence shows, open to challenge and able to be reopened.",
+   "properties": {
+    "author": {
+     "type": "string",
+     "description": "The Party who makes the Claim and answers for it, by its code."
+    },
+    "authority": {
+     "type": "string",
+     "description": "On what authority the author makes the Claim, in their own words, such as the appointment or the role they hold."
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time",
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$",
+     "description": "When the author decided the Claim."
+    },
+    "proposition": {
+     "type": "string",
+     "description": "What the author claims, in one statement."
+    },
+    "scope": {
+     "type": "string",
+     "description": "What the Claim covers, and so what it does not."
+    },
+    "standing": {
+     "$ref": "#/$defs/AccountableClaimStandingValues",
+     "description": "The author's own judgement of the Claim on the evidence it cites, on the day it was made. It is never a status of the asset and never a verdict of the system that wrote the package."
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     },
+     "description": "The Evidence References the Claim cites, each at the exact revision the author relied on. A supported or contradicted Claim cites at least one."
+    },
+    "verificationResults": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     },
+     "description": "The Verification Results the Claim cites, each at the exact revision the author relied on."
+    },
+    "basis": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     },
+     "description": "Every record revision the Claim rests on, the evidence and the results among them, so a receiver can tell when any of them changes. LITE works its own out on saving; another tool states its own."
+    },
+    "subject": {
+     "type": "string",
+     "description": "The record the Claim is about, by its code, such as a Requirement or a Purpose."
+    },
+    "subjectAssetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "The Asset Unit the Claim is about, by its lasting identifier: the guid of a unit the package carries under assetUnits."
+    },
+    "method": {
+     "type": "string",
+     "description": "How the author reached the Claim, such as a document review, a test or a site inspection."
+    },
+    "uncertainty": {
+     "type": "string",
+     "description": "What the author is unsure of, and how much it could change the Claim."
+    },
+    "reopenConditions": {
+     "type": "string",
+     "description": "What would make the author look at the Claim again."
+    },
+    "reviewDueAt": {
+     "type": "string",
+     "format": "date-time",
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$",
+     "description": "When the author is to look at the Claim again, whatever happens."
+    },
+    "reason": {
+     "type": "string",
+     "description": "Why the author decided as they did, in their own words."
+    },
+    "level": {
+     "type": "string",
+     "description": "What the Claim is about: the performance of an output, its effectiveness, or the outcome it leads to."
+    },
+    "causalStrength": {
+     "type": "string",
+     "description": "How strongly the author links the subject to the result: no link stated, an association, a contribution or an attribution."
+    },
+    "timePerspective": {
+     "type": "string",
+     "description": "Whether the Claim is about now, looks back over a period or looks ahead."
+    },
+    "evidenceDirectness": {
+     "type": "string",
+     "description": "Whether the evidence shows the result directly, indirectly, or both."
+    },
+    "evaluationBasis": {
+     "type": "string",
+     "description": "Where the author states a contribution or an attribution, how the contribution was weighed."
+    },
+    "counterfactualBasis": {
+     "type": "string",
+     "description": "Where the author states an attribution, what would have happened without the subject, and how that was judged."
+    },
+    "decisionMode": {
+     "$ref": "#/$defs/AccountableClaimDecisionModeValues",
+     "description": "Who decided the Claim."
+    },
+    "dependencies": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "The records whose standing the Claim relies on, by their codes, such as a Product declaration or an Installed item assertion. The author watches them."
+    },
+    "judgedSubject": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "Where the author judged one exact revision of the subject looking back over a cycle, that revision."
+    },
+    "considered": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AccountableClaimConsideredRevisions"
+     },
+     "description": "Where the author judged a Purpose looking back over a cycle, each record they considered, at the revision read and when they read it."
+    },
+    "judgedAssetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "Where the author judged a Purpose looking back over a cycle, the Asset Unit judged."
+    },
+    "m1Transition": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "Where the author judged a Purpose looking back over a cycle, the Milestone transition that opened it at M1, at its exact revision."
+    },
+    "m8Transition": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "Where the author judged a Purpose looking back over a cycle, the Milestone transition that closed it at M8, at its exact revision."
+    }
+   },
+   "required": [
+    "author",
+    "authority",
+    "at",
+    "proposition",
+    "scope",
+    "standing",
+    "evidence",
+    "verificationResults",
+    "basis"
+   ],
+   "additionalProperties": false,
+   "anyOf": [
+    {
+     "required": [
+      "subject"
+     ]
+    },
+    {
+     "required": [
+      "subjectAssetUnit"
+     ]
+    }
+   ]
+  },
+  "ClaimDependency": {
+   "type": "object",
+   "description": "A stated link saying one claim rests on another claim of the same kind.",
+   "properties": {
+    "parent": {
+     "type": "string",
+     "description": "The Claim this link belongs to, by its code: the one that rests on another Claim, or replaces it."
+    },
+    "child": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The other Claim, at the exact revision the link was made against: the one rested on, or the one replaced."
+    },
+    "relation": {
+     "$ref": "#/$defs/ClaimDependencyRelationValues",
+     "description": "What the parent Claim does with the child."
+    },
+    "author": {
+     "type": "string",
+     "description": "The Party who made the link and answers for it, by its code."
+    },
+    "authority": {
+     "type": "string",
+     "description": "On what authority the author made the link, in their own words."
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time",
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$",
+     "description": "When the author made the link."
+    },
+    "rationale": {
+     "type": "string",
+     "description": "Why the parent Claim rests on or replaces the child, in the author's words."
+    },
+    "reason": {
+     "type": "string",
+     "description": "Why the author recorded this revision of the link, in their own words."
+    },
+    "decisionMode": {
+     "$ref": "#/$defs/ClaimDependencyDecisionModeValues",
+     "description": "Who decided the link."
+    },
+    "state": {
+     "$ref": "#/$defs/ClaimDependencyStateValues",
+     "description": "Whether a rests-on link still holds."
+    }
+   },
+   "required": [
+    "parent",
+    "relation",
+    "author",
+    "authority",
+    "at"
+   ],
+   "additionalProperties": false
+  },
+  "AccountableClaimConsideredRevisions": {
+   "type": "object",
+   "description": "What AccountableClaim.consideredRevisions holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "entityId": {
+     "type": "string"
+    },
+    "readAt": {
+     "type": "string"
+    },
+    "revisionId": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ }
+}

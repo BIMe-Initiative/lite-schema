@@ -1,0 +1,458 @@
+{
+ "notice": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026.",
+ "note": "Written by the LITE team; do not edit. Whole packages, synthetic, each with the one line that says what it shows. A file under fail/ is broken in one way; its twin under pass/ is the same package without the break. In this release 12 files that claim a key not published with the LITE Schema are left out, with their lines.",
+ "schemaVersion": "0.2.0",
+ "cases": [
+  {
+   "file": "fail/not-lite-s.json",
+   "expect": "refused",
+   "stoppedAt": "reading",
+   "reason": "The file does not say it is a LITE Schema package: its schema is not \"LITE-S\".",
+   "twin": "pass/not-lite-s.json"
+  },
+  {
+   "file": "fail/another-version.json",
+   "expect": "refused",
+   "stoppedAt": "version",
+   "reason": "The package is written to a version the schema files are not.",
+   "twin": "pass/another-version.json"
+  },
+  {
+   "file": "fail/core-no-issuer.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "reason": "The package does not say who issued it.",
+   "twin": "pass/core-no-issuer.json"
+  },
+  {
+   "file": "fail/core-unknown-field.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "reason": "The package holds a field the core does not have; anything added goes in extensions.",
+   "twin": "pass/core-unknown-field.json"
+  },
+  {
+   "file": "fail/core-null-field.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "reason": "A field is given as null; a field with nothing to say is left out.",
+   "twin": "pass/core-null-field.json"
+  },
+  {
+   "file": "fail/core-view-without-moment.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "reason": "A view does not say which moment it shows.",
+   "twin": "pass/core-view-without-moment.json"
+  },
+  {
+   "file": "fail/core-machine-acts-for-nobody.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "reason": "A machine actor does not name whom it acts for.",
+   "twin": "pass/core-machine-acts-for-nobody.json"
+  },
+  {
+   "file": "fail/core-code-not-a-code.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "reason": "A record's code is not in the form of a record code.",
+   "twin": "pass/core-code-not-a-code.json"
+  },
+  {
+   "file": "fail/core-time-of-day-that-does-not-exist.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "reason": "The package is issued at 25 o'clock. A date and time is real in its time of day and its offset as well as its date.",
+   "twin": "pass/core-time-of-day-that-does-not-exist.json"
+  },
+  {
+   "file": "fail/core-field-named-like-a-built-in.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "reason": "The package holds a field called toString, which the core does not have. Every object answers to that name, and a closed class still refuses it.",
+   "twin": "pass/core-field-named-like-a-built-in.json"
+  },
+  {
+   "file": "fail/CR-1-two-actors-one-id.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "breaks": "CR-1",
+   "reason": "Two actors share one id.",
+   "twin": "pass/CR-1-two-actors-one-id.json",
+   "twinJudges": 2
+  },
+  {
+   "file": "fail/CR-2-issuer-not-carried.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "breaks": "CR-2",
+   "reason": "The package is issued by an actor it does not carry.",
+   "twin": "pass/CR-2-issuer-not-carried.json",
+   "twinJudges": 2
+  },
+  {
+   "file": "fail/CR-2-acts-for-itself.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "breaks": "CR-2",
+   "reason": "An actor acts for itself.",
+   "twin": "pass/CR-2-acts-for-itself.json",
+   "twinJudges": 2
+  },
+  {
+   "file": "fail/CR-3-asset-unit-twice.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "breaks": "CR-3",
+   "reason": "One Asset Unit is carried twice.",
+   "twin": "pass/CR-3-asset-unit-twice.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-4-revision-twice.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "breaks": "CR-4",
+   "reason": "One revision is carried twice.",
+   "twin": "pass/CR-4-revision-twice.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-5-about-a-unit-not-carried.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "breaks": "CR-5",
+   "reason": "A record is about an Asset Unit the package does not carry.",
+   "twin": "pass/CR-5-about-a-unit-not-carried.json",
+   "twinJudges": 2
+  },
+  {
+   "file": "fail/CR-6-first-revision-with-predecessor.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "breaks": "CR-6",
+   "reason": "A first revision names a predecessor.",
+   "twin": "pass/CR-6-first-revision-with-predecessor.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-6-later-revision-without-predecessor.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "breaks": "CR-6",
+   "reason": "A second revision names no predecessor.",
+   "twin": "pass/CR-6-later-revision-without-predecessor.json",
+   "twinJudges": 2
+  },
+  {
+   "file": "fail/CR-7-extension-key-twice.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "breaks": "CR-7",
+   "reason": "One extension key is used twice.",
+   "twin": "pass/CR-7-extension-key-twice.json",
+   "twinJudges": 2
+  },
+  {
+   "file": "fail/CR-8-view-of-a-later-moment.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "breaks": "CR-8",
+   "reason": "A view shows a moment later than it was issued.",
+   "twin": "pass/CR-8-view-of-a-later-moment.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-8-message-with-a-moment.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "breaks": "CR-8",
+   "reason": "A message carries the moment a view shows.",
+   "twin": "pass/CR-8-message-with-a-moment.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-9-two-actors-one-code.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "breaks": "CR-9",
+   "reason": "Two actors carry one workspace code.",
+   "twin": "pass/CR-9-two-actors-one-code.json",
+   "twinJudges": 2
+  },
+  {
+   "file": "fail/CR-26-relied-on-by-a-revision-not-carried.json",
+   "expect": "refused",
+   "stoppedAt": "core",
+   "breaks": "CR-26",
+   "reason": "A work reference is relied on by a revision the package does not carry.",
+   "twin": "pass/CR-26-relied-on-by-a-revision-not-carried.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/records-unknown-kind.json",
+   "expect": "refused",
+   "stoppedAt": "records",
+   "reason": "A record is of a kind this version does not have.",
+   "twin": "pass/records-unknown-kind.json"
+  },
+  {
+   "file": "fail/records-unknown-field.json",
+   "expect": "refused",
+   "stoppedAt": "records",
+   "reason": "A body holds a field its module does not have.",
+   "twin": "pass/records-unknown-field.json"
+  },
+  {
+   "file": "fail/records-required-field-missing.json",
+   "expect": "refused",
+   "stoppedAt": "records",
+   "reason": "A Claim dependency does not give its relation, which its module requires.",
+   "twin": "pass/records-required-field-missing.json"
+  },
+  {
+   "file": "fail/records-value-not-listed.json",
+   "expect": "refused",
+   "stoppedAt": "records",
+   "reason": "A Claim dependency gives a relation that is not one of the listed values.",
+   "twin": "pass/records-value-not-listed.json"
+  },
+  {
+   "file": "fail/records-one-of-group-missing.json",
+   "expect": "refused",
+   "stoppedAt": "records",
+   "reason": "An Evidence Reference gives neither a checksum nor a version.",
+   "twin": "pass/records-one-of-group-missing.json"
+  },
+  {
+   "file": "fail/records-code-where-a-reference-is-asked.json",
+   "expect": "refused",
+   "stoppedAt": "records",
+   "reason": "A field that pins a revision is given a bare record code, not a reference.",
+   "twin": "pass/records-code-where-a-reference-is-asked.json"
+  },
+  {
+   "file": "fail/records-field-named-like-a-built-in.json",
+   "expect": "refused",
+   "stoppedAt": "records",
+   "reason": "A body holds a field called valueOf, which its closed class does not have.",
+   "twin": "pass/records-field-named-like-a-built-in.json"
+  },
+  {
+   "file": "fail/records-field-named-constructor.json",
+   "expect": "refused",
+   "stoppedAt": "records",
+   "reason": "A body holds a field called constructor. It is refused as any unknown field is, and the check does not stop with an error.",
+   "twin": "pass/records-field-named-constructor.json"
+  },
+  {
+   "file": "fail/CR-10-pin-calls-the-record-by-another-code.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-10",
+   "reason": "A reference names a carried revision and gives the code of another record.",
+   "twin": "pass/CR-10-pin-calls-the-record-by-another-code.json",
+   "twinJudges": 2
+  },
+  {
+   "file": "fail/CR-10-pin-to-a-kind-the-field-does-not-take.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-10",
+   "reason": "A Finding pins a Requirement as its evidence, where the field takes an Evidence Reference.",
+   "twin": "pass/CR-10-pin-to-a-kind-the-field-does-not-take.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-11-code-of-a-kind-the-field-does-not-take.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-11",
+   "reason": "An Asset role holding names a Requirement as the Party that holds the role.",
+   "twin": "pass/CR-11-code-of-a-kind-the-field-does-not-take.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-12-code-where-one-revision-is-taken.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-12",
+   "reason": "An Edition gives a record code where one of its sources takes one exact revision. From 0.2.0 a reference to a revision has an identifier of a set form, which a code is refused by before CR-12 is asked, so the case is an Edition's source: a revision named by its identifier alone.",
+   "twin": "pass/CR-12-code-where-one-revision-is-taken.json",
+   "twinJudges": 3
+  },
+  {
+   "file": "fail/CR-13-relationship-of-a-party-with-itself.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-13",
+   "reason": "A Party relationship joins a Party to itself.",
+   "twin": "pass/CR-13-relationship-of-a-party-with-itself.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-14-list-names-one-revision-twice.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-14",
+   "reason": "A Claim lists one evidence revision twice.",
+   "twin": "pass/CR-14-list-names-one-revision-twice.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-15-record-and-revision-of-two-records.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-15",
+   "alsoBreaks": [
+    "CR-10"
+   ],
+   "reason": "A Trace link names one record as its source and pins a revision of another. From 0.2.0 the two travel as one reference, so the same file calls a revision by another record's code, which CR-10 refuses as well.",
+   "twin": "pass/CR-15-record-and-revision-of-two-records.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-16-result-judges-another-requirement-revision.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-16",
+   "reason": "A Verification Result judges a requirement revision its plan was not written against.",
+   "twin": "pass/CR-16-result-judges-another-requirement-revision.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-16-plan-named-by-a-revision-of-another-kind.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-16",
+   "reason": "A Verification Result names, where its plan's code goes, one revision of another Verification Result that judges another requirement revision. The record named is read whatever its kind.",
+   "twin": "pass/CR-16-plan-named-by-a-revision-of-another-kind.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-17-finding-on-a-result-that-passed.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-17",
+   "reason": "A Finding pins a Verification Result that neither failed nor was inconclusive.",
+   "twin": "pass/CR-17-finding-on-a-result-that-passed.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-18-organisation-where-a-person-is-asked.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-18",
+   "reason": "A Handover acknowledgement names an organisation as the person who received.",
+   "twin": "pass/CR-18-organisation-where-a-person-is-asked.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-19-two-fields-two-parties.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-19",
+   "reason": "A Verification plan names one Party as responsible and another as its assessed verifier.",
+   "twin": "pass/CR-19-two-fields-two-parties.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-20-later-revision-changes-its-subject.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-20",
+   "reason": "A second revision of Corrective work is about another Finding than the first.",
+   "twin": "pass/CR-20-later-revision-changes-its-subject.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-21-outside-the-units-it-covers.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-21",
+   "reason": "An Installed-item assertion is about an Asset Unit outside its requirement's scope.",
+   "twin": "pass/CR-21-outside-the-units-it-covers.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-22-link-not-written-by-the-replacing-author.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-22",
+   "reason": "A link by which one Claim replaces another is written by someone other than the author of the Claim that replaces.",
+   "twin": "pass/CR-22-link-not-written-by-the-replacing-author.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-23-author-replaces-their-own-claim.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-23",
+   "reason": "A Claim is replaced by a Claim of its own author.",
+   "twin": "pass/CR-23-author-replaces-their-own-claim.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-24-replaced-by-a-claim-of-another-kind.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-24",
+   "reason": "A Claim is replaced by a Claim at another level.",
+   "twin": "pass/CR-24-replaced-by-a-claim-of-another-kind.json",
+   "twinJudges": 1
+  },
+  {
+   "file": "fail/CR-25-one-revision-replaced-twice.json",
+   "expect": "refused",
+   "stoppedAt": "rules",
+   "breaks": "CR-25",
+   "reason": "Two links both replace one revision of a Claim.",
+   "twin": "pass/CR-25-one-revision-replaced-twice.json",
+   "twinJudges": 2
+  },
+  {
+   "file": "pass/profile-not-handed-to-the-reader.json",
+   "expect": "accepted",
+   "stoppedAt": null,
+   "profile": "not known to the reader",
+   "reason": "The package claims a profile the reader was not handed. The LITE Schema accepts it, and nothing is said about the profile."
+  },
+  {
+   "file": "pass/reference-shaped-value-in-an-untyped-place.json",
+   "expect": "accepted",
+   "stoppedAt": null,
+   "reason": "A key no schema types, inside an open class, holds a code and a revision identifier that do not agree. A reference is what the schema types as one, so this is not a reference and no rule judges it."
+  },
+  {
+   "file": "pass/folded-pair-sent-as-the-application-holds-it.json",
+   "expect": "accepted",
+   "stoppedAt": null,
+   "reason": "A Decision record cites its evidence under the application's two keys, entityId and revisionId, of two different records, where a package holds one reference. The open class lets the keys travel; they are not a reference, so no rule judges them."
+  },
+  {
+   "file": "pass/two-surveys-on-two-vertical-datums.json",
+   "expect": "accepted",
+   "stoppedAt": null,
+   "reason": "A Finding cites two surveys of the door leaves, one stating its heights against NAVD 88 and one against NGVD 29. The schema converts nothing and judges neither datum. The LITE platform notes beside a Claim citing both what each states, and the note travels as no field."
+  },
+  {
+   "file": "pass/claim-dated-before-the-result-it-cites.json",
+   "expect": "accepted",
+   "stoppedAt": null,
+   "reason": "An Accountable Claim dated 21 September cites a Verification Result asserted on 22 September. The schema judges no order of dates. The LITE platform shows it among the records out of sequence, a reading that holds nothing and travels as no field."
+  },
+  {
+   "file": "pass/result-asserted-by-a-machine-no-person-answers-for.json",
+   "expect": "accepted",
+   "stoppedAt": null,
+   "reason": "A Verification Result is asserted by a drone imagery service, a machine Party that names no principal. The schema keeps the principal optional. The LITE platform would not record the result until the machine names a current person who answers for it; a reader works that out from the Party."
+  },
+  {
+   "file": "pass/concession-against-independent-evidence-not-escalated.json",
+   "expect": "accepted",
+   "stoppedAt": null,
+   "reason": "A Finding cites a survey by a party the records do not tie to the builder, and an approved plan on its requirement asks for second-party independence. Its concession names no escalation and no Party told. The schema has no rule for either. The LITE platform would refuse the concession as incomplete and keep its part held; the pass holds that part back."
+  }
+ ]
+}

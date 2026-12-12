@@ -1,0 +1,68 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.3.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-worked-claim-replaces",
+ "revision": "A",
+ "title": "Conformance package from the worked-claim-replaces sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "synthetic-project-specifier",
+ "issuedOn": "2026-09-23T01:00:00.000Z",
+ "asOf": "2026-09-23T01:00:00.000Z",
+ "issuedFrom": {
+  "id": "76830cbb-c3d6-400d-8bc6-fa52095c2703",
+  "name": "worked-claim-replaces (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "synthetic-installation-recorder"
+  }
+ ],
+ "actors": [
+  {
+   "id": "synthetic-project-specifier",
+   "code": "PT-0001",
+   "name": "Synthetic project specifier",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "synthetic-installation-recorder",
+   "code": "PT-0002",
+   "name": "Synthetic installation recorder",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "851861f5-4e17-4bbe-89d6-fceac6d4a9e0",
+   "code": "CD-0001",
+   "kind": "declaration:ClaimDependency",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "parent": "CL-0002",
+    "child": {
+     "code": "CL-0001",
+     "revisionId": "6a613313-3b7e-48c7-8a4c-ed30fd4a4588"
+    },
+    "relation": "replaces",
+    "author": "PT-0002",
+    "authority": "Fictional installation recorder appointed for the exercise",
+    "at": "2026-09-23T01:00:00.000Z",
+    "rationale": "The first Claim read the declaration for the wrong product family; this Claim takes its place.",
+    "reason": "Replaces the earlier Claim after reading the declaration again",
+    "decisionMode": "person",
+    "state": "asserted"
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026."
+  }
+ ]
+}

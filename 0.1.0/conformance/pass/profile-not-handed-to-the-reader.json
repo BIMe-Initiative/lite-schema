@@ -1,0 +1,552 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.1.0",
+ "status": "draft",
+ "profile": {
+  "name": "somebody-elses",
+  "version": "1.0.0"
+ },
+ "id": "LITE-S-CONFORMANCE-worked-claim-replaces",
+ "revision": "A",
+ "title": "Conformance package from the worked-claim-replaces sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "synthetic-project-specifier",
+ "issuedOn": "2026-09-23T01:00:00.000Z",
+ "asOf": "2026-09-23T01:00:00.000Z",
+ "issuedFrom": {
+  "id": "76830cbb-c3d6-400d-8bc6-fa52095c2703",
+  "name": "worked-claim-replaces (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "synthetic-installation-recorder"
+  }
+ ],
+ "actors": [
+  {
+   "id": "synthetic-project-specifier",
+   "code": "PT-0001",
+   "name": "Synthetic project specifier",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "synthetic-installation-recorder",
+   "code": "PT-0002",
+   "name": "Synthetic installation recorder",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "851861f5-4e17-4bbe-89d6-fceac6d4a9e0",
+   "code": "CD-0001",
+   "kind": "declaration:ClaimDependency",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "parentEntityId": "CL-0002",
+    "relation": "replaces",
+    "state": "asserted",
+    "rationale": "The first Claim read the declaration for the wrong product family; this Claim takes its place.",
+    "author": "PT-0002",
+    "at": "2026-09-23T01:00:00.000Z",
+    "authority": "Fictional installation recorder appointed for the exercise",
+    "reason": "Replaces the earlier Claim after reading the declaration again",
+    "decisionMode": "person",
+    "child": {
+     "code": "CL-0001",
+     "revisionId": "6a613313-3b7e-48c7-8a4c-ed30fd4a4588"
+    }
+   }
+  },
+  {
+   "revisionId": "6a613313-3b7e-48c7-8a4c-ed30fd4a4588",
+   "code": "CL-0001",
+   "kind": "declaration:AccountableClaim",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "proposition": "The fictional assembly has a current type declaration for this review.",
+    "subjectEntityId": "RQ-0001",
+    "scope": "Synthetic documentation review only; not operational approval.",
+    "author": "PT-0003",
+    "at": "2026-09-23T01:00:00.000Z",
+    "authority": "Fictional reviewer appointed for the exercise",
+    "reason": "Reviewed the cited synthetic sources",
+    "decisionMode": "person",
+    "standing": "supported",
+    "level": "performance",
+    "causalStrength": "none",
+    "method": "Document review",
+    "uncertainty": "Synthetic data; applicability outside this exercise is unknown.",
+    "timePerspective": "current",
+    "evidenceDirectness": "direct",
+    "reopenConditions": "Review source withdrawal, any cited revision change and the review deadline.",
+    "reviewDueAt": "2026-12-01T00:00:00.000Z",
+    "dependencyEntityIds": [],
+    "evidenceRevisions": [
+     {
+      "code": "ER-0002",
+      "revisionId": "9d41ffe4-8dd8-4c27-837d-c558e1aaadb1"
+     }
+    ],
+    "verificationRevisions": [],
+    "basisRevisions": [
+     {
+      "code": "RQ-0001",
+      "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+     },
+     {
+      "code": "ER-0002",
+      "revisionId": "9d41ffe4-8dd8-4c27-837d-c558e1aaadb1"
+     }
+    ],
+    "linkRevisions": [],
+    "childRevisions": [],
+    "dependencyStates": [],
+    "unitSnapshots": [],
+    "reviewedChanges": []
+   }
+  },
+  {
+   "revisionId": "bbe36dad-1d71-433c-8fbd-a571ae51ed57",
+   "code": "CL-0002",
+   "kind": "declaration:AccountableClaim",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "proposition": "The fictional assembly has no current type declaration for this review: the declaration cited names a different product family.",
+    "subjectEntityId": "RQ-0001",
+    "scope": "Synthetic documentation review only; not operational approval.",
+    "author": "PT-0002",
+    "at": "2026-09-23T01:00:00.000Z",
+    "authority": "Fictional installation recorder appointed for the exercise",
+    "reason": "Read the cited synthetic declaration against the installed item",
+    "decisionMode": "person",
+    "standing": "contradicted",
+    "level": "performance",
+    "causalStrength": "none",
+    "method": "Document review",
+    "uncertainty": "Synthetic data; applicability outside this exercise is unknown.",
+    "timePerspective": "current",
+    "evidenceDirectness": "direct",
+    "reopenConditions": "Review source withdrawal, any cited revision change and the review deadline.",
+    "reviewDueAt": "2026-12-01T00:00:00.000Z",
+    "dependencyEntityIds": [],
+    "evidenceRevisions": [
+     {
+      "code": "ER-0002",
+      "revisionId": "9d41ffe4-8dd8-4c27-837d-c558e1aaadb1"
+     }
+    ],
+    "verificationRevisions": [],
+    "basisRevisions": [
+     {
+      "code": "RQ-0001",
+      "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+     },
+     {
+      "code": "ER-0002",
+      "revisionId": "9d41ffe4-8dd8-4c27-837d-c558e1aaadb1"
+     }
+    ],
+    "linkRevisions": [],
+    "childRevisions": [],
+    "dependencyStates": [],
+    "unitSnapshots": [],
+    "reviewedChanges": []
+   }
+  },
+  {
+   "revisionId": "f7c48452-9b81-4c36-8105-a8e95e854f67",
+   "code": "DC-0001",
+   "kind": "checks:ProductDeclaration",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "title": "Synthetic door-type declaration",
+    "issuer": "Fictional Test House 07",
+    "issuerRole": "test-house",
+    "sourceReference": "https://example.org/synthetic/declaration-v1.html",
+    "documentVersion": "SYN-DC-07 v1",
+    "productTypeIdentifier": "SYN-D60-A",
+    "testedConfiguration": "Synthetic arrangement A: declared complete assembly with matching surround. No physical installation instructions are provided.",
+    "observedState": "current",
+    "observedBy": "PT-0001",
+    "observedAt": "2026-09-23T01:00:00.000Z",
+    "authorityBasis": "Fictional primary issuer for this test only.",
+    "observationEvidence": "Synthetic source v1 says current at observation.",
+    "validUntil": "2027-01-01T00:00:00.000Z"
+   }
+  },
+  {
+   "revisionId": "6780172d-8c15-43f7-829f-8e5c3e05f940",
+   "code": "ER-0001",
+   "kind": "delivery:EvidenceReference",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "identifier": "SYN-REPORT-1",
+    "store": "Fictional commissioning archive",
+    "version": "1",
+    "capturedBy": "PT-0001",
+    "visibility": "project",
+    "note": "Synthetic evidence citation; no real test."
+   }
+  },
+  {
+   "revisionId": "9d41ffe4-8dd8-4c27-837d-c558e1aaadb1",
+   "code": "ER-0002",
+   "kind": "delivery:EvidenceReference",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "identifier": "SYN-DECLARATION-REVIEW-1",
+    "store": "Fictional review archive",
+    "version": "1",
+    "capturedBy": "PT-0003",
+    "visibility": "project",
+    "note": "Synthetic review of the declaration source; no engineering assurance."
+   }
+  },
+  {
+   "revisionId": "df0a0109-39f1-4aaf-8c5f-41478266b222",
+   "code": "PD-0001",
+   "kind": "need:DeliverableDefinition",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "statement": "Specified synthetic type SYN-D60-A",
+    "aspect": "property",
+    "unitId": "synthetic-door-1",
+    "source": {
+     "unitId": "synthetic-door-1",
+     "field": "performanceAttrs",
+     "value": "Specified synthetic type SYN-D60-A"
+    },
+    "productTypeIdentifier": "SYN-D60-A"
+   }
+  },
+  {
+   "revisionId": "5ba6e186-a23f-4880-8af3-65ae0e7cad91",
+   "code": "PD-0002",
+   "kind": "need:DeliverableDefinition",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "statement": "Specified synthetic type SYN-D60-A",
+    "aspect": "property",
+    "unitId": "synthetic-door-2",
+    "source": {
+     "unitId": "synthetic-door-2",
+     "field": "performanceAttrs",
+     "value": "Specified synthetic type SYN-D60-A"
+    },
+    "productTypeIdentifier": "SYN-D60-A"
+   }
+  },
+  {
+   "revisionId": "9c6da355-6810-4f98-8f3e-dddee528246c",
+   "code": "PT-0001",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "name": "Synthetic project specifier",
+    "kind": "individual",
+    "entityRole": "Demand Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "8e54a2d9-8acb-4051-823e-fe1a8d4988c1",
+   "code": "PT-0002",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "name": "Synthetic installation recorder",
+    "kind": "individual",
+    "entityRole": "Demand Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "09f588ef-49ff-46e1-87ae-8831eaaaa060",
+   "code": "PT-0003",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "name": "Synthetic configuration reviewer",
+    "kind": "individual",
+    "entityRole": "Demand Entity",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "54eff307-cee8-4abb-878e-e046180224db",
+   "code": "RQ-0001",
+   "kind": "need:Requirement",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "mode": "native",
+    "type": "functional",
+    "statement": "Synthetic door assembly 1 shall have applicable product evidence.",
+    "obligatedSubject": "Synthetic door assembly 1",
+    "modality": {
+     "value": "shall",
+     "capture": "confirmed",
+     "source": "person",
+     "confirmedBy": "PT-0001"
+    },
+    "acceptanceCriterion": "Exact specified type and installed identity, current declaration and expressly equivalent configuration supported by cited review evidence.",
+    "owner": "PT-0001",
+    "scope": {
+     "unitIds": [
+      "synthetic-door-1"
+     ]
+    },
+    "expression": "prose",
+    "state": "approved"
+   }
+  },
+  {
+   "revisionId": "eb4cbe55-1afe-42be-8267-c9dbdd688c86",
+   "code": "RQ-0002",
+   "kind": "need:Requirement",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "mode": "native",
+    "type": "functional",
+    "statement": "Synthetic door assembly 2 shall have applicable product evidence.",
+    "obligatedSubject": "Synthetic door assembly 2",
+    "modality": {
+     "value": "shall",
+     "capture": "confirmed",
+     "source": "person",
+     "confirmedBy": "PT-0001"
+    },
+    "acceptanceCriterion": "Exact specified type and installed identity, current declaration and expressly equivalent configuration supported by cited review evidence.",
+    "owner": "PT-0001",
+    "scope": {
+     "unitIds": [
+      "synthetic-door-2"
+     ]
+    },
+    "expression": "prose",
+    "state": "approved"
+   }
+  },
+  {
+   "revisionId": "ddce3501-7e1b-4c84-84ad-df9cddfd381c",
+   "code": "TL-0001",
+   "kind": "shared:TraceLink",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "predicate": "derives-from",
+    "source": {
+     "kind": "Requirement",
+     "entityId": "RQ-0001"
+    },
+    "target": {
+     "kind": "Purpose",
+     "entityId": "PI-001"
+    },
+    "sourceRevision": {
+     "code": "RQ-0001",
+     "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+    },
+    "targetRevision": "synthetic-revision-4",
+    "rationale": "Synthetic product applicability review.",
+    "assertedBy": "PT-0001",
+    "state": "asserted"
+   }
+  },
+  {
+   "revisionId": "2fc873e4-9167-4f71-8ce5-c1901f3208a5",
+   "code": "TL-0002",
+   "kind": "shared:TraceLink",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "predicate": "specified-by",
+    "source": {
+     "kind": "Requirement",
+     "entityId": "RQ-0001"
+    },
+    "target": {
+     "kind": "PhysicalDeliverableDefinition",
+     "entityId": "PD-0001"
+    },
+    "sourceRevision": {
+     "code": "RQ-0001",
+     "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+    },
+    "targetRevision": "synthetic-revision-7",
+    "rationale": "This product is specified for this installed unit.",
+    "assertedBy": "PT-0001",
+    "state": "asserted"
+   }
+  },
+  {
+   "revisionId": "0299595f-42f4-4ecd-8147-3f02305806ea",
+   "code": "TL-0003",
+   "kind": "shared:TraceLink",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "predicate": "derives-from",
+    "source": {
+     "kind": "Requirement",
+     "entityId": "RQ-0002"
+    },
+    "target": {
+     "kind": "Purpose",
+     "entityId": "PI-001"
+    },
+    "sourceRevision": {
+     "code": "RQ-0002",
+     "revisionId": "eb4cbe55-1afe-42be-8267-c9dbdd688c86"
+    },
+    "targetRevision": "synthetic-revision-4",
+    "rationale": "Synthetic product applicability review.",
+    "assertedBy": "PT-0001",
+    "state": "asserted"
+   }
+  },
+  {
+   "revisionId": "c2f7f448-5bdf-4f5b-861d-3c268871bca4",
+   "code": "TL-0004",
+   "kind": "shared:TraceLink",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "predicate": "specified-by",
+    "source": {
+     "kind": "Requirement",
+     "entityId": "RQ-0002"
+    },
+    "target": {
+     "kind": "PhysicalDeliverableDefinition",
+     "entityId": "PD-0002"
+    },
+    "sourceRevision": {
+     "code": "RQ-0002",
+     "revisionId": "eb4cbe55-1afe-42be-8267-c9dbdd688c86"
+    },
+    "targetRevision": "synthetic-revision-13",
+    "rationale": "This product is specified for this installed unit.",
+    "assertedBy": "PT-0001",
+    "state": "asserted"
+   }
+  },
+  {
+   "revisionId": "587802ca-3925-44bd-8a42-fca781bbc0a1",
+   "code": "VP-0001",
+   "kind": "plan:VerificationPlan",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "method": "review",
+    "acceptanceRule": "Exact specified type and installed identity, current declaration and expressly equivalent configuration supported by cited review evidence.",
+    "responsibleParty": "PT-0003",
+    "evidenceRequired": "Synthetic review record, exact identity and configuration evidence.",
+    "state": "approved",
+    "requirement": {
+     "code": "RQ-0001",
+     "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+    }
+   }
+  },
+  {
+   "revisionId": "13bef669-07ef-49ac-81c5-0dc0332cbdf8",
+   "code": "VP-0002",
+   "kind": "plan:VerificationPlan",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "method": "review",
+    "acceptanceRule": "Exact specified type and installed identity, current declaration and expressly equivalent configuration supported by cited review evidence.",
+    "responsibleParty": "PT-0003",
+    "evidenceRequired": "Synthetic review record, exact identity and configuration evidence.",
+    "state": "approved",
+    "requirement": {
+     "code": "RQ-0002",
+     "revisionId": "eb4cbe55-1afe-42be-8267-c9dbdd688c86"
+    }
+   }
+  },
+  {
+   "revisionId": "a785ec79-eae3-45d9-863c-ae9acf36a0b7",
+   "code": "VR-0001",
+   "kind": "checks:VerificationResult",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "planEntityId": "VP-0001",
+    "requirementRevision": {
+     "code": "RQ-0001",
+     "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+    },
+    "method": "review",
+    "observed": "Pre-existing synthetic evidence review, retained to test currentness when product dependencies are recorded.",
+    "verdict": "pass",
+    "assertedBy": "PT-0003",
+    "assertedAt": "2026-09-22T08:00:00.000Z"
+   }
+  },
+  {
+   "revisionId": "3d45f9f2-1c48-43bd-881c-391e38102479",
+   "code": "VR-0001",
+   "kind": "checks:VerificationResult",
+   "rev": 2,
+   "predecessor": "a785ec79-eae3-45d9-863c-ae9acf36a0b7",
+   "at": "2026-09-23T01:00:00.000Z",
+   "reason": "Synthetic failure",
+   "body": {
+    "planEntityId": "VP-0001",
+    "requirementRevision": {
+     "code": "RQ-0001",
+     "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+    },
+    "method": "review",
+    "observed": "Fictional commissioning check failed; use remains restricted.",
+    "verdict": "fail",
+    "assertedBy": "PT-0003",
+    "assertedAt": "2026-09-22T08:00:00.000Z"
+   }
+  },
+  {
+   "revisionId": "34af8e6b-e9bc-4ba7-896b-ffbf08a464d3",
+   "code": "VR-0002",
+   "kind": "checks:VerificationResult",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "planEntityId": "VP-0002",
+    "requirementRevision": {
+     "code": "RQ-0002",
+     "revisionId": "eb4cbe55-1afe-42be-8267-c9dbdd688c86"
+    },
+    "method": "review",
+    "observed": "Pre-existing synthetic evidence review, retained to test currentness when product dependencies are recorded.",
+    "verdict": "pass",
+    "assertedBy": "PT-0003",
+    "assertedAt": "2026-09-22T08:00:00.000Z"
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 1, published 12 December 2026."
+  }
+ ]
+}

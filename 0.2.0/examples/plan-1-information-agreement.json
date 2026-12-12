@@ -1,0 +1,142 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.2.0",
+ "status": "draft",
+ "id": "LITE-S-EXAMPLE-PLAN-1",
+ "revision": "A",
+ "title": "Plan: Information Agreement AG-0001 and the records it points at (synthetic)",
+ "kind": "view",
+ "issuedBy": "fenwick-university",
+ "issuedOn": "2026-11-24T10:00:00.000Z",
+ "asOf": "2026-11-24T10:00:00.000Z",
+ "issuedFrom": {
+  "id": "fe1c9f10-0000-4000-8000-000000000001",
+  "name": "Fenwick University campus (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "hartwell-design-partnership"
+  }
+ ],
+ "actors": [
+  {
+   "id": "fenwick-university",
+   "code": "PT-0001",
+   "name": "Fenwick University",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "hartwell-design-partnership",
+   "code": "PT-0002",
+   "name": "Hartwell Design Partnership",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "calloway-built",
+   "code": "PT-0003",
+   "name": "Calloway Built",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "f11b6d31-907a-4dc2-8978-c0f8e26743d5",
+   "code": "AG-0001",
+   "kind": "plan:InformationAgreement",
+   "rev": 1,
+   "at": "2026-11-24T10:00:00.000Z",
+   "body": {
+    "informationRequirement": {
+     "code": "IR-0012",
+     "revisionId": "0b48a07c-174a-4348-8614-c05a96cf1d64"
+    },
+    "client": "PT-0001",
+    "supplier": "PT-0003",
+    "dueDate": "2026-08-14",
+    "submissionRoute": "The file-drop intake, from the university CDE.",
+    "routeCapability": "available",
+    "exclusions": "Nothing is excluded.",
+    "limitations": "The readings are those taken at commissioning. Readings taken in use are not part of this agreement.",
+    "procurementReference": "EXAMPLE-APPT-02",
+    "decisionReason": "Calloway Built commissions the chilled water system under its appointment, so it supplies the commissioning record, with each pump's reading.",
+    "disputeState": "none",
+    "state": "agreed",
+    "clientConfirmation": "EXAMPLE-CONFIRM-01: Dele Okafor for Fenwick University (synthetic)",
+    "supplierConfirmation": "EXAMPLE-CONFIRM-02: Priya Raman for Calloway Built (synthetic)"
+   }
+  },
+  {
+   "revisionId": "0b48a07c-174a-4348-8614-c05a96cf1d64",
+   "code": "IR-0012",
+   "kind": "need:InformationRequirement",
+   "rev": 1,
+   "at": "2026-11-24T10:00:00.000Z",
+   "body": {
+    "statement": "Give the chilled water system's commissioning record, with each pump's reading at its duty point, so the system can be accepted and looked after from its first day.",
+    "informationPurpose": "Make the chilled-water duty pump maintainable before laboratory handover.",
+    "decisionServed": "Whether ALD Cooling System can proceed at milestone 6.",
+    "actor": "PT-0005",
+    "milestone": 6,
+    "objectScope": "ALD Cooling System",
+    "format": "Commissioning record as a document, with each pump's reading stated in it",
+    "acceptanceRule": "Each pump resolves to an Asset Unit, its reading at its duty point is stated, and the record's revision is explicit.",
+    "levelOfInformationNeed": {
+     "alphanumerical": "Each pump's flow at its duty point, in litres per second",
+     "documentation": "The commissioning record",
+     "geometrical": "None: each pump is located by its plant room, with no geometry"
+    },
+    "owner": "PT-0001",
+    "scope": {
+     "unitIds": [
+      "b205226d-8c0f-484b-817c-17e208277064"
+     ]
+    },
+    "state": "approved"
+   }
+  },
+  {
+   "revisionId": "91924644-30ff-4296-8e55-a496a7102fa3",
+   "code": "PT-0001",
+   "kind": "shared:Party",
+   "rev": 2,
+   "predecessor": "fe1c9f10-0000-4000-8000-000000000033",
+   "at": "2026-11-23T03:00:00.000Z",
+   "reason": "Records its ISO 19650 party type, Appointing Party, as Appointment PR-0001, Appointment PR-0009 and Appointment PR-0011 state.",
+   "body": {
+    "name": "Fenwick University",
+    "kind": "organisation",
+    "entityRole": "Demand Entity",
+    "iso19650Party": "Appointing Party",
+    "descriptor": "the university: appointing organisation, owner and developer of the estate",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "089f35ee-563e-4cf1-8e3e-b33b35e8dc9c",
+   "code": "PT-0003",
+   "kind": "shared:Party",
+   "rev": 2,
+   "predecessor": "fe1c9f10-0000-4000-8000-000000000035",
+   "at": "2026-11-23T03:00:00.000Z",
+   "reason": "Records its ISO 19650 party type, Lead Appointed Party, as Appointment PR-0009 and Appointment PR-0010 state.",
+   "body": {
+    "name": "Calloway Built",
+    "kind": "organisation",
+    "entityRole": "Supply Entity",
+    "iso19650Party": "Lead Appointed Party",
+    "descriptor": "main contractor for the current campus buildings",
+    "retired": false
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026."
+  }
+ ]
+}

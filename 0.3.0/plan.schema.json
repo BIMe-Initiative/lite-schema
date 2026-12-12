@@ -1,0 +1,565 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/bimei/lite-s/0.3.0/plan.schema.json",
+ "$comment": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026. Generated from lite_s_plan 0.3.0. Do not edit. Status: draft below 1.0; may break. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), © 2026 ChangeAgents AEC Pty Ltd. Address: Classes: https://w3id.org/bimei/lite-s/<module>/<name>, with no version; a field has no address of its own. Files: https://w3id.org/bimei/lite-s/<version>/<file>.",
+ "title": "LITE Schema Plan module 0.3.0",
+ "description": "The record kinds of the Plan module. A record of a loosened kind (InformationAgreement, VerificationPlan) travels as a statement another tool can make in its own terms, with LITE's own fields, where it has any, beside it in the revision's extension lite-p:record.",
+ "$defs": {
+  "RecordCode": {
+   "type": "string",
+   "pattern": "^[A-Z]{2,3}-[0-9]{1,8}$",
+   "description": "A record's code inside the workspace that minted it, such as RQ-0001. Unique only inside that workspace, so it is never cited without the workspace."
+  },
+  "Guid": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+   "description": "An identifier that survives copying, import, merge and exchange."
+  },
+  "InformationAgreementRouteCapabilityValues": {
+   "type": "string",
+   "enum": [
+    "available",
+    "unavailable"
+   ],
+   "description": "The values of InformationAgreement.routeCapability, in the application's own words."
+  },
+  "InformationAgreementDisputeStateValues": {
+   "type": "string",
+   "enum": [
+    "none",
+    "open",
+    "resolved"
+   ],
+   "description": "The values of InformationAgreement.disputeState, in the application's own words."
+  },
+  "InformationAgreementStateValues": {
+   "type": "string",
+   "enum": [
+    "agreed",
+    "disputed",
+    "proposed"
+   ],
+   "description": "The values of InformationAgreement.state, in the application's own words."
+  },
+  "VerificationPlanMethodValues": {
+   "type": "string",
+   "enum": [
+    "analysis",
+    "automated-check",
+    "demonstration",
+    "inspection",
+    "review",
+    "test"
+   ],
+   "description": "The values of VerificationPlan.method, in the application's own words."
+  },
+  "VerificationPlanStateValues": {
+   "type": "string",
+   "enum": [
+    "approved",
+    "draft",
+    "proposed",
+    "retired"
+   ],
+   "description": "The values of VerificationPlan.state, in the application's own words."
+  },
+  "VerificationPlanMeasuresValues": {
+   "type": "string",
+   "enum": [
+    "dimension",
+    "level"
+   ],
+   "description": "The values of VerificationPlan.measures, in the application's own words."
+  },
+  "RevisionReference": {
+   "type": "object",
+   "description": "A reference that names one exact revision of a record, so what was relied on cannot drift.",
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/RecordCode"
+    },
+    "revisionId": {
+     "$ref": "#/$defs/Guid"
+    },
+    "workspace": {
+     "$ref": "#/$defs/Guid",
+     "description": "The workspace that minted the code, where it is not the package's own. A reference that names a workspace other than the package's own (issuedFrom.id) names a revision of that workspace: it is never matched to a revision the package carries, even where the identifiers are the same."
+    }
+   },
+   "required": [
+    "code",
+    "revisionId"
+   ],
+   "additionalProperties": false
+  },
+  "InformationAgreement": {
+   "type": "object",
+   "description": "A recorded agreement between client and supplier on what information is due, when and how, not proof of delivery.",
+   "properties": {
+    "informationRequirement": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Information Requirement agreed on, at the exact revision both Parties agreed to."
+    },
+    "client": {
+     "type": "string",
+     "description": "The Party asking for the information, by its code. It is the Information Requirement's owner."
+    },
+    "supplier": {
+     "type": "string",
+     "description": "The Party who is to supply the information, by its code."
+    },
+    "dueDate": {
+     "type": "string",
+     "format": "date",
+     "description": "The date the information is due."
+    },
+    "submissionRoute": {
+     "type": "string",
+     "description": "How the information is to be handed over, such as the place in a common data environment."
+    },
+    "routeCapability": {
+     "$ref": "#/$defs/InformationAgreementRouteCapabilityValues",
+     "description": "Whether the supplier can use that route."
+    },
+    "exclusions": {
+     "type": "string",
+     "description": "What the agreement leaves out. None, where nothing is."
+    },
+    "limitations": {
+     "type": "string",
+     "description": "The limits the supplier states on what they can provide. None, where there are none."
+    },
+    "procurementReference": {
+     "type": "string",
+     "description": "The contract, order or appointment the agreement sits under, as a reference in words."
+    },
+    "decisionReason": {
+     "type": "string",
+     "description": "Why the terms were settled as they are."
+    },
+    "disputeState": {
+     "$ref": "#/$defs/InformationAgreementDisputeStateValues",
+     "description": "Whether the scope is disputed."
+    },
+    "disputeNote": {
+     "type": "string",
+     "description": "What the dispute is and, once resolved, how it was resolved."
+    },
+    "state": {
+     "$ref": "#/$defs/InformationAgreementStateValues",
+     "description": "Where the agreement stands."
+    },
+    "clientConfirmation": {
+     "type": "string",
+     "description": "Where the client confirmed these exact terms, as a reference a person can follow, such as an email or a minute. It is a recorded confirmation, not a signature."
+    },
+    "supplierConfirmation": {
+     "type": "string",
+     "description": "Where the supplier confirmed these exact terms, as a reference a person can follow. It is a recorded confirmation, not a signature."
+    }
+   },
+   "required": [
+    "informationRequirement",
+    "client",
+    "supplier",
+    "dueDate",
+    "state"
+   ],
+   "additionalProperties": false
+  },
+  "VerificationPlan": {
+   "type": "object",
+   "description": "How a requirement is going to be checked, written against one exact wording of it.",
+   "properties": {
+    "requirement": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Requirement the plan judges, at the exact revision it was written against."
+    },
+    "method": {
+     "$ref": "#/$defs/VerificationPlanMethodValues",
+     "description": "How the Requirement is to be judged."
+    },
+    "state": {
+     "$ref": "#/$defs/VerificationPlanStateValues",
+     "description": "Where the plan stands. Only an approved plan may have results recorded under it."
+    },
+    "acceptanceRule": {
+     "type": "string",
+     "description": "What would count as meeting the Requirement. An approved plan always states it."
+    },
+    "evidenceRequired": {
+     "type": "string",
+     "description": "The evidence that must come back for a result to be recorded. An approved plan always states it."
+    },
+    "responsibleRole": {
+     "type": "string",
+     "description": "The role responsible for carrying out the plan, in the project's words."
+    },
+    "responsibleParty": {
+     "type": "string",
+     "description": "The Party responsible for carrying out the plan, by its code. An approved plan names a role or a Party."
+    },
+    "evidentialMoment": {
+     "type": "number",
+     "description": "The number, 1 to 8, of the Information Milestone at which the evidence is to be captured, where one is set."
+    },
+    "assuranceRequired": {
+     "type": "boolean",
+     "description": "Whether results under the plan must be checked by an assessed verifier."
+    },
+    "assurance": {
+     "$ref": "#/$defs/VerificationPlanAssurance",
+     "description": "The assurance agreement: who verifies, who assessed them as competent and independent, the independence the verifier declares and the least the plan accepts, and the plan basis they agreed to."
+    },
+    "evidenceWindow": {
+     "$ref": "#/$defs/VerificationPlanEvidenceWindow",
+     "description": "When the evidence can be captured, set by the events that open and close the chance to capture it, with who captures it and who reviews it."
+    },
+    "measures": {
+     "$ref": "#/$defs/VerificationPlanMeasuresValues",
+     "description": "What the check measures, where it is a level or a dimension. Evidence cited under the plan then states its vertical datum or its units."
+    },
+    "corroboration": {
+     "$ref": "#/$defs/VerificationPlanCorroboration",
+     "description": "How much corroboration the check asks of its evidence: the fewest evidence routes, a route being one source Party with one capture method; the capture methods the routes must include; and the independence a route must reach to count. Agreement between routes accepts nothing by itself: a person judges the evidence."
+    }
+   },
+   "required": [
+    "requirement"
+   ],
+   "additionalProperties": false
+  },
+  "VerificationPlanAssuranceAcceptorCompetence": {
+   "type": "object",
+   "description": "What VerificationPlan.assurance.acceptorCompetence holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "assessor": {
+     "type": "string"
+    },
+    "decision": {
+     "type": "string"
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    },
+    "reason": {
+     "type": "string"
+    },
+    "statementHash": {
+     "type": "string"
+    },
+    "statementIri": {
+     "type": "string"
+    },
+    "statementVersion": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "VerificationPlanAssurancePlanBasisCorroboration": {
+   "type": "object",
+   "description": "What VerificationPlan.assurance.planBasis.corroboration holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "minimumIndependence": {
+     "type": "string"
+    },
+    "minimumRoutes": {
+     "type": "number"
+    },
+    "requiredMethods": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "VerificationPlanAssurancePlanBasisEvidenceWindow": {
+   "type": "object",
+   "description": "What VerificationPlan.assurance.planBasis.evidenceWindow holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "actionDue": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string"
+    },
+    "authoredBy": {
+     "type": "string"
+    },
+    "captureOwner": {
+     "type": "string"
+    },
+    "closeAt": {
+     "type": "string"
+    },
+    "closingEvent": {
+     "type": "string"
+    },
+    "dateSubstitute": {
+     "type": "boolean"
+    },
+    "openingEvent": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "renewalCondition": {
+     "type": "string"
+    },
+    "renewalDueAt": {
+     "type": "string"
+    },
+    "reviewOwner": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "VerificationPlanAssurancePlanBasis": {
+   "type": "object",
+   "description": "What VerificationPlan.assurance.planBasis holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "acceptanceRule": {
+     "type": "string"
+    },
+    "corroboration": {
+     "$ref": "#/$defs/VerificationPlanAssurancePlanBasisCorroboration"
+    },
+    "evidenceRequired": {
+     "type": "string"
+    },
+    "evidenceWindow": {
+     "$ref": "#/$defs/VerificationPlanAssurancePlanBasisEvidenceWindow"
+    },
+    "method": {
+     "type": "string"
+    },
+    "requirement": {
+     "$ref": "#/$defs/RevisionReference"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "VerificationPlanAssurance": {
+   "type": "object",
+   "description": "What VerificationPlan.assurance holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "acceptor": {
+     "type": "string"
+    },
+    "acceptorCompetence": {
+     "$ref": "#/$defs/VerificationPlanAssuranceAcceptorCompetence"
+    },
+    "acceptorCompetenceRequired": {
+     "type": "boolean"
+    },
+    "acceptorCompetenceRequiredReason": {
+     "type": "string"
+    },
+    "approach": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string"
+    },
+    "author": {
+     "type": "string"
+    },
+    "authorityBasis": {
+     "type": "string"
+    },
+    "authorityDecision": {
+     "type": "string"
+    },
+    "authorityEvidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    },
+    "authorityGrantor": {
+     "type": "string"
+    },
+    "competenceAssessor": {
+     "type": "string"
+    },
+    "competenceDecision": {
+     "type": "string"
+    },
+    "competenceEvidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    },
+    "competenceReason": {
+     "type": "string"
+    },
+    "competenceStatementHash": {
+     "type": "string"
+    },
+    "competenceStatementIri": {
+     "type": "string"
+    },
+    "competenceStatementVersion": {
+     "type": "string"
+    },
+    "consequence": {
+     "type": "string"
+    },
+    "coverage": {
+     "type": "string"
+    },
+    "decision": {
+     "type": "string"
+    },
+    "declaredIndependence": {
+     "type": "string"
+    },
+    "independence": {
+     "type": "string"
+    },
+    "independenceReason": {
+     "type": "string"
+    },
+    "mappingStatus": {
+     "type": "string"
+    },
+    "minimumIndependence": {
+     "type": "string"
+    },
+    "partyRevisions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    },
+    "planBasis": {
+     "$ref": "#/$defs/VerificationPlanAssurancePlanBasis"
+    },
+    "producer": {
+     "type": "string"
+    },
+    "profileId": {
+     "type": "string"
+    },
+    "profileVersion": {
+     "type": "string"
+    },
+    "rationale": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "rpfItemId": {
+     "type": "string"
+    },
+    "rpfItemVersion": {
+     "type": "string"
+    },
+    "selfCertificationDecision": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string"
+    },
+    "statementHash": {
+     "type": "string"
+    },
+    "statementIri": {
+     "type": "string"
+    },
+    "statementVersion": {
+     "type": "string"
+    },
+    "statementWording": {
+     "type": "string"
+    },
+    "timing": {
+     "type": "string"
+    },
+    "verifier": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "VerificationPlanCorroboration": {
+   "type": "object",
+   "description": "What VerificationPlan.corroboration holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "minimumIndependence": {
+     "type": "string"
+    },
+    "minimumRoutes": {
+     "type": "number"
+    },
+    "requiredMethods": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "VerificationPlanEvidenceWindow": {
+   "type": "object",
+   "description": "What VerificationPlan.evidenceWindow holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "actionDue": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string"
+    },
+    "authoredBy": {
+     "type": "string"
+    },
+    "captureOwner": {
+     "type": "string"
+    },
+    "closeAt": {
+     "type": "string"
+    },
+    "closingEvent": {
+     "type": "string"
+    },
+    "dateSubstitute": {
+     "type": "boolean"
+    },
+    "openingEvent": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "renewalCondition": {
+     "type": "string"
+    },
+    "renewalDueAt": {
+     "type": "string"
+    },
+    "reviewOwner": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ }
+}

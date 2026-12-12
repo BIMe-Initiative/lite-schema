@@ -1,0 +1,208 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.1.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-larkspur",
+ "revision": "A",
+ "title": "Conformance package from the larkspur sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "larkspur-homes-synthetic",
+ "issuedOn": "2026-10-30T16:00:00.000Z",
+ "asOf": "2026-10-30T16:00:00.000Z",
+ "issuedFrom": {
+  "id": "1a7c5b0e-0000-4000-8000-000000000001",
+  "name": "larkspur (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "pellow-vance-architects-synthetic"
+  }
+ ],
+ "assetUnits": [
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000005",
+   "name": "External wall (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000006",
+   "name": "Fire alarm system (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000004",
+   "name": "Flat entrance doors (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000007",
+   "name": "Heating circulator (synthetic)",
+   "identifiers": [
+    {
+     "scheme": "Invented product number (synthetic)",
+     "issuer": "Invented product register (synthetic)",
+     "value": "SYN-PRODUCT-0001"
+    },
+    {
+     "scheme": "Batch or lot",
+     "issuer": "ThermaFlow Systems",
+     "value": "B-2026-114"
+    }
+   ]
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000001",
+   "name": "Larkspur Court (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000003",
+   "name": "Smoke control system (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000002",
+   "name": "Sprinkler system (synthetic)"
+  }
+ ],
+ "actors": [
+  {
+   "id": "larkspur-homes-synthetic",
+   "code": "PT-0001",
+   "name": "Larkspur Homes (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "pellow-vance-architects-synthetic",
+   "code": "PT-0003",
+   "name": "Pellow Vance Architects (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000079",
+   "code": "HA-0001",
+   "kind": "acceptance:HandoverAcknowledgement",
+   "rev": 1,
+   "at": "2026-10-30T11:00:00.000Z",
+   "about": [
+    "1a7c5b0e-0000-4000-9000-000000000001",
+    "1a7c5b0e-0000-4000-9000-000000000002",
+    "1a7c5b0e-0000-4000-9000-000000000003",
+    "1a7c5b0e-0000-4000-9000-000000000004",
+    "1a7c5b0e-0000-4000-9000-000000000005",
+    "1a7c5b0e-0000-4000-9000-000000000006"
+   ],
+   "body": {
+    "exportReference": {
+     "filename": "larkspur-court-fire-safety-information.pdf",
+     "byteLength": 78,
+     "checksum": "sha256-0e88295f42a3c69e3e31afb06ac5f4628144f583399b81933a2b6706f3bcb193"
+    },
+    "receivingParty": "PT-0011",
+    "receiver": "PT-0013",
+    "scopeUnitIds": [
+     "1a7c5b0e-0000-4000-9000-000000000001",
+     "1a7c5b0e-0000-4000-9000-000000000002",
+     "1a7c5b0e-0000-4000-9000-000000000003",
+     "1a7c5b0e-0000-4000-9000-000000000004",
+     "1a7c5b0e-0000-4000-9000-000000000005",
+     "1a7c5b0e-0000-4000-9000-000000000006"
+    ],
+    "deliverableRevisions": [
+     {
+      "code": "DL-0001",
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000077"
+     }
+    ],
+    "acceptances": [
+     {
+      "verdictEntityId": "GV-0002",
+      "verdictRev": 2
+     }
+    ],
+    "accessResult": "accessible",
+    "transferResult": "passed",
+    "sufficiency": [
+     {
+      "task": "Understand the building and its fire safety systems",
+      "decision": "sufficient",
+      "reasons": "The information describes the building and each of its fire safety systems.",
+      "taskKey": "example:understand"
+     },
+     {
+      "task": "Operate the building and its fire safety systems",
+      "decision": "sufficient",
+      "reasons": "The operating instructions for each fire safety system are complete.",
+      "taskKey": "example:operate"
+     },
+     {
+      "task": "Maintain the building and its fire safety systems",
+      "decision": "qualified",
+      "reasons": "The maintenance schedule for the smoke control system is still to follow from Brantwell Construction.",
+      "taskKey": "example:maintain"
+     }
+    ],
+    "limitations": "The smoke control system's maintenance schedule is to follow from Brantwell Construction (synthetic).",
+    "evidence": [
+     {
+      "code": "ER-0018",
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000078"
+     }
+    ],
+    "decision": {
+     "value": "qualified",
+     "reason": "The information suffices to understand and operate the building, and to maintain it once the smoke control schedule follows (synthetic).",
+     "at": "2026-10-30T11:00:00.000Z"
+    },
+    "partyRevisions": [
+     {
+      "code": "PT-0011",
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000011"
+     },
+     {
+      "code": "PT-0013",
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000013"
+     }
+    ],
+    "linkRevisions": [
+     {
+      "code": "PR-0005",
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000018"
+     }
+    ]
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000001",
+   "code": "PT-0001",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "retired": false,
+    "name": "Larkspur Homes (synthetic)",
+    "kind": "organisation",
+    "entityRole": "Demand Entity"
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000013",
+   "code": "PT-0013",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "retired": false,
+    "name": "Hana Sato",
+    "kind": "individual",
+    "entityRole": "Demand Entity"
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 1, published 12 December 2026."
+  }
+ ]
+}

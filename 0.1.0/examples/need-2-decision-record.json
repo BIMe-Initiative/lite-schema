@@ -1,0 +1,264 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.1.0",
+ "status": "draft",
+ "id": "LITE-S-EXAMPLE-NEED-2",
+ "revision": "A",
+ "title": "Need: Decision Record DK-0002 and the records it points at (synthetic)",
+ "kind": "view",
+ "issuedBy": "fenwick-university",
+ "issuedOn": "2026-11-23T03:00:00.000Z",
+ "asOf": "2026-11-23T03:00:00.000Z",
+ "issuedFrom": {
+  "id": "fe1c9f10-0000-4000-8000-000000000001",
+  "name": "Fenwick University campus (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "hartwell-design-partnership"
+  }
+ ],
+ "actors": [
+  {
+   "id": "fenwick-university",
+   "code": "PT-0001",
+   "name": "Fenwick University",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "hartwell-design-partnership",
+   "code": "PT-0002",
+   "name": "Hartwell Design Partnership",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "dele-okafor",
+   "code": "PT-0011",
+   "name": "Dele Okafor",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "f0494b2b-55a9-42aa-8bbd-13d4eebb7aa0",
+   "code": "DK-0002",
+   "kind": "need:DecisionRecord",
+   "rev": 1,
+   "at": "2026-11-06T09:00:00.000Z",
+   "body": {
+    "question": "Should Merrow Library's reading-room cooling controls be renewed this summer, or after the autumn term?",
+    "ownerPartyEntityId": "PT-0011",
+    "deadline": "2027-04-30",
+    "milestone": 7,
+    "unitId": "5e1ce7d2-14e9-4262-8402-1e0fd210fc19",
+    "state": "open",
+    "candidateActions": [
+     {
+      "key": "baseline",
+      "kind": "baseline",
+      "statement": "Keep the existing controls and offer readers the study rooms on hot afternoons.",
+      "assumption": "One excursion in a summer is tolerable for readers.",
+      "breakCondition": "Excursions recur, or a reading room has to close."
+     },
+     {
+      "key": "defer",
+      "kind": "defer",
+      "statement": "Renew the controls after the autumn term, when the reading rooms are quieter.",
+      "assumption": "The reading rooms can cope through one more summer.",
+      "breakCondition": "A hot spell in early summer before the works."
+     },
+     {
+      "key": "renew-now",
+      "kind": "option",
+      "statement": "Renew the controls this summer, with the reading room closed in rotation.",
+      "assumption": "Closing one reading room at a time keeps enough reader places open.",
+      "breakCondition": "The supplier cannot deliver the controls before the summer term ends."
+     }
+    ],
+    "valueOfInformation": {
+     "changesActions": [
+      "renew-now"
+     ],
+     "laterDecisions": "The same choice for the computing building's cooling, whose handover is still open.",
+     "nowOrNever": false
+    },
+    "evidence": [
+     {
+      "readAt": "2026-11-06T09:00:00.000Z",
+      "record": {
+       "code": "IR-0005",
+       "revisionId": "620ec7c3-9557-4b66-8e64-80555dd7e472"
+      }
+     },
+     {
+      "readAt": "2026-11-06T09:00:00.000Z",
+      "record": {
+       "code": "VR-0004",
+       "revisionId": "b39c69e7-bc1f-4c4a-843c-d7a5ce8c7ed2"
+      }
+     }
+    ],
+    "rejected": [],
+    "purpose": {
+     "code": "PI-007",
+     "revisionId": "dd68e73d-2a41-4bca-8762-834e236fd5bc"
+    },
+    "gateVerdict": {
+     "code": "GV-0006",
+     "revisionId": "893f02c2-aaad-4924-84bf-f76fbdb0ccbd"
+    }
+   }
+  },
+  {
+   "revisionId": "893f02c2-aaad-4924-84bf-f76fbdb0ccbd",
+   "code": "GV-0006",
+   "kind": "acceptance:InformationGateVerdict",
+   "rev": 2,
+   "predecessor": "ce3d9b3e-8f1c-4570-84b7-23ad1314d081",
+   "at": "2026-11-06T09:00:00.000Z",
+   "reason": "States what the review found.",
+   "body": {
+    "unitId": "5e1ce7d2-14e9-4262-8402-1e0fd210fc19",
+    "milestone": 7,
+    "checks": {
+     "accuracy": "pass",
+     "timeliness": "pass",
+     "completeness": "fail",
+     "alignment": "pass"
+    },
+    "verdict": "held",
+    "restrictedTo": [],
+    "note": "The summer test recorded one excursion to 26 degrees Celsius in the representative reading room, against the 21 to 25 degree band. Renew the cooling controls and repeat the test before proceeding.",
+    "decidedBy": "PT-0005",
+    "decidedOn": "2026-09-01",
+    "state": "live"
+   }
+  },
+  {
+   "revisionId": "620ec7c3-9557-4b66-8e64-80555dd7e472",
+   "code": "IR-0005",
+   "kind": "need:InformationRequirement",
+   "rev": 2,
+   "predecessor": "9c365723-b18d-40f4-8622-04d0ab355fbf",
+   "at": "2026-11-06T09:00:00.000Z",
+   "reason": "Says what this story needs.",
+   "body": {
+    "statement": "Record the reading-room temperatures from the summer test and the cooling controls' settings, so the excursion can be traced and retested.",
+    "informationPurpose": "Retain comfortable reader spaces while cooling controls are renewed.",
+    "decisionServed": "Whether MRW Cooling System can proceed at milestone 7.",
+    "actor": "PT-0005",
+    "milestone": 7,
+    "objectScope": "MRW Cooling System",
+    "format": "CSV schedule and PDF review note",
+    "acceptanceRule": "Named assets resolve, revision is explicit, responsible party and review basis are recorded.",
+    "loin": {
+     "alphanumerical": "Identity, type, location, responsible parties and scheduled criteria",
+     "documentation": "Illustrative review note and source references",
+     "geometrical": "Location and interface sketch where relevant"
+    },
+    "owner": "PT-0001",
+    "scope": {
+     "unitIds": [
+      "5e1ce7d2-14e9-4262-8402-1e0fd210fc19"
+     ]
+    },
+    "state": "approved"
+   }
+  },
+  {
+   "revisionId": "dd68e73d-2a41-4bca-8762-834e236fd5bc",
+   "code": "PI-007",
+   "kind": "need:Purpose",
+   "rev": 2,
+   "predecessor": "f71de3e9-217e-498d-81d7-c8729bdb6eec",
+   "at": "2026-11-06T09:00:00.000Z",
+   "reason": "Asks the Purpose's question as the estate would ask it.",
+   "body": {
+    "statement": "Retain comfortable reader spaces while cooling controls are renewed.",
+    "kinds": [
+     "project"
+    ],
+    "scope": {
+     "unitIds": [
+      "5e1ce7d2-14e9-4262-8402-1e0fd210fc19"
+     ]
+    },
+    "parent": "PI-001",
+    "order": 3,
+    "criticalAlignment": false,
+    "labels": [
+     {
+      "id": "label-library-cooling",
+      "label": "environment",
+      "auto": false
+     }
+    ],
+    "measures": [
+     {
+      "id": "question-library-cooling",
+      "level": "MoP",
+      "question": "Are readers comfortable in Merrow's reading rooms on a hot afternoon?"
+     }
+    ],
+    "outcomeEntityIds": [],
+    "ownerPartyEntityId": "PT-0001",
+    "rationale": "The reading rooms stay open through the renewal, so readers' comfort must hold while the controls change.",
+    "priority": "high",
+    "effective": {},
+    "ont": {
+     "expressionRole": "outcome",
+     "mappingStatus": "unmapped",
+     "resolution": "unresolved"
+    },
+    "state": "approved"
+   }
+  },
+  {
+   "revisionId": "f95ed8d6-164e-474b-8fc4-d63e0bfe36ad",
+   "code": "PT-0011",
+   "kind": "shared:Party",
+   "rev": 2,
+   "predecessor": "8fdde8b6-b620-4816-849e-3789077512ec",
+   "at": "2026-11-23T03:00:00.000Z",
+   "reason": "Records the ISO 19650 party type of Fenwick University, which Dele Okafor acts for (Acting for PR-0005): Appointing Party, as Appointment PR-0001, Appointment PR-0009 and Appointment PR-0011 state.",
+   "body": {
+    "name": "Dele Okafor",
+    "kind": "individual",
+    "entityRole": "Demand Entity",
+    "iso19650": "Appointing Party",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "b39c69e7-bc1f-4c4a-843c-d7a5ce8c7ed2",
+   "code": "VR-0004",
+   "kind": "checks:VerificationResult",
+   "rev": 1,
+   "at": "2026-09-01T09:00:00.000Z",
+   "body": {
+    "planEntityId": "VP-0004",
+    "requirementRevision": {
+     "code": "RQ-0006",
+     "revisionId": "c3431b04-a202-4106-8f11-7cd02aacff6c"
+    },
+    "method": "inspection",
+    "observed": "One excursion to 26 degrees Celsius in the synthetic test",
+    "verdict": "fail",
+    "assertedBy": "PT-0006",
+    "assertedAt": "2026-09-01T09:00:00.000Z",
+    "decision": "Illustrative recorded judgement for this scenario and requirement revision only.",
+    "conditions": "Synthetic worked example; no real inspection or sensor measurement occurred."
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 1, published 12 December 2026."
+  }
+ ]
+}

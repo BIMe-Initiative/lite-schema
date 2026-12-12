@@ -1,0 +1,100 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.3.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-worked-claim",
+ "revision": "A",
+ "title": "Conformance package from the worked-claim sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "synthetic-project-specifier",
+ "issuedOn": "2026-09-23T01:00:00.000Z",
+ "asOf": "2026-09-23T01:00:00.000Z",
+ "issuedFrom": {
+  "id": "76830cbb-c3d6-400d-8bc6-fa52095c2703",
+  "name": "worked-claim (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "synthetic-installation-recorder"
+  }
+ ],
+ "actors": [
+  {
+   "id": "synthetic-project-specifier",
+   "code": "PT-0001",
+   "name": "Synthetic project specifier",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "synthetic-installation-recorder",
+   "code": "PT-0002",
+   "name": "Synthetic installation recorder",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "aec8f610-3638-4956-8724-c45e3a06d742",
+   "code": "CD-0001",
+   "kind": "declaration:ClaimDependency",
+   "rev": 1,
+   "at": "2026-09-23T01:00:00.000Z",
+   "body": {
+    "parent": "CL-0002",
+    "child": {
+     "code": "CL-0001",
+     "revisionId": "66ab57df-bde6-42eb-87c8-161d2f6a097e"
+    },
+    "relation": "rests-on",
+    "author": "PT-0003",
+    "authority": "Fictional reviewer",
+    "at": "2026-09-23T01:00:00.000Z",
+    "rationale": "This documentation claim rests on the cited source claim.",
+    "reason": "Explicit dependency",
+    "decisionMode": "person",
+    "state": "asserted"
+   },
+   "about": [
+    "00000000-0000-4000-8000-000000000001"
+   ],
+   "extensions": [
+    {
+     "key": "example:review",
+     "value": "first"
+    },
+    {
+     "key": "example:review",
+     "value": "second"
+    }
+   ]
+  }
+ ],
+ "assetUnits": [
+  {
+   "guid": "00000000-0000-4000-8000-000000000001",
+   "name": "Synthetic wall, level 2"
+  }
+ ],
+ "workReferences": [
+  {
+   "assetUnit": "00000000-0000-4000-8000-000000000001",
+   "workspace": "76830cbb-c3d6-400d-8bc6-fa52095c2703",
+   "edition": "ED-0001",
+   "documentExport": "DX-0001",
+   "fingerprint": "sha256-0000000000000000000000000000000000000000000000000000000000000001"
+  }
+ ],
+ "extensions": [
+  {
+   "key": "example:note",
+   "value": "A synthetic extension the reader keeps and does not understand."
+  },
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026."
+  }
+ ]
+}

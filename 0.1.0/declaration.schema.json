@@ -1,0 +1,431 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/bimei/lite-s/0.1.0/declaration.schema.json",
+ "$comment": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 1, published 12 December 2026. Generated from lite_s_declaration 0.1.0. Do not edit. Status: draft below 1.0; may break. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), © 2026 ChangeAgents AEC Pty Ltd. Address: Classes: https://w3id.org/bimei/lite-s/<module>/<name>, with no version; a field has no address of its own. Files: https://w3id.org/bimei/lite-s/<version>/<file>.",
+ "title": "LITE Schema Declaration module 0.1.0",
+ "description": "The record kinds of the Declaration module, each in the shape the application holds it. A record of one of these kinds travels as the body of a RecordRevision of the core.",
+ "$defs": {
+  "RecordCode": {
+   "type": "string",
+   "pattern": "^[A-Z]{2,3}-[0-9]{1,8}$",
+   "description": "A record's code inside the workspace that minted it, such as RQ-0001. Unique only inside that workspace, so it is never cited without the workspace."
+  },
+  "Guid": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+   "description": "An identifier that survives copying, import, merge and exchange."
+  },
+  "AccountableClaimDecisionModeValues": {
+   "type": "string",
+   "enum": [
+    "person"
+   ]
+  },
+  "AccountableClaimStandingValues": {
+   "type": "string",
+   "enum": [
+    "contradicted",
+    "supported",
+    "unresolved"
+   ]
+  },
+  "ClaimDependencyDecisionModeValues": {
+   "type": "string",
+   "enum": [
+    "person"
+   ]
+  },
+  "ClaimDependencyRelationValues": {
+   "type": "string",
+   "enum": [
+    "replaces",
+    "rests-on"
+   ]
+  },
+  "ClaimDependencyStateValues": {
+   "type": "string",
+   "enum": [
+    "asserted",
+    "withdrawn"
+   ]
+  },
+  "RevisionReference": {
+   "type": "object",
+   "description": "A reference that names one exact revision of a record, so what was relied on cannot drift.",
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/RecordCode"
+    },
+    "revisionId": {
+     "$ref": "#/$defs/Guid"
+    },
+    "workspace": {
+     "$ref": "#/$defs/Guid",
+     "description": "The workspace that minted the code, where it is not the package's own."
+    }
+   },
+   "required": [
+    "code",
+    "revisionId"
+   ],
+   "additionalProperties": false
+  },
+  "AccountableClaim": {
+   "type": "object",
+   "description": "A statement someone puts their name to about what the evidence shows, open to challenge and able to be reopened.",
+   "properties": {
+    "at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "author": {
+     "type": "string"
+    },
+    "authority": {
+     "type": "string"
+    },
+    "basisRevisions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    },
+    "causalStrength": {
+     "type": "string"
+    },
+    "childRevisions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    },
+    "consideredRevisions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AccountableClaimConsideredRevisions"
+     }
+    },
+    "counterfactualBasis": {
+     "type": "string"
+    },
+    "decisionMode": {
+     "$ref": "#/$defs/AccountableClaimDecisionModeValues"
+    },
+    "dependencyEntityIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "dependencyStates": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AccountableClaimDependencyStates"
+     }
+    },
+    "evaluationBasis": {
+     "type": "string"
+    },
+    "evidenceDirectness": {
+     "type": "string"
+    },
+    "evidenceRevisions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    },
+    "judgedUnitId": {
+     "type": "string"
+    },
+    "level": {
+     "type": "string"
+    },
+    "linkRevisions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    },
+    "m1TransitionEntityId": {
+     "type": "string"
+    },
+    "m1TransitionRevisionId": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "m8TransitionEntityId": {
+     "type": "string"
+    },
+    "m8TransitionRevisionId": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "method": {
+     "type": "string"
+    },
+    "proposition": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "reopenConditions": {
+     "type": "string"
+    },
+    "reviewDueAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "reviewedChanges": {
+     "type": "array",
+     "items": {}
+    },
+    "scope": {
+     "type": "string"
+    },
+    "standing": {
+     "$ref": "#/$defs/AccountableClaimStandingValues"
+    },
+    "subjectEntityId": {
+     "type": "string"
+    },
+    "subjectRevision": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "subjectSnapshot": {
+     "$ref": "#/$defs/AccountableClaimSubjectSnapshot"
+    },
+    "subjectUnitId": {
+     "type": "string"
+    },
+    "timePerspective": {
+     "type": "string"
+    },
+    "uncertainty": {
+     "type": "string"
+    },
+    "unitSnapshots": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AccountableClaimUnitSnapshots"
+     }
+    },
+    "verificationRevisions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     }
+    }
+   },
+   "required": [
+    "at",
+    "author",
+    "authority",
+    "basisRevisions",
+    "childRevisions",
+    "decisionMode",
+    "dependencyEntityIds",
+    "dependencyStates",
+    "evidenceRevisions",
+    "linkRevisions",
+    "method",
+    "proposition",
+    "reason",
+    "reopenConditions",
+    "reviewDueAt",
+    "reviewedChanges",
+    "scope",
+    "standing",
+    "uncertainty",
+    "verificationRevisions"
+   ],
+   "additionalProperties": false,
+   "anyOf": [
+    {
+     "required": [
+      "subjectEntityId"
+     ]
+    },
+    {
+     "required": [
+      "subjectUnitId"
+     ]
+    }
+   ]
+  },
+  "ClaimDependency": {
+   "type": "object",
+   "description": "A stated link saying one claim rests on another claim of the same kind.",
+   "properties": {
+    "at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "author": {
+     "type": "string"
+    },
+    "authority": {
+     "type": "string"
+    },
+    "child": {
+     "$ref": "#/$defs/RevisionReference"
+    },
+    "decisionMode": {
+     "$ref": "#/$defs/ClaimDependencyDecisionModeValues"
+    },
+    "parentEntityId": {
+     "type": "string"
+    },
+    "rationale": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "relation": {
+     "$ref": "#/$defs/ClaimDependencyRelationValues"
+    },
+    "state": {
+     "$ref": "#/$defs/ClaimDependencyStateValues"
+    }
+   },
+   "required": [
+    "at",
+    "author",
+    "authority",
+    "decisionMode",
+    "parentEntityId",
+    "rationale",
+    "reason",
+    "relation"
+   ],
+   "additionalProperties": false
+  },
+  "AccountableClaimConsideredRevisions": {
+   "type": "object",
+   "description": "What AccountableClaim.consideredRevisions holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "entityId": {
+     "type": "string"
+    },
+    "readAt": {
+     "type": "string"
+    },
+    "revisionId": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "AccountableClaimDependencyStates": {
+   "type": "object",
+   "description": "What AccountableClaim.dependencyStates holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "entityId": {
+     "type": "string"
+    },
+    "state": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "AccountableClaimSubjectSnapshotActualPhysical": {
+   "type": "object",
+   "description": "What AccountableClaim.subjectSnapshot.actualPhysical holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "configuration": {
+     "type": "string"
+    },
+    "installedDate": {
+     "type": "string"
+    },
+    "productTypeIdentifier": {
+     "type": "string"
+    },
+    "serialNumber": {
+     "type": "string"
+    },
+    "supplier": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "AccountableClaimSubjectSnapshot": {
+   "type": "object",
+   "description": "What AccountableClaim.subjectSnapshot holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "actualPhysical": {
+     "$ref": "#/$defs/AccountableClaimSubjectSnapshotActualPhysical"
+    },
+    "members": {
+     "type": "array",
+     "items": {}
+    },
+    "name": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "AccountableClaimUnitSnapshotsSnapshotActualPhysical": {
+   "type": "object",
+   "description": "What AccountableClaim.unitSnapshots.snapshot.actualPhysical holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "configuration": {
+     "type": "string"
+    },
+    "installedDate": {
+     "type": "string"
+    },
+    "productTypeIdentifier": {
+     "type": "string"
+    },
+    "serialNumber": {
+     "type": "string"
+    },
+    "supplier": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "AccountableClaimUnitSnapshotsSnapshot": {
+   "type": "object",
+   "description": "What AccountableClaim.unitSnapshots.snapshot holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "actualPhysical": {
+     "$ref": "#/$defs/AccountableClaimUnitSnapshotsSnapshotActualPhysical"
+    },
+    "members": {
+     "type": "array",
+     "items": {}
+    },
+    "name": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "AccountableClaimUnitSnapshots": {
+   "type": "object",
+   "description": "What AccountableClaim.unitSnapshots holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "snapshot": {
+     "$ref": "#/$defs/AccountableClaimUnitSnapshotsSnapshot"
+    },
+    "unitId": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ }
+}

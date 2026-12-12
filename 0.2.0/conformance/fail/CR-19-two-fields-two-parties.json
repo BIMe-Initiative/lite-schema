@@ -1,0 +1,138 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.2.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-worked-evidence-window",
+ "revision": "A",
+ "title": "Conformance package from the worked-evidence-window sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "synthetic-project-specifier",
+ "issuedOn": "2026-09-23T01:00:00.000Z",
+ "asOf": "2026-09-23T01:00:00.000Z",
+ "issuedFrom": {
+  "id": "76830cbb-c3d6-400d-8bc6-fa52095c2703",
+  "name": "worked-evidence-window (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "synthetic-installation-recorder"
+  }
+ ],
+ "actors": [
+  {
+   "id": "synthetic-project-specifier",
+   "code": "PT-0001",
+   "name": "Synthetic project specifier",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "synthetic-installation-recorder",
+   "code": "PT-0002",
+   "name": "Synthetic installation recorder",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "fc814a2a-2bf1-4f36-87ec-9f00fae9fedf",
+   "code": "VP-0002",
+   "kind": "plan:VerificationPlan",
+   "rev": 2,
+   "predecessor": "13bef669-07ef-49ac-81c5-0dc0332cbdf8",
+   "at": "2026-09-23T01:00:00.000Z",
+   "reason": "Synthetic scoped assurance",
+   "body": {
+    "requirement": {
+     "code": "RQ-0002",
+     "revisionId": "eb4cbe55-1afe-42be-8267-c9dbdd688c86"
+    },
+    "method": "review",
+    "state": "draft",
+    "acceptanceRule": "Exact specified type and installed identity, current declaration and expressly equivalent configuration supported by cited review evidence.",
+    "evidenceRequired": "Synthetic review record, exact identity and configuration evidence.",
+    "responsibleParty": "PT-0001",
+    "assuranceRequired": true,
+    "assurance": {
+     "consequence": "Fictional incomplete handover could delay operation; no engineering judgement.",
+     "approach": "Full documentary review with independent verifier",
+     "rationale": "Review every item because only two fictional evidence items are in scope.",
+     "source": "Synthetic assurance agreement SYN-AA-01 v1",
+     "coverage": "Every installed identity and source citation for synthetic assembly 2.",
+     "timing": "Before handover; hold until missing evidence is resolved.",
+     "producer": "PT-0002",
+     "verifier": "PT-0003",
+     "acceptor": "PT-0001",
+     "author": "PT-0001",
+     "competenceAssessor": "PT-0001",
+     "authorityGrantor": "PT-0001",
+     "authorityBasis": "Fictional appointment permits PT-0003 to verify and PT-0001 to accept this requirement only.",
+     "independence": "required",
+     "independenceReason": "Different synthetic people; independence reviewed for this scoped exercise.",
+     "selfCertificationDecision": "unresolved",
+     "competenceDecision": "sufficient",
+     "competenceReason": "Synthetic evidence demonstrates the cited review action for this documentation scope; no professional certification.",
+     "authorityDecision": "granted",
+     "decision": "accepted",
+     "reason": "Evidence and appointments reviewed; agree the scoped assurance approach.",
+     "profileId": "SYN-PROFILE-DOCUMENT-REVIEW",
+     "profileVersion": "1",
+     "statementIri": "urn:synthetic:action:review-installed-product-evidence",
+     "statementVersion": "SYN-1",
+     "statementHash": "synthetic-signature-document-review-v1",
+     "statementWording": "Review installed product evidence against the stated requirement.",
+     "rpfItemId": "SYN-RPF-REVIEW-01",
+     "rpfItemVersion": "1",
+     "mappingStatus": "synthetic",
+     "competenceStatementIri": "urn:synthetic:action:review-installed-product-evidence",
+     "competenceStatementVersion": "SYN-1",
+     "competenceEvidence": [
+      {
+       "code": "ER-0003",
+       "revisionId": "6a613313-3b7e-48c7-8a4c-ed30fd4a4588"
+      }
+     ],
+     "authorityEvidence": [
+      {
+       "code": "ER-0004",
+       "revisionId": "bbe36dad-1d71-433c-8fbd-a571ae51ed57"
+      }
+     ],
+     "at": "2026-09-23T01:00:00.000Z",
+     "planBasis": {
+      "method": "review",
+      "acceptanceRule": "Exact specified type and installed identity, current declaration and expressly equivalent configuration supported by cited review evidence.",
+      "evidenceRequired": "Synthetic review record, exact identity and configuration evidence.",
+      "requirement": {
+       "code": "RQ-0002",
+       "revisionId": "eb4cbe55-1afe-42be-8267-c9dbdd688c86"
+      }
+     },
+     "competenceStatementHash": "synthetic-signature-document-review-v1",
+     "partyRevisions": [
+      {
+       "code": "PT-0001",
+       "revisionId": "9c6da355-6810-4f98-8f3e-dddee528246c"
+      },
+      {
+       "code": "PT-0002",
+       "revisionId": "8e54a2d9-8acb-4051-823e-fe1a8d4988c1"
+      },
+      {
+       "code": "PT-0003",
+       "revisionId": "09f588ef-49ff-46e1-87ae-8831eaaaa060"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026."
+  }
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.1.0",
+ "status": "draft",
+ "id": "LITE-S-EXAMPLE-ACCEPTANCE-2",
+ "revision": "A",
+ "title": "Acceptance and custody: Handover Acknowledgement HA-0001 and the records it points at (synthetic)",
+ "kind": "view",
+ "issuedBy": "larkspur-homes",
+ "issuedOn": "2026-10-30T11:00:00.000Z",
+ "asOf": "2026-10-30T11:00:00.000Z",
+ "issuedFrom": {
+  "id": "1a7c5b0e-0000-4000-8000-000000000001",
+  "name": "Larkspur Court (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "pellow-vance-architects"
+  }
+ ],
+ "actors": [
+  {
+   "id": "larkspur-homes",
+   "code": "PT-0001",
+   "name": "Larkspur Homes (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "pellow-vance-architects",
+   "code": "PT-0003",
+   "name": "Pellow Vance Architects (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "larkspur-residents-management",
+   "code": "PT-0011",
+   "name": "Larkspur Residents Management (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "hana-sato",
+   "code": "PT-0013",
+   "name": "Hana Sato",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000079",
+   "code": "HA-0001",
+   "kind": "acceptance:HandoverAcknowledgement",
+   "rev": 1,
+   "at": "2026-10-30T11:00:00.000Z",
+   "body": {
+    "exportReference": {
+     "filename": "larkspur-court-fire-safety-information.pdf",
+     "byteLength": 78,
+     "checksum": "sha256-0e88295f42a3c69e3e31afb06ac5f4628144f583399b81933a2b6706f3bcb193"
+    },
+    "receivingParty": "PT-0011",
+    "receiver": "PT-0013",
+    "scopeUnitIds": [
+     "1a7c5b0e-0000-4000-9000-000000000001",
+     "1a7c5b0e-0000-4000-9000-000000000002",
+     "1a7c5b0e-0000-4000-9000-000000000003",
+     "1a7c5b0e-0000-4000-9000-000000000004",
+     "1a7c5b0e-0000-4000-9000-000000000005",
+     "1a7c5b0e-0000-4000-9000-000000000006"
+    ],
+    "deliverableRevisions": [
+     {
+      "code": "DL-0001",
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000077"
+     }
+    ],
+    "acceptances": [
+     {
+      "verdictEntityId": "GV-0002",
+      "verdictRev": 2
+     }
+    ],
+    "accessResult": "accessible",
+    "transferResult": "passed",
+    "sufficiency": [
+     {
+      "task": "Understand the building and its fire safety systems",
+      "decision": "sufficient",
+      "reasons": "The information describes the building and each of its fire safety systems.",
+      "taskKey": "example:understand"
+     },
+     {
+      "task": "Operate the building and its fire safety systems",
+      "decision": "sufficient",
+      "reasons": "The operating instructions for each fire safety system are complete.",
+      "taskKey": "example:operate"
+     },
+     {
+      "task": "Maintain the building and its fire safety systems",
+      "decision": "qualified",
+      "reasons": "The maintenance schedule for the smoke control system is still to follow from Brantwell Construction.",
+      "taskKey": "example:maintain"
+     }
+    ],
+    "limitations": "The smoke control system's maintenance schedule is to follow from Brantwell Construction (synthetic).",
+    "evidence": [
+     {
+      "code": "ER-0018",
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000078"
+     }
+    ],
+    "decision": {
+     "value": "qualified",
+     "reason": "The information suffices to understand and operate the building, and to maintain it once the smoke control schedule follows (synthetic).",
+     "at": "2026-10-30T11:00:00.000Z"
+    },
+    "partyRevisions": [
+     {
+      "code": "PT-0011",
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000011"
+     },
+     {
+      "code": "PT-0013",
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000013"
+     }
+    ],
+    "linkRevisions": [
+     {
+      "code": "PR-0005",
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000018"
+     }
+    ]
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000077",
+   "code": "DL-0001",
+   "kind": "delivery:InformationDeliverable",
+   "rev": 1,
+   "at": "2026-10-30T09:00:00.000Z",
+   "body": {
+    "name": "Larkspur Court fire safety information (synthetic)",
+    "kind": "document",
+    "format": "PDF",
+    "revision": "P01",
+    "milestone": 6,
+    "issuedBy": "PT-0005",
+    "issuedTo": "PT-0011",
+    "cdeReference": "SYN-CDE/Larkspur-Court-fire-safety-information",
+    "acceptanceStatus": "issued"
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000078",
+   "code": "ER-0018",
+   "kind": "delivery:EvidenceReference",
+   "rev": 1,
+   "at": "2026-10-30T11:00:00.000Z",
+   "body": {
+    "identifier": "SYN-LRM-HANDOVER-RECEIPT-01",
+    "store": "Fictional Larkspur Court project archive",
+    "version": "1",
+    "capturedBy": "PT-0013",
+    "visibility": "project",
+    "note": "Larkspur Residents Management's signed receipt of the handover. Synthetic; no real person, qualification or check."
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000068",
+   "code": "GV-0002",
+   "kind": "acceptance:InformationGateVerdict",
+   "rev": 2,
+   "predecessor": "1a7c5b0e-0000-4000-8000-000000000066",
+   "at": "2026-10-30T09:00:00.000Z",
+   "reason": "The handover information is accurate, timely, complete and aligned (synthetic).",
+   "body": {
+    "unitId": "1a7c5b0e-0000-4000-9000-000000000001",
+    "milestone": 6,
+    "checks": {
+     "accuracy": "pass",
+     "timeliness": "pass",
+     "completeness": "pass",
+     "alignment": "pass"
+    },
+    "verdict": "passed",
+    "restrictedTo": [],
+    "decidedBy": "PT-0002",
+    "decidedOn": "2026-10-30",
+    "state": "live"
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000018",
+   "code": "PR-0005",
+   "kind": "shared:PartyRelationship",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "fromPartyEntityId": "PT-0013",
+    "toPartyEntityId": "PT-0011",
+    "kind": "actsFor",
+    "scopeUnitIds": [],
+    "state": "active"
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000011",
+   "code": "PT-0011",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "retired": false,
+    "name": "Larkspur Residents Management (synthetic)",
+    "kind": "organisation",
+    "entityRole": "Demand Entity"
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000013",
+   "code": "PT-0013",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "retired": false,
+    "name": "Hana Sato",
+    "kind": "individual",
+    "entityRole": "Demand Entity"
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 1, published 12 December 2026."
+  }
+ ]
+}

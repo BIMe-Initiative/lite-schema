@@ -1,0 +1,170 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.3.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-worked-larkspur-cb17",
+ "revision": "A",
+ "title": "Conformance package from the worked-larkspur-cb17 sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "larkspur-homes-synthetic",
+ "issuedOn": "2035-03-21T10:00:00.000Z",
+ "asOf": "2035-03-21T10:00:00.000Z",
+ "issuedFrom": {
+  "id": "1a7c5b0e-0000-4000-8000-000000000001",
+  "name": "worked-larkspur-cb17 (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "pellow-vance-architects-synthetic"
+  }
+ ],
+ "assetUnits": [
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000017",
+   "name": "Compartment wall CB-17 (synthetic)",
+   "partOf": "1a7c5b0e-0000-4000-9000-000000000001"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000005",
+   "name": "External wall (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000006",
+   "name": "Fire alarm system (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000004",
+   "name": "Flat entrance doors (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000001",
+   "name": "Larkspur Court (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000003",
+   "name": "Smoke control system (synthetic)"
+  },
+  {
+   "guid": "1a7c5b0e-0000-4000-9000-000000000002",
+   "name": "Sprinkler system (synthetic)"
+  }
+ ],
+ "actors": [
+  {
+   "id": "larkspur-homes-synthetic",
+   "code": "PT-0001",
+   "name": "Larkspur Homes (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "pellow-vance-architects-synthetic",
+   "code": "PT-0003",
+   "name": "Pellow Vance Architects (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "1a7c5b0e-0000-4000-c000-000000000069",
+   "code": "DK-0001",
+   "kind": "need:DecisionRecord",
+   "rev": 3,
+   "predecessor": "1a7c5b0e-0000-4000-c000-000000000014",
+   "at": "2028-01-24T12:00:00.000Z",
+   "reason": "Decided on the declaration for CB-17 (synthetic)",
+   "about": [
+    "1a7c5b0e-0000-4000-9000-000000000017"
+   ],
+   "body": {
+    "question": "Can Larkspur Homes state, when it applies for the completion certificate, that its fire compartment walls were built and sealed as designed?",
+    "owner": "PT-0001",
+    "deadline": "2028-01-31",
+    "milestone": 6,
+    "assetUnit": "1a7c5b0e-0000-4000-9000-000000000017",
+    "state": "decided",
+    "purpose": {
+     "code": "PI-002",
+     "revisionId": "1a7c5b0e-0000-4000-c000-000000000013"
+    },
+    "candidateActions": [
+     {
+      "key": "baseline",
+      "kind": "baseline",
+      "statement": "Apply without a declaration for each compartment wall, relying on the contractor's general declaration of its duties.",
+      "assumption": "The general declaration is enough for the client to state, to the best of its knowledge, that the building complies.",
+      "breakCondition": "A wall is found sealed with a product not tested for it.",
+      "admissible": true,
+      "admissibilityReason": "Available in principle."
+     },
+     {
+      "key": "defer",
+      "kind": "defer",
+      "statement": "Hold the application until every compartment wall has a declaration.",
+      "assumption": "Completion can wait for the last declaration.",
+      "breakCondition": "Residents are due to move in before the last declaration is made.",
+      "admissible": true,
+      "admissibilityReason": "Available in principle."
+     },
+     {
+      "key": "state",
+      "kind": "option",
+      "statement": "State that the fire compartment walls were built and sealed as designed, resting on a declaration for each wall.",
+      "assumption": "Each wall has a declaration that pins the documents, statements and checks it rests on.",
+      "breakCondition": "A declaration is unresolved on the day of the application.",
+      "admissible": true,
+      "admissibilityReason": "Each wall followed has a declaration that pins what it rests on."
+     }
+    ],
+    "valueOfInformation": {
+     "changesActions": [
+      "state"
+     ],
+     "laterDecisions": "What the building's next owner can rely on when the building is sold.",
+     "nowOrNever": true,
+     "requiredBy": "The completion certificate application (synthetic)."
+    },
+    "evidence": [
+     {
+      "readAt": "2028-01-24T12:00:00.000Z",
+      "entityId": "CL-0001",
+      "revisionId": "1a7c5b0e-0000-4000-8000-000000000001"
+     }
+    ],
+    "reasoning": "Compartment wall CB-17 has a declaration by the person who manages the principal contractor role, fixed to the documents, statements and checks it rests on, and accepted as delivered (synthetic).",
+    "chosenAction": "state",
+    "rejected": [
+     {
+      "key": "baseline",
+      "why": "A general declaration does not show which documents and checks stand behind each wall."
+     },
+     {
+      "key": "defer",
+      "why": "The declaration for the wall followed here was made and accepted in time."
+     }
+    ]
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000001",
+   "code": "PT-0001",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Larkspur Homes (synthetic)",
+    "kind": "organisation",
+    "entityRole": "Demand Entity",
+    "retired": false
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026."
+  }
+ ]
+}

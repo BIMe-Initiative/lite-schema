@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026. -->
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The LITE Schema</title><style>:root{--bg:#fbfaf7;--fg:#1d2327;--muted:#59626a;--line:#d9d6cf;--accent:#1f5f73;--panel:#f1efe9}
+@media (prefers-color-scheme:dark){:root{--bg:#14181b;--fg:#e6e3dc;--muted:#a3abb2;--line:#2f363b;--accent:#7fc0d4;--panel:#1c2125}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:56rem;margin:0 auto;padding:2rem 1rem 4rem}a{color:var(--accent)}h1{font-size:1.9rem;margin:.2rem 0 1rem}h2{margin-top:2.2rem;font-size:1.25rem}
+h3{margin:1.8rem 0 .3rem;font-size:1.05rem}.draft{border:1px solid var(--line);background:var(--panel);padding:.7rem .9rem;border-radius:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.4rem .5rem;vertical-align:top}
+code{font-size:.9em;overflow-wrap:anywhere}ul{padding-left:1.2rem}.wrap{overflow-x:auto}
+tr:has(+tr.outside) td{border-bottom:0}tr.outside td{padding-top:0;font-size:.88rem;color:var(--muted)}td:first-child code{white-space:nowrap;overflow-wrap:normal}p.outside{font-size:.93rem;color:var(--muted)}</style></head>
+<body><main>
+<h1>The LITE Schema</h1>
+<p class="draft">Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026.</p>
+<p>The LITE Schema (LITE-S in its addresses and file names) is the written form of a record about a built asset when it travels between organisations and systems.</p>
+<p>A file written to it must name who issued it, who it is sent to and the workspace it comes from, and it carries each record as one exact revision. It may also say who wrote a revision, which the LITE Schema does not require. Where a work reference names a Document export, it must give that export's fingerprint; anything else the file cites, such as the package it replaces, may give a fingerprint or leave it out. Nothing in a file is signed below version 1.0: a name in it is what the writer says. The system that sends a file and the system that receives it each keep a data model of their own.</p>
+<p>It is a draft below version 1.0: it will change, and a later version may not read a file written to an earlier one.</p>
+<h2>Versions</h2>
+<div class="wrap"><table><thead><tr><th>Version</th><th>Release</th><th>Published</th><th>State</th><th>Files</th></tr></thead><tbody>
+<tr><td>0.3.0</td><td>1</td><td>12 December 2026</td><td>Current</td><td><a href="https://w3id.org/bimei/lite-s/0.3.0/README.md">README</a> · <a href="https://w3id.org/bimei/lite-s/0.3.0/MANIFEST.json">manifest</a> · <a href="https://w3id.org/bimei/lite-s/0.3.0/core.schema.json">core.schema.json</a></td></tr>
+<tr><td>0.2.0</td><td>1</td><td>12 December 2026</td><td>History</td><td><a href="https://w3id.org/bimei/lite-s/0.2.0/README.md">README</a> · <a href="https://w3id.org/bimei/lite-s/0.2.0/MANIFEST.json">manifest</a> · <a href="https://w3id.org/bimei/lite-s/0.2.0/core.schema.json">core.schema.json</a></td></tr>
+<tr><td>0.1.0</td><td>1</td><td>12 December 2026</td><td>History</td><td><a href="https://w3id.org/bimei/lite-s/0.1.0/README.md">README</a> · <a href="https://w3id.org/bimei/lite-s/0.1.0/MANIFEST.json">manifest</a> · <a href="https://w3id.org/bimei/lite-s/0.1.0/core.schema.json">core.schema.json</a></td></tr>
+</tbody></table></div>
+<p>A file of a version is at <code>https://w3id.org/bimei/lite-s/&lt;version&gt;/&lt;file&gt;</code>, and the version's manifest lists every file but itself and the version's page, each with its sha-256. 0.3.0 is the current version, the one the LITE platform writes; the others are kept as history, so that a file written to one of them can still be read. From 0.2.0 a record travels as a statement another tool can make in its own terms, with the platform's own fields, where it has any, in one extension beside it; in 0.1.0 a record travels close to the shape the platform holds it in.</p>
+<h2>Terms of 0.3.0</h2>
+<p>A class has one address with no version, <code>https://w3id.org/bimei/lite-s/&lt;module&gt;/&lt;name&gt;</code>, such as <a href="https://w3id.org/bimei/lite-s/need/Requirement"><code>https://w3id.org/bimei/lite-s/need/Requirement</code></a>. A field has no address of its own: its class lists it, and its description, where it has one, is in the LinkML file. A class only an earlier version had keeps its address, which opens a notice that names the version that defined it.</p>
+<ul>
+<li><a href="https://w3id.org/bimei/lite-s/core">LITE Schema core</a>: 29 classes</li>
+<li><a href="https://w3id.org/bimei/lite-s/acceptance">LITE Schema Acceptance and custody module</a>: 12 classes</li>
+<li><a href="https://w3id.org/bimei/lite-s/change">LITE Schema Change module</a>: 107 classes</li>
+<li><a href="https://w3id.org/bimei/lite-s/checks">LITE Schema Checks module</a>: 14 classes</li>
+<li><a href="https://w3id.org/bimei/lite-s/declaration">LITE Schema Declaration module</a>: 4 classes</li>
+<li><a href="https://w3id.org/bimei/lite-s/delivery">LITE Schema Delivery module</a>: 19 classes</li>
+<li><a href="https://w3id.org/bimei/lite-s/need">LITE Schema Need module</a>: 21 classes</li>
+<li><a href="https://w3id.org/bimei/lite-s/plan">LITE Schema Plan module</a>: 10 classes</li>
+<li><a href="https://w3id.org/bimei/lite-s/shared">LITE Schema Shared records module</a>: 30 classes</li>
+</ul>
+<h2>Comments</h2>
+<p>Anyone with a GitHub account can comment through the <a href="https://github.com/BIMe-Initiative/lite-schema/issues/new?template=comment.yml">comment form</a>, naming the version and the file. Each comment is answered accepted, accepted in part, or not accepted, with a reason. Comments are gathered by version of the LITE Schema, and read and answered at each version, not by a deadline. A comment on a key goes to DOCie keys on GitHub, <a href="https://github.com/docie-keys">https://github.com/docie-keys</a>, through the comment form of the repository that publishes the key, not here.</p>
+<h2>Keys</h2>
+<p>No key is published with the LITE Schema. Keys are published apart from it by those who own them.</p>
+<h2>Licence</h2>
+<p>The LITE Schema is published under the Creative Commons Attribution 4.0 International licence (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Credit it as: The LITE Schema, by the BIMe Initiative (https://w3id.org/bimei/lite-s/), CC BY 4.0. The licence covers the LITE Schema; it does not cover the LITE platform, its code, or the LITE framework papers.</p>
+<p class="muted">Every example in these files is synthetic.</p>
+</main></body></html>

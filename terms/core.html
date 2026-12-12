@@ -1,0 +1,370 @@
+<!doctype html>
+<!-- Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026. -->
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LITE Schema core terms</title><style>:root{--bg:#fbfaf7;--fg:#1d2327;--muted:#59626a;--line:#d9d6cf;--accent:#1f5f73;--panel:#f1efe9}
+@media (prefers-color-scheme:dark){:root{--bg:#14181b;--fg:#e6e3dc;--muted:#a3abb2;--line:#2f363b;--accent:#7fc0d4;--panel:#1c2125}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:56rem;margin:0 auto;padding:2rem 1rem 4rem}a{color:var(--accent)}h1{font-size:1.9rem;margin:.2rem 0 1rem}h2{margin-top:2.2rem;font-size:1.25rem}
+h3{margin:1.8rem 0 .3rem;font-size:1.05rem}.draft{border:1px solid var(--line);background:var(--panel);padding:.7rem .9rem;border-radius:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.4rem .5rem;vertical-align:top}
+code{font-size:.9em;overflow-wrap:anywhere}ul{padding-left:1.2rem}.wrap{overflow-x:auto}
+tr:has(+tr.outside) td{border-bottom:0}tr.outside td{padding-top:0;font-size:.88rem;color:var(--muted)}td:first-child code{white-space:nowrap;overflow-wrap:normal}p.outside{font-size:.93rem;color:var(--muted)}</style></head>
+<body><main>
+<p class="muted"><a href="https://w3id.org/bimei/lite-s/">LITE Schema</a> · terms of the core · version 0.3.0</p>
+<h1>LITE Schema core</h1>
+<p class="draft">Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026.</p>
+<p>What a LITE Schema package is made of, whatever modules it uses: the package header, who is named, which asset, each record as an exact revision, references that pin a revision, fingerprints and the work reference.</p>
+<p>Where a class or field matches a term of the BIM Dictionary, the term is named beside it with how close the match is (exact, close or related) and links to the term's own address. The terms were read from the dictionary's release 2026.12.8. A product word is a LITE Schema word the dictionary has no entry for.</p>
+<p>A few items also stand against a vocabulary outside the BIM Dictionary: the Building Topology Ontology and DID Core 1.0. Each such term is named beneath the item, related only, never the same, with a link to its own address and the reason in one sentence.</p>
+<p>Each class below has one address with no version, <code>https://w3id.org/bimei/lite-s/core/&lt;name&gt;</code>. A field has no address of its own: it is listed in its class's table. What a field holds, where it has a description, and what each value of a list means are said in the LinkML file. The files of this version are <a href="https://w3id.org/bimei/lite-s/0.3.0/core.linkml.yaml">core.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.3.0/core.schema.json">core.schema.json</a>.</p>
+<h2 id="Anything">Anything</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/Anything</code></p>
+<p>A value whose shape a module defines.</p>
+<h2 id="Package">Package</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/Package</code></p>
+<p>One file that travels between organisations or systems. Nothing in it is a live address into the system that wrote it. It carries no signature: one is made over the file from outside it, by a method a profile names.</p>
+<p class="dict">BIM Dictionary: related: <a href="https://w3id.org/bimei/term/information-exchange">Information Exchange</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>schema</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>schemaVersion</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>status</code></td><td><code>PackageStatus</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>profile</code></td><td><code>ProfileClaim</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>id</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>revision</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kind</code></td><td><code>PackageKind</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuedBy</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuedOn</code></td><td><code>datetime</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuedFrom</code></td><td><code>Workspace</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>asOf</code></td><td><code>datetime</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>sentTo</code></td><td><code>Recipient</code></td><td>yes</td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>replaces</code></td><td><code>PackageCitation</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>assetUnits</code></td><td><code>AssetUnitCitation</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>actors</code></td><td><code>InformationActor</code></td><td>yes</td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/actor">Actor</a></td></tr>
+<tr><td><code>records</code></td><td><code>RecordRevision</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>workReferences</code></td><td><code>WorkReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>extensions</code></td><td><code>Extension</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="ProfileClaim">ProfileClaim</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/ProfileClaim</code></p>
+<p>A profile is a named selection of modules with tighter rules and a version of its own.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>version</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>exchange</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="Workspace">Workspace</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/Workspace</code></p>
+<p>The workspace that minted the codes this package uses. Codes are unique only inside it, and a copied workspace renumbers its Asset Units.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td><code>Guid</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>system</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="Recipient">Recipient</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/Recipient</code></p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>actor</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>readWith</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="PackageCitation">PackageCitation</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/PackageCitation</code></p>
+<p>Another package, cited by its id and revision, with its fingerprint where the citer recorded one.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>revision</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>fingerprint</code></td><td><code>Fingerprint</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="InformationActor">InformationActor</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/InformationActor</code></p>
+<p>A person, an organisation or a machine taking part. The application records one as a Party.</p>
+<p class="dict">BIM Dictionary: exact: <a href="https://w3id.org/bimei/term/actor">Actor</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>code</code></td><td><code>RecordCode</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kind</code></td><td><code>ActorKind</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>entityRole</code></td><td><code>EntityRole</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/demand-entity">Demand Entity</a>; close: <a href="https://w3id.org/bimei/term/supply-entity">Supply Entity</a></td></tr>
+<tr><td><code>actingFor</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>capacity</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>identifiers</code></td><td><code>OutsideIdentifier</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="OutsideIdentifier">OutsideIdentifier</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/OutsideIdentifier</code></p>
+<p>An identifier somebody other than the issuing workspace gave to an actor or an asset. The issuing workspace never mints or re-issues one.</p>
+<p class="dict">BIM Dictionary: related: <a href="https://w3id.org/bimei/term/asset-identifier">Asset Identifier</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>scheme</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuer</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>value</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>validFrom</code></td><td><code>date</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>validUntil</code></td><td><code>date</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="OutsideReference">OutsideReference</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/OutsideReference</code></p>
+<p>Where a scheme outside LITE gives a code to what a record states, such as an organisation's information requirement numbered OIR13. The record keeps the scheme's code beside its own, never in place of it. LITE mints no code in another scheme.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>scheme</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>code</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>words</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>match</code></td><td><code>OutsideReferenceMatch</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="AccountableStatement">AccountableStatement</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/AccountableStatement</code></p>
+<p>The shape the accountable statements share: a statement a named person or organisation made, at a time, on an authority, on evidence, which another statement may uphold, challenge or settle by a responds-to Trace link. It holds no field of its own: each member keeps its own names for these, and says which they are in its annotations statement_made_by, statement_made_at, statement_authority and statement_evidence. A reader lists every record of a member class as one thread of who said what.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<h2 id="AssetUnitCitation">AssetUnitCitation</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/AssetUnitCitation</code></p>
+<p>An Asset Unit, cited by the identifier that survives a copy, with the names other systems use for it.</p>
+<p class="dict">BIM Dictionary: exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></p>
+<p class="dict outside">Outside the dictionary, related: <a href="https://w3id.org/bot#Element">Element</a> and <a href="https://w3id.org/bot#Zone">Zone</a> in the Building Topology Ontology. An Asset Unit can be a thing or a place at any scale, from a single component to a whole built facility, while the Building Topology Ontology (BOT) keeps a building element and a zone apart and lets nothing be both, so an Asset Unit is wider than either and only related to each.</p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td><code>Guid</code></td><td>yes</td><td></td><td>close: <a href="https://w3id.org/bimei/term/global-unique-identifier">Global Unique IDentifier</a></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>partOf</code></td><td><code>Guid</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/asset-hierarchy">Asset Hierarchy</a></td></tr><tr class="outside"><td></td><td colspan="4">Outside the dictionary, related: <a href="https://w3id.org/bot#hasSubElement">hasSubElement</a> and <a href="https://w3id.org/bot#containsZone">containsZone</a> in the Building Topology Ontology. partOf names the whole a unit belongs to, looking up from the part, while the terms of the Building Topology Ontology (BOT) look down from the whole, hold only between two elements or two zones, and in hasSubElement also cover one element hosting another, which part of never means here.</td></tr>
+<tr><td><code>identifiers</code></td><td><code>OutsideIdentifier</code></td><td></td><td>yes</td><td>close: <a href="https://w3id.org/bimei/term/asset-identifier">Asset Identifier</a>; related: <a href="https://w3id.org/bimei/term/asset-tag">Asset Tag</a></td></tr><tr class="outside"><td></td><td colspan="4">Outside the dictionary, related: <a href="https://www.w3.org/ns/activitystreams#alsoKnownAs">alsoKnownAs</a> in DID Core 1.0. identifiers lists every name other systems use for the unit, with its scheme and issuer, including names that cover a whole product or a batch, while a decentralised identifier (DID) document's alsoKnownAs holds only addresses said to name the very same subject.</td></tr>
+</tbody></table></div>
+<h2 id="RecordRevision">RecordRevision</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/RecordRevision</code></p>
+<p>One record, as one exact revision. Nothing is edited in place: a correction, a withdrawal and a replacement are each a further revision.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>revisionId</code></td><td><code>Guid</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>code</code></td><td><code>RecordCode</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kind</code></td><td><code>RecordKind</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>rev</code></td><td><code>integer</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>predecessor</code></td><td><code>Guid</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>at</code></td><td><code>datetime</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>by</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>about</code></td><td><code>Guid</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>body</code></td><td><code>Anything</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>extensions</code></td><td><code>Extension</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="RevisionReference">RevisionReference</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/RevisionReference</code></p>
+<p>A reference that names one exact revision of a record, so what was relied on cannot drift.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td><code>RecordCode</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>revisionId</code></td><td><code>Guid</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>workspace</code></td><td><code>Guid</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="WorkReference">WorkReference</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/WorkReference</code></p>
+<p>How a report written by another system cites the work it relies on. It carries identifiers and a fingerprint, never a live address.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>assetUnit</code></td><td><code>Guid</code></td><td>yes</td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>workspace</code></td><td><code>Guid</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>edition</code></td><td><code>RecordCode</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>documentExport</code></td><td><code>RecordCode</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>fingerprint</code></td><td><code>Fingerprint</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reliedOnBy</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="Extension">Extension</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/Extension</code></p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td><code>ExtensionKey</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>value</code></td><td><code>Anything</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CheckReceipt">CheckReceipt</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/CheckReceipt</code></p>
+<p>What one reading of a received LITE Schema exchange file found, kept so the check can be run again: what came in, what it was checked with, every answer the checks gave with a verdict key, and when the reading ran. It holds no byte of the file and never says the file passed. Carried by no package until a profile allows it, through a carrier the LITE Schema defines first. A packet names one by a CheckReceiptReference. A receipt is checked against this class directly.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>shape</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>id</code></td><td><code>ReadingId</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>input</code></td><td><code>CheckReceiptInput</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>checkedWith</code></td><td><code>CheckReceiptCheckedWith</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>result</code></td><td><code>CheckReceiptResult</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>checkedAt</code></td><td><code>datetime</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CheckReceiptInput">CheckReceiptInput</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/CheckReceiptInput</code></p>
+<p>What came in: the bytes as received, by their fingerprint, the name and size they arrived with, where the store holds them, when the drop was staged, and what the file says about itself.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>fingerprint</code></td><td><code>Fingerprint</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>filename</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>size</code></td><td><code>integer</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>storeReference</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>arrivedAt</code></td><td><code>datetime</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>stated</code></td><td><code>CheckReceiptStated</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CheckReceiptStated">CheckReceiptStated</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/CheckReceiptStated</code></p>
+<p>What a received file says about itself, copied only where each value has the type the core gives it. A value of another type is left out, and so is a list or an object with nothing well typed in it. It is the file's statement, never this reader's.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>profile</code></td><td><code>CheckReceiptProfileClaim</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>id</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>revision</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kind</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuedOn</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>sender</code></td><td><code>CheckReceiptSender</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CheckReceiptProfileClaim">CheckReceiptProfileClaim</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/CheckReceiptProfileClaim</code></p>
+<p>A profile claim as a file states it: the profile's name, its version and the exchange, each where it is a string.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>version</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>exchange</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CheckReceiptSender">CheckReceiptSender</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/CheckReceiptSender</code></p>
+<p>Who a received file says sent it, as the file states it: names, a kind and identifiers, and no code of the sending workspace.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kind</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>identifiers</code></td><td><code>CheckReceiptIdentifier</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>actingFor</code></td><td><code>CheckReceiptActingFor</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuedFrom</code></td><td><code>CheckReceiptIssuedFrom</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CheckReceiptIdentifier">CheckReceiptIdentifier</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/CheckReceiptIdentifier</code></p>
+<p>An outside identifier as a file states it: its scheme, its issuer and its value.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>scheme</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuer</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>value</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CheckReceiptActingFor">CheckReceiptActingFor</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/CheckReceiptActingFor</code></p>
+<p>Whom a file's sender acts for, as the file states it.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>identifiers</code></td><td><code>CheckReceiptIdentifier</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CheckReceiptIssuedFrom">CheckReceiptIssuedFrom</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/CheckReceiptIssuedFrom</code></p>
+<p>Where a file says it was issued from: the workspace's name and the software that keeps it.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>system</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CheckReceiptCheckedWith">CheckReceiptCheckedWith</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/CheckReceiptCheckedWith</code></p>
+<p>What a file was checked with: the LITE Schema version and the profiles the reader held, the spec file's fingerprint, the check rules version and the build.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>liteSchema</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>profiles</code></td><td><code>CheckReceiptHeldProfile</code></td><td>yes</td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>spec</code></td><td><code>Fingerprint</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>checkRules</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>build</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CheckReceiptHeldProfile">CheckReceiptHeldProfile</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/CheckReceiptHeldProfile</code></p>
+<p>A profile the reader held, by name and version.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>version</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CheckReceiptResult">CheckReceiptResult</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/CheckReceiptResult</code></p>
+<p>What the checks answered: the outcome, which checks ran, the verdict key, and every answer as the checks gave it. Which parts are there depends on the outcome.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>outcome</code></td><td><code>CheckReceiptOutcome</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ran</code></td><td><code>CheckReceiptCheck</code></td><td>yes</td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>key</code></td><td><code>CheckReceiptKey</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>profile</code></td><td><code>CheckReceiptProfileClaim</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>incoming</code></td><td><code>CheckReceiptIncoming</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>profileProblems</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>notCheckedBecause</code></td><td><code>CheckReceiptNotCheckedBecause</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CheckReceiptKey">CheckReceiptKey</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/CheckReceiptKey</code></p>
+<p>The verdict key: the outcome, the step the core check stopped at where it stopped, and the rule numbers its answers name. A run that did not stop has no stoppedAt.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>outcome</code></td><td><code>CheckReceiptOutcome</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>stoppedAt</code></td><td><code>CheckReceiptStop</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>rules</code></td><td><code>string</code></td><td>yes</td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CheckReceiptIncoming">CheckReceiptIncoming</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/CheckReceiptIncoming</code></p>
+<p>The core check's answer, as it gave it: up to two hundred sentences in its order, and how many more it found.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>problems</code></td><td><code>string</code></td><td>yes</td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>more</code></td><td><code>integer</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="CheckReceiptReference">CheckReceiptReference</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/core/CheckReceiptReference</code></p>
+<p>Names one check receipt from outside it: the project and the reading that find it, what is known of whether it was kept, and the day this was recorded. It holds no part of the receipt, and says nothing of what the check found.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>project</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>id</code></td><td><code>ReadingId</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>CheckReceiptState</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>fingerprint</code></td><td><code>Fingerprint</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reason</code></td><td><code>CheckReceiptNotKeptReason</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>recordedOn</code></td><td><code>date</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2>Value lists</h2>
+<h3 id="PackageStatus">PackageStatus</h3>
+<p><code>draft</code></p>
+<h3 id="OutsideReferenceMatch">OutsideReferenceMatch</h3>
+<p><code>exact</code>, <code>close</code>, <code>related</code></p>
+<h3 id="PackageKind">PackageKind</h3>
+<p><code>message</code>, <code>view</code></p>
+<h3 id="ActorKind">ActorKind</h3>
+<p><code>individual</code>, <code>organisation</code>, <code>machine</code></p>
+<h3 id="EntityRole">EntityRole</h3>
+<p><code>Demand Entity</code>, <code>Supply Entity</code></p>
+<h3 id="LinkKind">LinkKind</h3>
+<p><code>asserted</code>, <code>projected</code>, <code>relation</code>, <code>field</code></p>
+<h3 id="CheckReceiptOutcome">CheckReceiptOutcome</h3>
+<p><code>follows</code>, <code>doesNotFollow</code>, <code>notWellFormed</code>, <code>noProfileClaimed</code>, <code>profileNotHeld</code>, <code>notChecked</code></p>
+<h3 id="CheckReceiptCheck">CheckReceiptCheck</h3>
+<p><code>incoming</code>, <code>profile</code></p>
+<h3 id="CheckReceiptStop">CheckReceiptStop</h3>
+<p><code>reading</code>, <code>version</code>, <code>the package</code>, <code>the records</code>, <code>the rules between records</code></p>
+<h3 id="CheckReceiptNotCheckedBecause">CheckReceiptNotCheckedBecause</h3>
+<p><code>noSchema</code></p>
+<h3 id="CheckReceiptState">CheckReceiptState</h3>
+<p><code>kept</code>, <code>unconfirmed</code>, <code>notKept</code></p>
+<h3 id="CheckReceiptNotKeptReason">CheckReceiptNotKeptReason</h3>
+<p><code>storeOff</code>, <code>notPermitted</code>, <code>refused</code>, <code>rateLimited</code>, <code>notDurable</code>, <code>storeUnavailable</code>, <code>tooLarge</code>, <code>notWritten</code></p>
+<h2>Types</h2>
+<p>A type is a string of one form, which a field may take as its range.</p>
+<h3 id="Guid">Guid</h3>
+<p>An identifier that survives copying, import, merge and exchange.</p>
+<p class="muted">A string, of the form <code>^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</code>.</p>
+<h3 id="RecordCode">RecordCode</h3>
+<p>A record's code inside the workspace that minted it, such as RQ-0001. Unique only inside that workspace, so it is never cited without the workspace.</p>
+<p class="muted">A string, of the form <code>^[A-Z]{2,3}-[0-9]{1,8}$</code>.</p>
+<h3 id="Fingerprint">Fingerprint</h3>
+<p>The sha-256 of exactly the bytes of one file, written as sha256- and 64 lower-case hexadecimal digits. A package never holds its own fingerprint: the receiver records it. A record carries no fingerprint of its own below 1.0.</p>
+<p class="muted">A string, of the form <code>^sha256-[0-9a-f]{64}$</code>.</p>
+<h3 id="RecordKind">RecordKind</h3>
+<p>A record kind, written as its module and its class, such as need:Requirement. The modules and their classes are each in a file of their own beside this one, listed in this version's README, https://w3id.org/bimei/lite-s/0.3.0/README.md.</p>
+<p class="muted">A string, of the form <code>^[a-z][a-z-]*:[A-Z][A-Za-z]+$</code>.</p>
+<h3 id="ExtensionKey">ExtensionKey</h3>
+<p>The name an extension travels under: a profile or module name, a colon, and a key.</p>
+<p class="muted">A string, of the form <code>^[a-z][a-z0-9-]*:[A-Za-z][A-Za-z0-9]*$</code>.</p>
+<h3 id="ReadingId">ReadingId</h3>
+<p>The id of one reading of a received file, minted once by the session that made the reading. A check receipt is kept under it, so it is a token of letters, digits, hyphens and underscores that a store's key can hold.</p>
+<p class="muted">A string, of the form <code>^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$</code>.</p>
+<h3 id="AssetUnitReference">AssetUnitReference</h3>
+<p>An Asset Unit, by its identifier. Every statement field that names only an Asset Unit takes this one type, and one that may name a record or an Asset Unit takes RecordOrAssetUnitReference. A Trace link's Asset Unit end, and the subjectAssetUnit of an Accountable Claim and of a Finding, give the unit's lasting identifier, the one that survives a copy, and only for a unit the package carries; rule CR-33 checks the last two. Any other field of this type still gives the issuing workspace's own unit identifier, and it is not checked for being carried.</p>
+<p class="muted">A string.</p>
+<h3 id="RecordOrAssetUnitReference">RecordOrAssetUnitReference</h3>
+<p>A record by its code, or an Asset Unit by its identifier: a field that may name either, such as what an Asset change is about. Where it names an Asset Unit, it is as an AssetUnitReference is.</p>
+<p class="muted">A string.</p>
+</main></body></html>

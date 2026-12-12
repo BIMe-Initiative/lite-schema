@@ -1,0 +1,4468 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.3.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-campus",
+ "revision": "A",
+ "title": "Conformance package from the campus sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "fenwick-university",
+ "issuedOn": "2026-11-28T12:30:00.000Z",
+ "asOf": "2026-11-28T12:30:00.000Z",
+ "issuedFrom": {
+  "id": "fe1c9f10-0000-4000-8000-000000000001",
+  "name": "campus (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "hartwell-design-partnership"
+  }
+ ],
+ "assetUnits": [
+  {
+   "guid": "9ffb033e-4e50-48c4-8e00-1266d1334c04",
+   "name": "ALD 001 Chemistry Teaching Lab",
+   "partOf": "84d2780b-e867-402c-893f-d608d3b778f4",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-ROOM-001"
+    }
+   ]
+  },
+  {
+   "guid": "6a0bf2d5-3554-49bb-84d8-98be7680d97d",
+   "name": "ALD 002 Biology Teaching Lab",
+   "partOf": "84d2780b-e867-402c-893f-d608d3b778f4",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-ROOM-002"
+    }
+   ]
+  },
+  {
+   "guid": "a06e31ea-db17-464b-8298-99737bfd397a",
+   "name": "ALD 003 Physics Teaching Lab",
+   "partOf": "84d2780b-e867-402c-893f-d608d3b778f4",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-ROOM-003"
+    }
+   ]
+  },
+  {
+   "guid": "ccec3594-8bca-4ef6-8138-0f104f3a7227",
+   "name": "ALD 004 Research Lab",
+   "partOf": "84d2780b-e867-402c-893f-d608d3b778f4",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-ROOM-004"
+    }
+   ]
+  },
+  {
+   "guid": "10fd80a5-3385-4f06-82f2-dcd4695766cd",
+   "name": "ALD 005 Laboratory Preparation Room",
+   "partOf": "84d2780b-e867-402c-893f-d608d3b778f4",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-ROOM-005"
+    }
+   ]
+  },
+  {
+   "guid": "894b0977-6fec-4324-8f6a-940440a4c7a5",
+   "name": "ALD 101 Seminar Room",
+   "partOf": "22380282-eb4a-4cdb-87e2-5a2c8f8a2f59",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-ROOM-101"
+    }
+   ]
+  },
+  {
+   "guid": "a302aeb6-d8dd-4657-843a-664aabd0e90c",
+   "name": "ALD 102 Chemistry Teaching Lab",
+   "partOf": "22380282-eb4a-4cdb-87e2-5a2c8f8a2f59",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-ROOM-102"
+    }
+   ]
+  },
+  {
+   "guid": "59ea8620-6cca-41c1-8bfe-203231c1686d",
+   "name": "ALD 103 Biology Teaching Lab",
+   "partOf": "22380282-eb4a-4cdb-87e2-5a2c8f8a2f59",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-ROOM-103"
+    }
+   ]
+  },
+  {
+   "guid": "2b169b6f-23ec-4086-8d80-bf6536bbadbe",
+   "name": "ALD 104 Equipment Store",
+   "partOf": "22380282-eb4a-4cdb-87e2-5a2c8f8a2f59",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-ROOM-104"
+    }
+   ]
+  },
+  {
+   "guid": "e77dca9e-daf9-46a5-8b9a-a7caafc4febd",
+   "name": "ALD 105 Plant Room",
+   "partOf": "22380282-eb4a-4cdb-87e2-5a2c8f8a2f59",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-ROOM-105"
+    }
+   ]
+  },
+  {
+   "guid": "6b6fbfb9-c5ef-478a-872d-da2144dc3462",
+   "name": "ALD Access Reader 01",
+   "partOf": "894b0977-6fec-4324-8f6a-940440a4c7a5",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-COMPONENT-ACCESS-READER-01"
+    }
+   ]
+  },
+  {
+   "guid": "d3309f0f-7362-4244-8c45-dece9ddd804d",
+   "name": "ALD Control Panel 01",
+   "partOf": "e77dca9e-daf9-46a5-8b9a-a7caafc4febd",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-COMPONENT-CONTROL-PANEL-01"
+    }
+   ]
+  },
+  {
+   "guid": "b205226d-8c0f-484b-817c-17e208277064",
+   "name": "ALD Cooling System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000011",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-SYSTEM-COOLING"
+    }
+   ]
+  },
+  {
+   "guid": "003502d6-8d13-4e97-835d-4da337bca7e4",
+   "name": "ALD Distribution Board 01",
+   "partOf": "e77dca9e-daf9-46a5-8b9a-a7caafc4febd",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-COMPONENT-DISTRIBUTION-BOARD-01"
+    }
+   ]
+  },
+  {
+   "guid": "8ce0c13b-fa3a-4c11-8de2-64f74b2a4bf5",
+   "name": "ALD Electrical System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000011",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-SYSTEM-ELECTRICAL"
+    }
+   ]
+  },
+  {
+   "guid": "e713dc55-e4a6-4dfc-8ab5-41166b84c796",
+   "name": "ALD Energy Meter 01",
+   "partOf": "e77dca9e-daf9-46a5-8b9a-a7caafc4febd",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-COMPONENT-ENERGY-METER-01"
+    }
+   ]
+  },
+  {
+   "guid": "ed40aaca-4c04-4758-821b-6a51cd264fc6",
+   "name": "ALD FCU 01",
+   "partOf": "a06e31ea-db17-464b-8298-99737bfd397a",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-COMPONENT-FCU-01"
+    }
+   ]
+  },
+  {
+   "guid": "fe11ce76-6c0d-4f2f-8942-ed2db00eb02a",
+   "name": "ALD FCU 02",
+   "partOf": "ccec3594-8bca-4ef6-8138-0f104f3a7227",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-COMPONENT-FCU-02"
+    }
+   ]
+  },
+  {
+   "guid": "c7c7adc8-cf1f-470b-8540-99405442355e",
+   "name": "ALD Fire Alarm System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000011",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-SYSTEM-FIRE-ALARM"
+    }
+   ]
+  },
+  {
+   "guid": "5a723cdd-6f30-46b5-8902-c73beec7489c",
+   "name": "ALD Heating System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000011",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-SYSTEM-HEATING"
+    }
+   ]
+  },
+  {
+   "guid": "95973c46-8aab-4c91-807a-93985d5d7bd6",
+   "name": "ALD Isolation Valve 01",
+   "partOf": "10fd80a5-3385-4f06-82f2-dcd4695766cd",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-COMPONENT-ISOLATION-VALVE-01"
+    }
+   ]
+  },
+  {
+   "guid": "7f3e1274-3a71-4005-850b-e4e0783b9706",
+   "name": "ALD Lab Bench 01",
+   "partOf": "6a0bf2d5-3554-49bb-84d8-98be7680d97d",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-COMPONENT-LAB-BENCH-01"
+    }
+   ]
+  },
+  {
+   "guid": "22c5808f-fcfe-4d07-8abb-bbc5da766a28",
+   "name": "ALD Lab Bench 02",
+   "partOf": "a06e31ea-db17-464b-8298-99737bfd397a",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-COMPONENT-LAB-BENCH-02"
+    }
+   ]
+  },
+  {
+   "guid": "fe9ca4a0-8606-4deb-8260-712563554f91",
+   "name": "ALD Laboratory Gas System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000011",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-SYSTEM-LABORATORY-GAS"
+    }
+   ]
+  },
+  {
+   "guid": "d70ffac5-d3a6-4108-8c0e-9eb017dd3dfb",
+   "name": "ALD Laboratory Refrigerator 01",
+   "partOf": "ccec3594-8bca-4ef6-8138-0f104f3a7227",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-COMPONENT-LABORATORY-REFRIGERATOR-01"
+    }
+   ]
+  },
+  {
+   "guid": "84d2780b-e867-402c-893f-d608d3b778f4",
+   "name": "ALD Level 0",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000011",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-LEVEL-0"
+    }
+   ]
+  },
+  {
+   "guid": "22380282-eb4a-4cdb-87e2-5a2c8f8a2f59",
+   "name": "ALD Level 1",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000011",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-LEVEL-1"
+    }
+   ]
+  },
+  {
+   "guid": "b5ac0c48-58f1-49d9-8356-376514665ff0",
+   "name": "ALD Pump 01",
+   "partOf": "e77dca9e-daf9-46a5-8b9a-a7caafc4febd",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-COMPONENT-PUMP-01"
+    },
+    {
+     "scheme": "Invented product number (synthetic)",
+     "issuer": "Invented product register (synthetic)",
+     "value": "SYN-PRODUCT-0001"
+    },
+    {
+     "scheme": "Batch or lot",
+     "issuer": "ThermaFlow Systems",
+     "value": "B-2026-114"
+    }
+   ]
+  },
+  {
+   "guid": "5e230ca9-3a20-4394-8912-5051e53d969a",
+   "name": "ALD Pump 01 Cable Gland",
+   "partOf": "b5ac0c48-58f1-49d9-8356-376514665ff0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-PUMP-PART-CABLE-GLAND"
+    }
+   ]
+  },
+  {
+   "guid": "b82862b2-b44d-4979-83c2-897dd5c694b9",
+   "name": "ALD Pump 01 Cover Plate",
+   "partOf": "b5ac0c48-58f1-49d9-8356-376514665ff0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-PUMP-PART-COVER-PLATE"
+    }
+   ]
+  },
+  {
+   "guid": "cec9a3b0-d5fd-4ea8-8b98-ddb5c302660d",
+   "name": "ALD Pump 01 Identification Plate",
+   "partOf": "b5ac0c48-58f1-49d9-8356-376514665ff0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-PUMP-PART-IDENTIFICATION-PLATE"
+    }
+   ]
+  },
+  {
+   "guid": "0f2bb17c-08dd-476a-84cd-63d42bc89bb3",
+   "name": "ALD Pump 01 Mounting Bolt Set",
+   "partOf": "b5ac0c48-58f1-49d9-8356-376514665ff0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-PUMP-PART-MOUNTING-BOLT-SET"
+    }
+   ]
+  },
+  {
+   "guid": "37f8cc5c-b797-4d38-8a3e-adbcdeb59d0f",
+   "name": "ALD Pump 01 Sealing Gasket",
+   "partOf": "b5ac0c48-58f1-49d9-8356-376514665ff0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-PUMP-PART-SEALING-GASKET"
+    }
+   ]
+  },
+  {
+   "guid": "e2bd7d63-fad9-41ce-80a7-c3f867790775",
+   "name": "ALD Pump 01 Terminal Enclosure",
+   "partOf": "b5ac0c48-58f1-49d9-8356-376514665ff0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-PUMP-PART-TERMINAL-ENCLOSURE"
+    }
+   ]
+  },
+  {
+   "guid": "5f3dc879-7faa-498d-89a2-2da29994e1cd",
+   "name": "ALD Pump 02",
+   "partOf": "e77dca9e-daf9-46a5-8b9a-a7caafc4febd",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-COMPONENT-PUMP-02"
+    },
+    {
+     "scheme": "Invented product number (synthetic)",
+     "issuer": "Invented product register (synthetic)",
+     "value": "SYN-PRODUCT-0001"
+    },
+    {
+     "scheme": "Batch or lot",
+     "issuer": "ThermaFlow Systems",
+     "value": "B-2026-114"
+    }
+   ]
+  },
+  {
+   "guid": "0c59fe58-10b8-4ec9-8df6-105d689da77e",
+   "name": "ALD Pump Control System",
+   "partOf": "b5ac0c48-58f1-49d9-8356-376514665ff0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-PUMP-CONTROL-SYSTEM"
+    }
+   ]
+  },
+  {
+   "guid": "25f79ee0-d8dc-4a89-8086-09f8abd2d101",
+   "name": "ALD Smoke Detector 01",
+   "partOf": "59ea8620-6cca-41c1-8bfe-203231c1686d",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-COMPONENT-SMOKE-DETECTOR-01"
+    }
+   ]
+  },
+  {
+   "guid": "177d2e55-6ec0-4011-851d-31953312f11a",
+   "name": "ALD Task Chair 01",
+   "partOf": "10fd80a5-3385-4f06-82f2-dcd4695766cd",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ALD-COMPONENT-TASK-CHAIR-01"
+    }
+   ]
+  },
+  {
+   "guid": "d4802cf7-4047-4843-8517-43c155889a59",
+   "name": "Aldrin Commissioning Package",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-CLUSTER-ALDRIN-COMMISSIONING-PACKAGE"
+    }
+   ]
+  },
+  {
+   "guid": "fe1c9f10-0000-4000-8000-000000000012",
+   "name": "Aldrin Laboratory Ventilation System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000011"
+  },
+  {
+   "guid": "023ba974-2312-4619-8c7f-995937361eb9",
+   "name": "Aldrin Pump Skid",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-CLUSTER-ALDRIN-PUMP-SKID"
+    }
+   ]
+  },
+  {
+   "guid": "fe1c9f10-0000-4000-8000-000000000011",
+   "name": "Aldrin Science Building",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013",
+   "identifiers": [
+    {
+     "scheme": "Invented property number (synthetic)",
+     "issuer": "Invented property register (synthetic)",
+     "value": "SYN-PROPERTY-0001"
+    },
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University estate register",
+     "value": "FU-EST-0007"
+    },
+    {
+     "scheme": "CMMS",
+     "issuer": "campus maintenance system",
+     "value": "ALD-B07"
+    }
+   ]
+  },
+  {
+   "guid": "e61892d8-b577-44a7-89cd-ffed5b06d8e1",
+   "name": "Bridge Lighting",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000020",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-FACILITY-SYSTEM-BRIDGE-LIGHTING"
+    }
+   ]
+  },
+  {
+   "guid": "6ba7697c-925b-46c0-8645-777fe0861046",
+   "name": "Campus Bench 01",
+   "partOf": "1d62721f-756b-428a-8644-c83b1987232a",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-PUBLIC-REALM-CAMPUS-BENCH-01"
+    }
+   ]
+  },
+  {
+   "guid": "b7640a59-b42a-4ff8-8a08-87c8fdfaed50",
+   "name": "Campus Bench 02",
+   "partOf": "e51c9bd7-51d2-4606-8639-e4d928b219da",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-PUBLIC-REALM-CAMPUS-BENCH-02"
+    }
+   ]
+  },
+  {
+   "guid": "6cb08158-a553-4683-8c05-5957bfc9c5f7",
+   "name": "Campus Bench 03",
+   "partOf": "8d6bd248-271c-4a43-83bf-965dfde22dbb",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-PUBLIC-REALM-CAMPUS-BENCH-03"
+    }
+   ]
+  },
+  {
+   "guid": "3641b100-a968-43dd-8369-5260b774c152",
+   "name": "Campus Bench 04",
+   "partOf": "1d62721f-756b-428a-8644-c83b1987232a",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-PUBLIC-REALM-CAMPUS-BENCH-04"
+    }
+   ]
+  },
+  {
+   "guid": "cebb554a-9794-4f01-86c8-ed1b7ad9ed31",
+   "name": "Campus Bench 05",
+   "partOf": "e51c9bd7-51d2-4606-8639-e4d928b219da",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-PUBLIC-REALM-CAMPUS-BENCH-05"
+    }
+   ]
+  },
+  {
+   "guid": "60aff902-2012-4a11-8838-44939ff678f3",
+   "name": "Campus Bench 06",
+   "partOf": "8d6bd248-271c-4a43-83bf-965dfde22dbb",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-PUBLIC-REALM-CAMPUS-BENCH-06"
+    }
+   ]
+  },
+  {
+   "guid": "7eecc25f-f122-482a-88bb-30123a59e459",
+   "name": "Campus Communications Network",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SITE-SYSTEM-CAMPUS-COMMUNICATIONS-NETWORK"
+    }
+   ]
+  },
+  {
+   "guid": "fe1c9f10-0000-4000-8000-000000000019",
+   "name": "Campus Energy Centre",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013"
+  },
+  {
+   "guid": "82b3349a-2e2c-44d5-888c-5b64c3efdcc0",
+   "name": "Campus Mobility Network",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SITE-SYSTEM-CAMPUS-MOBILITY-NETWORK"
+    }
+   ]
+  },
+  {
+   "guid": "f950f1d1-68b7-4a47-8e37-56a363c19cb6",
+   "name": "Campus Stormwater Network",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SITE-SYSTEM-CAMPUS-STORMWATER-NETWORK"
+    }
+   ]
+  },
+  {
+   "guid": "9a76ee9b-4145-495c-8a71-e47559b4e86d",
+   "name": "Campus Thermal Energy Network",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SITE-SYSTEM-CAMPUS-THERMAL-ENERGY-NETWORK"
+    }
+   ]
+  },
+  {
+   "guid": "f9ad18d6-aae8-4eb0-8ecf-f5c235721ea5",
+   "name": "Campus Water Supply Network",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SITE-SYSTEM-CAMPUS-WATER-SUPPLY-NETWORK"
+    }
+   ]
+  },
+  {
+   "guid": "01f0402f-619a-4b1a-88ce-5c221e079a8b",
+   "name": "Car Park Charging",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000021",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-FACILITY-SYSTEM-CAR-PARK-CHARGING"
+    }
+   ]
+  },
+  {
+   "guid": "8d6bd248-271c-4a43-83bf-965dfde22dbb",
+   "name": "Central Pedestrian Court",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-CENTRAL-PEDESTRIAN-COURT"
+    }
+   ]
+  },
+  {
+   "guid": "3fc8151b-e453-4ff3-8e02-62872a381304",
+   "name": "COM 001 Student Lounge",
+   "partOf": "c1d8e94c-d555-44ff-8435-71c5d0f83bc8",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-ROOM-001"
+    }
+   ]
+  },
+  {
+   "guid": "f0187eb0-09d9-42e6-8dff-26d163d8d475",
+   "name": "COM 002 Dining Room",
+   "partOf": "c1d8e94c-d555-44ff-8435-71c5d0f83bc8",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-ROOM-002"
+    }
+   ]
+  },
+  {
+   "guid": "533f0c7e-ce9e-4148-8bd8-25b7967cc441",
+   "name": "COM 003 Meeting Room",
+   "partOf": "c1d8e94c-d555-44ff-8435-71c5d0f83bc8",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-ROOM-003"
+    }
+   ]
+  },
+  {
+   "guid": "3dd52850-6a2f-4b09-800a-df2ff20554e5",
+   "name": "COM 101 Student Lounge",
+   "partOf": "76c9dbc9-54f7-4af0-80e8-d5756ae48927",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-ROOM-101"
+    }
+   ]
+  },
+  {
+   "guid": "ee1fb3aa-93aa-4694-80db-42e98f8f0ddd",
+   "name": "COM 102 Equipment Store",
+   "partOf": "76c9dbc9-54f7-4af0-80e8-d5756ae48927",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-ROOM-102"
+    }
+   ]
+  },
+  {
+   "guid": "74fb1196-cfec-48ca-84f1-c8a10827ddb2",
+   "name": "COM 103 Plant Room",
+   "partOf": "76c9dbc9-54f7-4af0-80e8-d5756ae48927",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-ROOM-103"
+    }
+   ]
+  },
+  {
+   "guid": "62cf5a39-dec8-4c61-8ef4-6860a1688962",
+   "name": "COM Access Reader 01",
+   "partOf": "f0187eb0-09d9-42e6-8dff-26d163d8d475",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-COMPONENT-ACCESS-READER-01"
+    }
+   ]
+  },
+  {
+   "guid": "cc04c8c6-db68-4488-81e0-7d9c1558b7f8",
+   "name": "COM Control Panel 01",
+   "partOf": "74fb1196-cfec-48ca-84f1-c8a10827ddb2",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-COMPONENT-CONTROL-PANEL-01"
+    }
+   ]
+  },
+  {
+   "guid": "ba79bbfb-7469-4ec9-8ec9-eb98f6848e63",
+   "name": "COM Cooling System",
+   "partOf": "c072960f-c6ea-4201-872a-e4884cebbcb0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-SYSTEM-COOLING"
+    }
+   ]
+  },
+  {
+   "guid": "145ccfca-0b03-4dd8-81d9-208665d121b9",
+   "name": "COM Distribution Board 01",
+   "partOf": "74fb1196-cfec-48ca-84f1-c8a10827ddb2",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-COMPONENT-DISTRIBUTION-BOARD-01"
+    }
+   ]
+  },
+  {
+   "guid": "77cf6094-6543-4c71-80e7-40cf3a423bba",
+   "name": "COM Electrical System",
+   "partOf": "c072960f-c6ea-4201-872a-e4884cebbcb0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-SYSTEM-ELECTRICAL"
+    }
+   ]
+  },
+  {
+   "guid": "8ff64c30-b1f2-44f3-8a7f-94b5ce93d61c",
+   "name": "COM Energy Meter 01",
+   "partOf": "74fb1196-cfec-48ca-84f1-c8a10827ddb2",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-COMPONENT-ENERGY-METER-01"
+    }
+   ]
+  },
+  {
+   "guid": "dc7c7976-37e7-4b02-8788-04a46ca647db",
+   "name": "COM FCU 01",
+   "partOf": "533f0c7e-ce9e-4148-8bd8-25b7967cc441",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-COMPONENT-FCU-01"
+    }
+   ]
+  },
+  {
+   "guid": "b331f564-a483-4e4f-80ed-db4f91b53902",
+   "name": "COM FCU 02",
+   "partOf": "3dd52850-6a2f-4b09-800a-df2ff20554e5",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-COMPONENT-FCU-02"
+    }
+   ]
+  },
+  {
+   "guid": "025379cd-dafa-4ffb-8dba-4b858a895b70",
+   "name": "COM Fire Alarm System",
+   "partOf": "c072960f-c6ea-4201-872a-e4884cebbcb0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-SYSTEM-FIRE-ALARM"
+    }
+   ]
+  },
+  {
+   "guid": "5f979067-d4e6-4d69-8456-d12f8f4e4b84",
+   "name": "COM Heating System",
+   "partOf": "c072960f-c6ea-4201-872a-e4884cebbcb0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-SYSTEM-HEATING"
+    }
+   ]
+  },
+  {
+   "guid": "53bec68f-7f2e-4b23-8d0d-21eae516c3cb",
+   "name": "COM Isolation Valve 01",
+   "partOf": "3fc8151b-e453-4ff3-8e02-62872a381304",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-COMPONENT-ISOLATION-VALVE-01"
+    }
+   ]
+  },
+  {
+   "guid": "c1d8e94c-d555-44ff-8435-71c5d0f83bc8",
+   "name": "COM Level 0",
+   "partOf": "c072960f-c6ea-4201-872a-e4884cebbcb0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-LEVEL-0"
+    }
+   ]
+  },
+  {
+   "guid": "76c9dbc9-54f7-4af0-80e8-d5756ae48927",
+   "name": "COM Level 1",
+   "partOf": "c072960f-c6ea-4201-872a-e4884cebbcb0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-LEVEL-1"
+    }
+   ]
+  },
+  {
+   "guid": "e80e0fe7-ddd8-42ac-8724-255620342efc",
+   "name": "COM Pump 01",
+   "partOf": "74fb1196-cfec-48ca-84f1-c8a10827ddb2",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-COMPONENT-PUMP-01"
+    }
+   ]
+  },
+  {
+   "guid": "8e072d52-e25f-4b6c-82e3-4808b4c94ddf",
+   "name": "COM Pump 01 Cable Gland",
+   "partOf": "e80e0fe7-ddd8-42ac-8724-255620342efc",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-PUMP-PART-CABLE-GLAND"
+    }
+   ]
+  },
+  {
+   "guid": "9ab37d7e-6f5c-4bda-87bc-57c09e22caf3",
+   "name": "COM Pump 01 Cover Plate",
+   "partOf": "e80e0fe7-ddd8-42ac-8724-255620342efc",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-PUMP-PART-COVER-PLATE"
+    }
+   ]
+  },
+  {
+   "guid": "fbbe597e-b92d-4700-889b-b759b2775916",
+   "name": "COM Pump 01 Identification Plate",
+   "partOf": "e80e0fe7-ddd8-42ac-8724-255620342efc",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-PUMP-PART-IDENTIFICATION-PLATE"
+    }
+   ]
+  },
+  {
+   "guid": "4311e34e-f454-41f5-8831-03c88fe5b0dc",
+   "name": "COM Pump 01 Mounting Bolt Set",
+   "partOf": "e80e0fe7-ddd8-42ac-8724-255620342efc",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-PUMP-PART-MOUNTING-BOLT-SET"
+    }
+   ]
+  },
+  {
+   "guid": "d7819d4d-4077-412d-838a-814c8b4a4ab0",
+   "name": "COM Pump 01 Sealing Gasket",
+   "partOf": "e80e0fe7-ddd8-42ac-8724-255620342efc",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-PUMP-PART-SEALING-GASKET"
+    }
+   ]
+  },
+  {
+   "guid": "6688111d-b3d5-447e-8996-726a40affc20",
+   "name": "COM Pump 01 Terminal Enclosure",
+   "partOf": "e80e0fe7-ddd8-42ac-8724-255620342efc",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-PUMP-PART-TERMINAL-ENCLOSURE"
+    }
+   ]
+  },
+  {
+   "guid": "f388fec2-5828-4c69-86c8-1a7df8258dd9",
+   "name": "COM Pump 02",
+   "partOf": "74fb1196-cfec-48ca-84f1-c8a10827ddb2",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-COMPONENT-PUMP-02"
+    }
+   ]
+  },
+  {
+   "guid": "d38d4ea8-8165-4513-8ff7-759155ffd9dc",
+   "name": "COM Pump Control System",
+   "partOf": "e80e0fe7-ddd8-42ac-8724-255620342efc",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-PUMP-CONTROL-SYSTEM"
+    }
+   ]
+  },
+  {
+   "guid": "ca6768ec-877c-42ab-8aa6-31a9f70691c1",
+   "name": "COM Smoke Detector 01",
+   "partOf": "3dd52850-6a2f-4b09-800a-df2ff20554e5",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-COMPONENT-SMOKE-DETECTOR-01"
+    }
+   ]
+  },
+  {
+   "guid": "eb90e261-c370-48c0-844f-1111d33b2843",
+   "name": "COM Storage Cabinet 01",
+   "partOf": "3dd52850-6a2f-4b09-800a-df2ff20554e5",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-COMPONENT-STORAGE-CABINET-01"
+    }
+   ]
+  },
+  {
+   "guid": "ce957be3-7fba-4278-8353-ed7345d88e14",
+   "name": "COM Task Chair 01",
+   "partOf": "3fc8151b-e453-4ff3-8e02-62872a381304",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-COMPONENT-TASK-CHAIR-01"
+    }
+   ]
+  },
+  {
+   "guid": "a99f5a29-11e6-4070-8e6e-fe17f4177a84",
+   "name": "COM Work Table 01",
+   "partOf": "f0187eb0-09d9-42e6-8dff-26d163d8d475",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-COMPONENT-WORK-TABLE-01"
+    }
+   ]
+  },
+  {
+   "guid": "91f113aa-0477-4400-8f04-d96b4b6e43b8",
+   "name": "COM Work Table 02",
+   "partOf": "533f0c7e-ce9e-4148-8bd8-25b7967cc441",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-COM-COMPONENT-WORK-TABLE-02"
+    }
+   ]
+  },
+  {
+   "guid": "1905c6c2-2a24-4032-8451-9dd260a4d15e",
+   "name": "Commons Heating Skid",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-CLUSTER-COMMONS-HEATING-SKID"
+    }
+   ]
+  },
+  {
+   "guid": "8282ad6c-2864-46be-8db3-de0f10efd343",
+   "name": "Court Lighting",
+   "partOf": "8d6bd248-271c-4a43-83bf-965dfde22dbb",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-FACILITY-SYSTEM-COURT-LIGHTING"
+    }
+   ]
+  },
+  {
+   "guid": "8bd06d60-9c9e-4c1a-82d9-fa729b808417",
+   "name": "ENE 001 Plant Room",
+   "partOf": "9c7f01b8-3c50-4d9a-8235-8a97711e08e7",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-ROOM-001"
+    }
+   ]
+  },
+  {
+   "guid": "31e37fb3-f1c7-4ccf-8aff-bc1031f3e752",
+   "name": "ENE 002 Plant Room",
+   "partOf": "9c7f01b8-3c50-4d9a-8235-8a97711e08e7",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-ROOM-002"
+    }
+   ]
+  },
+  {
+   "guid": "706882c4-170c-4d60-870f-5a424820118a",
+   "name": "ENE 101 Equipment Store",
+   "partOf": "03353830-e81d-4b22-8546-1cf68b87e7cf",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-ROOM-101"
+    }
+   ]
+  },
+  {
+   "guid": "de97ae3a-0486-4a0c-8642-91952a9b5da8",
+   "name": "ENE 102 Plant Room",
+   "partOf": "03353830-e81d-4b22-8546-1cf68b87e7cf",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-ROOM-102"
+    }
+   ]
+  },
+  {
+   "guid": "00eb9373-128b-4eba-8be0-e3aa5e28f4be",
+   "name": "ENE Access Reader 01",
+   "partOf": "31e37fb3-f1c7-4ccf-8aff-bc1031f3e752",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-COMPONENT-ACCESS-READER-01"
+    }
+   ]
+  },
+  {
+   "guid": "dc31035e-2eec-45dd-879a-aa4108e09bee",
+   "name": "ENE Control Panel 01",
+   "partOf": "de97ae3a-0486-4a0c-8642-91952a9b5da8",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-COMPONENT-CONTROL-PANEL-01"
+    }
+   ]
+  },
+  {
+   "guid": "25134b6d-e856-41a6-8232-d73caac0a9fb",
+   "name": "ENE Cooling System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000019",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-SYSTEM-COOLING"
+    }
+   ]
+  },
+  {
+   "guid": "67eca856-7e58-47bc-89ba-010749dac049",
+   "name": "ENE Distribution Board 01",
+   "partOf": "de97ae3a-0486-4a0c-8642-91952a9b5da8",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-COMPONENT-DISTRIBUTION-BOARD-01"
+    }
+   ]
+  },
+  {
+   "guid": "4bcd03c3-41d9-4f09-826d-920134ab24aa",
+   "name": "ENE Electrical System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000019",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-SYSTEM-ELECTRICAL"
+    }
+   ]
+  },
+  {
+   "guid": "5f0c9f91-375c-48ce-8cad-ec877e929cca",
+   "name": "ENE Energy Meter 01",
+   "partOf": "de97ae3a-0486-4a0c-8642-91952a9b5da8",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-COMPONENT-ENERGY-METER-01"
+    }
+   ]
+  },
+  {
+   "guid": "8b909c62-665b-478e-84d2-dcf7105604c4",
+   "name": "ENE FCU 01",
+   "partOf": "8bd06d60-9c9e-4c1a-82d9-fa729b808417",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-COMPONENT-FCU-01"
+    }
+   ]
+  },
+  {
+   "guid": "c848212d-7678-481b-87c7-ca52b89e4dc8",
+   "name": "ENE FCU 02",
+   "partOf": "31e37fb3-f1c7-4ccf-8aff-bc1031f3e752",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-COMPONENT-FCU-02"
+    }
+   ]
+  },
+  {
+   "guid": "83117573-4039-4c7b-8ec2-48457b6540b3",
+   "name": "ENE Fire Alarm System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000019",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-SYSTEM-FIRE-ALARM"
+    }
+   ]
+  },
+  {
+   "guid": "9c7e931b-28b1-45bb-89ae-3cdc323fd5f4",
+   "name": "ENE Heating System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000019",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-SYSTEM-HEATING"
+    }
+   ]
+  },
+  {
+   "guid": "556627db-0b2b-42fb-887c-7ec466fd0084",
+   "name": "ENE Isolation Valve 01",
+   "partOf": "8bd06d60-9c9e-4c1a-82d9-fa729b808417",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-COMPONENT-ISOLATION-VALVE-01"
+    }
+   ]
+  },
+  {
+   "guid": "9c7f01b8-3c50-4d9a-8235-8a97711e08e7",
+   "name": "ENE Level 0",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000019",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-LEVEL-0"
+    }
+   ]
+  },
+  {
+   "guid": "03353830-e81d-4b22-8546-1cf68b87e7cf",
+   "name": "ENE Level 1",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000019",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-LEVEL-1"
+    }
+   ]
+  },
+  {
+   "guid": "c73290a6-8e1d-443d-8b9f-8d49f5ca1692",
+   "name": "ENE Pump 01",
+   "partOf": "de97ae3a-0486-4a0c-8642-91952a9b5da8",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-COMPONENT-PUMP-01"
+    }
+   ]
+  },
+  {
+   "guid": "15b9af76-20ab-45a1-8fc9-8c5bca22dafb",
+   "name": "ENE Pump 02",
+   "partOf": "de97ae3a-0486-4a0c-8642-91952a9b5da8",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-COMPONENT-PUMP-02"
+    }
+   ]
+  },
+  {
+   "guid": "12c123e1-5749-4700-85de-bd08a59d0d0e",
+   "name": "ENE Smoke Detector 01",
+   "partOf": "31e37fb3-f1c7-4ccf-8aff-bc1031f3e752",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-COMPONENT-SMOKE-DETECTOR-01"
+    }
+   ]
+  },
+  {
+   "guid": "8f716918-441f-4080-8b79-63754cfe6d1e",
+   "name": "ENE Storage Cabinet 01",
+   "partOf": "31e37fb3-f1c7-4ccf-8aff-bc1031f3e752",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-COMPONENT-STORAGE-CABINET-01"
+    }
+   ]
+  },
+  {
+   "guid": "c7949357-6ce4-42cf-8dd5-d69b832fd396",
+   "name": "ENE Task Chair 01",
+   "partOf": "8bd06d60-9c9e-4c1a-82d9-fa729b808417",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-COMPONENT-TASK-CHAIR-01"
+    }
+   ]
+  },
+  {
+   "guid": "e39d4a77-c766-468c-896d-f9f778b5127e",
+   "name": "ENE Work Table 01",
+   "partOf": "31e37fb3-f1c7-4ccf-8aff-bc1031f3e752",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-COMPONENT-WORK-TABLE-01"
+    }
+   ]
+  },
+  {
+   "guid": "211dd6ee-9ed5-42b8-81fc-e962000a9627",
+   "name": "ENE Work Table 02",
+   "partOf": "8bd06d60-9c9e-4c1a-82d9-fa729b808417",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ENE-COMPONENT-WORK-TABLE-02"
+    }
+   ]
+  },
+  {
+   "guid": "f305e08d-8452-4ba5-87e1-8db0e595d155",
+   "name": "EST 001 Office",
+   "partOf": "18b4d0cf-800d-428c-8f0f-6c6aa06c6ee1",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-ROOM-001"
+    }
+   ]
+  },
+  {
+   "guid": "da7ac965-0caa-48ae-82b1-a80061cf7243",
+   "name": "EST 002 Office",
+   "partOf": "18b4d0cf-800d-428c-8f0f-6c6aa06c6ee1",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-ROOM-002"
+    }
+   ]
+  },
+  {
+   "guid": "20a38099-3672-46c7-876a-3f449018d1a2",
+   "name": "EST 101 Equipment Store",
+   "partOf": "9b4daabb-d97a-44d0-8647-6a107fa7e947",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-ROOM-101"
+    }
+   ]
+  },
+  {
+   "guid": "5c55df7c-7cb9-4dc1-8378-12f564f777bf",
+   "name": "EST 102 Plant Room",
+   "partOf": "9b4daabb-d97a-44d0-8647-6a107fa7e947",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-ROOM-102"
+    }
+   ]
+  },
+  {
+   "guid": "4137f178-a98d-4423-8043-572f8d911b24",
+   "name": "EST Access Reader 01",
+   "partOf": "da7ac965-0caa-48ae-82b1-a80061cf7243",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-COMPONENT-ACCESS-READER-01"
+    }
+   ]
+  },
+  {
+   "guid": "f4a85a0b-bd17-425a-879f-f9ebce979e9e",
+   "name": "EST Control Panel 01",
+   "partOf": "5c55df7c-7cb9-4dc1-8378-12f564f777bf",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-COMPONENT-CONTROL-PANEL-01"
+    }
+   ]
+  },
+  {
+   "guid": "a4cb4095-1931-463d-84f8-d197c2c76477",
+   "name": "EST Cooling System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000018",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-SYSTEM-COOLING"
+    }
+   ]
+  },
+  {
+   "guid": "dd56f0ed-b290-458c-86ba-651e4d9446f3",
+   "name": "EST Distribution Board 01",
+   "partOf": "5c55df7c-7cb9-4dc1-8378-12f564f777bf",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-COMPONENT-DISTRIBUTION-BOARD-01"
+    }
+   ]
+  },
+  {
+   "guid": "27ca66be-d193-4576-8c6d-857746dca4cd",
+   "name": "EST Electrical System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000018",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-SYSTEM-ELECTRICAL"
+    }
+   ]
+  },
+  {
+   "guid": "58533493-9164-4354-883a-9b7bfe5ffc3c",
+   "name": "EST Energy Meter 01",
+   "partOf": "5c55df7c-7cb9-4dc1-8378-12f564f777bf",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-COMPONENT-ENERGY-METER-01"
+    }
+   ]
+  },
+  {
+   "guid": "82e2f82b-48fe-4708-8121-369ce8f1e946",
+   "name": "EST FCU 01",
+   "partOf": "f305e08d-8452-4ba5-87e1-8db0e595d155",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-COMPONENT-FCU-01"
+    }
+   ]
+  },
+  {
+   "guid": "73077db2-5ed1-4717-8d89-f39a47a2ba1d",
+   "name": "EST FCU 02",
+   "partOf": "da7ac965-0caa-48ae-82b1-a80061cf7243",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-COMPONENT-FCU-02"
+    }
+   ]
+  },
+  {
+   "guid": "fb5f1ecd-caf6-4148-833a-3cb89f696d48",
+   "name": "EST Fire Alarm System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000018",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-SYSTEM-FIRE-ALARM"
+    }
+   ]
+  },
+  {
+   "guid": "45dd32b5-9fe8-46a0-84ad-7ab1bc60efb2",
+   "name": "EST Heating System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000018",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-SYSTEM-HEATING"
+    }
+   ]
+  },
+  {
+   "guid": "911e9c65-8fbf-4217-8071-bf532a40072d",
+   "name": "EST Isolation Valve 01",
+   "partOf": "f305e08d-8452-4ba5-87e1-8db0e595d155",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-COMPONENT-ISOLATION-VALVE-01"
+    }
+   ]
+  },
+  {
+   "guid": "18b4d0cf-800d-428c-8f0f-6c6aa06c6ee1",
+   "name": "EST Level 0",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000018",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-LEVEL-0"
+    }
+   ]
+  },
+  {
+   "guid": "9b4daabb-d97a-44d0-8647-6a107fa7e947",
+   "name": "EST Level 1",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000018",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-LEVEL-1"
+    }
+   ]
+  },
+  {
+   "guid": "43ec7457-1b62-422b-8efc-7046b4fd95ef",
+   "name": "EST Pump 01",
+   "partOf": "5c55df7c-7cb9-4dc1-8378-12f564f777bf",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-COMPONENT-PUMP-01"
+    }
+   ]
+  },
+  {
+   "guid": "44d35937-3910-42eb-8211-dbedb164d795",
+   "name": "EST Pump 02",
+   "partOf": "5c55df7c-7cb9-4dc1-8378-12f564f777bf",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-COMPONENT-PUMP-02"
+    }
+   ]
+  },
+  {
+   "guid": "fb8efa0e-1757-46e6-8d00-2224c866f5dd",
+   "name": "EST Smoke Detector 01",
+   "partOf": "da7ac965-0caa-48ae-82b1-a80061cf7243",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-COMPONENT-SMOKE-DETECTOR-01"
+    }
+   ]
+  },
+  {
+   "guid": "51422958-fbb9-4db4-8f14-d0998de2252b",
+   "name": "EST Storage Cabinet 01",
+   "partOf": "da7ac965-0caa-48ae-82b1-a80061cf7243",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-COMPONENT-STORAGE-CABINET-01"
+    }
+   ]
+  },
+  {
+   "guid": "97bfae02-e917-4496-891d-6fb77540fc8f",
+   "name": "EST Task Chair 01",
+   "partOf": "f305e08d-8452-4ba5-87e1-8db0e595d155",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-COMPONENT-TASK-CHAIR-01"
+    }
+   ]
+  },
+  {
+   "guid": "59692a59-ae8a-4a47-8ad1-abe7933968fe",
+   "name": "EST Work Table 01",
+   "partOf": "da7ac965-0caa-48ae-82b1-a80061cf7243",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-COMPONENT-WORK-TABLE-01"
+    }
+   ]
+  },
+  {
+   "guid": "2af5fc78-d2d8-4dcf-8366-4042f31d6d63",
+   "name": "EST Work Table 02",
+   "partOf": "f305e08d-8452-4ba5-87e1-8db0e595d155",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-EST-COMPONENT-WORK-TABLE-02"
+    }
+   ]
+  },
+  {
+   "guid": "a88eff2f-fe33-4ed8-8cba-f5adfe6648f3",
+   "name": "Estate Decarbonisation Portfolio",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-CLUSTER-ESTATE-DECARBONISATION-PORTFOLIO"
+    }
+   ]
+  },
+  {
+   "guid": "fe1c9f10-0000-4000-8000-000000000018",
+   "name": "Estates Office",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013"
+  },
+  {
+   "guid": "e51c9bd7-51d2-4606-8639-e4d928b219da",
+   "name": "Estates Service Yard",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ESTATES-SERVICE-YARD"
+    }
+   ]
+  },
+  {
+   "guid": "e7009f35-e86e-44ed-86d6-baf84d243e2b",
+   "name": "External Light 07",
+   "partOf": "e51c9bd7-51d2-4606-8639-e4d928b219da",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-PUBLIC-REALM-EXTERNAL-LIGHT-07"
+    }
+   ]
+  },
+  {
+   "guid": "8d3a8b04-cc9f-4fed-8f93-bb3a02d152a2",
+   "name": "External Light 08",
+   "partOf": "8d6bd248-271c-4a43-83bf-965dfde22dbb",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-PUBLIC-REALM-EXTERNAL-LIGHT-08"
+    }
+   ]
+  },
+  {
+   "guid": "acfd35d1-1fd8-4ed1-8a79-859db2cab381",
+   "name": "External Light 09",
+   "partOf": "e51c9bd7-51d2-4606-8639-e4d928b219da",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-PUBLIC-REALM-EXTERNAL-LIGHT-09"
+    }
+   ]
+  },
+  {
+   "guid": "fc4d97a5-f3bb-4be6-80ab-54c45a8a4b45",
+   "name": "External Light 10",
+   "partOf": "8d6bd248-271c-4a43-83bf-965dfde22dbb",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-PUBLIC-REALM-EXTERNAL-LIGHT-10"
+    }
+   ]
+  },
+  {
+   "guid": "fe1c9f10-0000-4000-8000-000000000017",
+   "name": "Fenwick Sports Centre",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013",
+   "identifiers": [
+    {
+     "scheme": "CMMS",
+     "issuer": "campus maintenance system",
+     "value": "SPT-B04"
+    }
+   ]
+  },
+  {
+   "guid": "fe1c9f10-0000-4000-8000-000000000013",
+   "name": "Fenwick University Campus"
+  },
+  {
+   "guid": "7b312e26-c1e1-4fb6-8eac-c6ed818898b7",
+   "name": "Hadley Building",
+   "identifiers": [
+    {
+     "scheme": "Invented property number (synthetic)",
+     "issuer": "Invented property register (synthetic)",
+     "value": "SYN-PROPERTY-0002"
+    },
+    {
+     "scheme": "CMMS",
+     "issuer": "campus maintenance system",
+     "value": "HAD-B12"
+    },
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University estate register",
+     "value": "FU-EST-0012"
+    }
+   ]
+  },
+  {
+   "guid": "a1848084-3f5d-41ff-85c7-5bdc613b29c8",
+   "name": "HAL 001 Seminar Room",
+   "partOf": "a4e8cb95-fb3e-4876-88d5-858fc215ba90",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-ROOM-001"
+    }
+   ]
+  },
+  {
+   "guid": "65b7b461-f8ee-4831-86eb-44d14941802a",
+   "name": "HAL 002 Lecture Theatre",
+   "partOf": "a4e8cb95-fb3e-4876-88d5-858fc215ba90",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-ROOM-002"
+    }
+   ]
+  },
+  {
+   "guid": "30974502-becc-45cd-85a7-abb81c3178f7",
+   "name": "HAL 003 Teaching Studio",
+   "partOf": "a4e8cb95-fb3e-4876-88d5-858fc215ba90",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-ROOM-003"
+    }
+   ]
+  },
+  {
+   "guid": "5ab94a25-fd4b-4c44-848f-d19143bacca7",
+   "name": "HAL 004 Seminar Room",
+   "partOf": "a4e8cb95-fb3e-4876-88d5-858fc215ba90",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-ROOM-004"
+    }
+   ]
+  },
+  {
+   "guid": "9808b355-f4f4-459d-832f-9ecf32d2a87b",
+   "name": "HAL 101 Lecture Theatre",
+   "partOf": "d23e5363-9ee7-4126-8842-244967ff19d3",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-ROOM-101"
+    }
+   ]
+  },
+  {
+   "guid": "69cc47e8-c63f-497c-8ea0-40442f2da003",
+   "name": "HAL 102 Teaching Studio",
+   "partOf": "d23e5363-9ee7-4126-8842-244967ff19d3",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-ROOM-102"
+    }
+   ]
+  },
+  {
+   "guid": "596cfeb0-87c9-4e25-8906-5d541e35e706",
+   "name": "HAL 103 Equipment Store",
+   "partOf": "d23e5363-9ee7-4126-8842-244967ff19d3",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-ROOM-103"
+    }
+   ]
+  },
+  {
+   "guid": "b7a21019-1c0c-4dc5-818e-5bcbeba84747",
+   "name": "HAL 104 Plant Room",
+   "partOf": "d23e5363-9ee7-4126-8842-244967ff19d3",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-ROOM-104"
+    }
+   ]
+  },
+  {
+   "guid": "206727c2-9261-409b-8d22-513a29244fea",
+   "name": "HAL Access Reader 01",
+   "partOf": "65b7b461-f8ee-4831-86eb-44d14941802a",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-COMPONENT-ACCESS-READER-01"
+    }
+   ]
+  },
+  {
+   "guid": "b3f888b2-4b22-43c0-8d5c-d0b2c486f7e3",
+   "name": "HAL Control Panel 01",
+   "partOf": "b7a21019-1c0c-4dc5-818e-5bcbeba84747",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-COMPONENT-CONTROL-PANEL-01"
+    }
+   ]
+  },
+  {
+   "guid": "779603ad-fef5-4f26-8d9d-534148da8de4",
+   "name": "HAL Cooling System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000014",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-SYSTEM-COOLING"
+    }
+   ]
+  },
+  {
+   "guid": "a386b4d4-c3f5-449e-873f-fa9903b26b5e",
+   "name": "HAL Distribution Board 01",
+   "partOf": "b7a21019-1c0c-4dc5-818e-5bcbeba84747",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-COMPONENT-DISTRIBUTION-BOARD-01"
+    }
+   ]
+  },
+  {
+   "guid": "2da26f4f-db5a-4545-88f5-62055e24ff6d",
+   "name": "HAL Electrical System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000014",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-SYSTEM-ELECTRICAL"
+    }
+   ]
+  },
+  {
+   "guid": "7d691784-edc7-44ba-8277-4ff1f61a38e5",
+   "name": "HAL Energy Meter 01",
+   "partOf": "b7a21019-1c0c-4dc5-818e-5bcbeba84747",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-COMPONENT-ENERGY-METER-01"
+    }
+   ]
+  },
+  {
+   "guid": "7f8e98b5-669e-454f-8122-8da8fbf899de",
+   "name": "HAL FCU 01",
+   "partOf": "30974502-becc-45cd-85a7-abb81c3178f7",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-COMPONENT-FCU-01"
+    }
+   ]
+  },
+  {
+   "guid": "ce3adf7c-8876-47e3-8ce2-5d37193c1bc0",
+   "name": "HAL FCU 02",
+   "partOf": "5ab94a25-fd4b-4c44-848f-d19143bacca7",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-COMPONENT-FCU-02"
+    }
+   ]
+  },
+  {
+   "guid": "f69615b6-f289-4824-879c-0f4b59e5ba66",
+   "name": "HAL Fire Alarm System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000014",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-SYSTEM-FIRE-ALARM"
+    }
+   ]
+  },
+  {
+   "guid": "c50b447a-0d52-46e7-8e68-1b0aa2b5fb78",
+   "name": "HAL Heating System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000014",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-SYSTEM-HEATING"
+    }
+   ]
+  },
+  {
+   "guid": "f8f473f9-d8b3-49ec-8432-47628f3d8677",
+   "name": "HAL Isolation Valve 01",
+   "partOf": "9808b355-f4f4-459d-832f-9ecf32d2a87b",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-COMPONENT-ISOLATION-VALVE-01"
+    }
+   ]
+  },
+  {
+   "guid": "a4e8cb95-fb3e-4876-88d5-858fc215ba90",
+   "name": "HAL Level 0",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000014",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-LEVEL-0"
+    }
+   ]
+  },
+  {
+   "guid": "d23e5363-9ee7-4126-8842-244967ff19d3",
+   "name": "HAL Level 1",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000014",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-LEVEL-1"
+    }
+   ]
+  },
+  {
+   "guid": "2b803a43-5a56-47b5-8b71-bb0e654cc83b",
+   "name": "HAL Pump 01",
+   "partOf": "b7a21019-1c0c-4dc5-818e-5bcbeba84747",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-COMPONENT-PUMP-01"
+    },
+    {
+     "scheme": "Invented product number (synthetic)",
+     "issuer": "Invented product register (synthetic)",
+     "value": "SYN-PRODUCT-0001"
+    },
+    {
+     "scheme": "Batch or lot",
+     "issuer": "ThermaFlow Systems",
+     "value": "B-2026-114"
+    }
+   ]
+  },
+  {
+   "guid": "93e18c4b-b7e4-4932-8a92-79e93b620050",
+   "name": "HAL Pump 02",
+   "partOf": "b7a21019-1c0c-4dc5-818e-5bcbeba84747",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-COMPONENT-PUMP-02"
+    },
+    {
+     "scheme": "Invented product number (synthetic)",
+     "issuer": "Invented product register (synthetic)",
+     "value": "SYN-PRODUCT-0001"
+    },
+    {
+     "scheme": "Batch or lot",
+     "issuer": "ThermaFlow Systems",
+     "value": "B-2026-097"
+    }
+   ]
+  },
+  {
+   "guid": "63944acc-c9b0-4adb-8516-c10a9cef0e3b",
+   "name": "HAL Smoke Detector 01",
+   "partOf": "65b7b461-f8ee-4831-86eb-44d14941802a",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-COMPONENT-SMOKE-DETECTOR-01"
+    }
+   ]
+  },
+  {
+   "guid": "414bbfef-ab8c-411f-8378-bd942ebae84d",
+   "name": "HAL Storage Cabinet 01",
+   "partOf": "69cc47e8-c63f-497c-8ea0-40442f2da003",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-COMPONENT-STORAGE-CABINET-01"
+    }
+   ]
+  },
+  {
+   "guid": "41cafd4d-31cc-42d6-8312-594f81bf56dc",
+   "name": "HAL Task Chair 01",
+   "partOf": "a1848084-3f5d-41ff-85c7-5bdc613b29c8",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-COMPONENT-TASK-CHAIR-01"
+    }
+   ]
+  },
+  {
+   "guid": "d5b33cf0-6154-4190-8af6-486bac533d4d",
+   "name": "HAL Work Table 01",
+   "partOf": "5ab94a25-fd4b-4c44-848f-d19143bacca7",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-COMPONENT-WORK-TABLE-01"
+    }
+   ]
+  },
+  {
+   "guid": "ea55375c-d302-4f7e-8074-53d7eeb4e8ce",
+   "name": "HAL Work Table 02",
+   "partOf": "9808b355-f4f4-459d-832f-9ecf32d2a87b",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-HAL-COMPONENT-WORK-TABLE-02"
+    }
+   ]
+  },
+  {
+   "guid": "fe1c9f10-0000-4000-8000-000000000014",
+   "name": "Halstead Teaching Building",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013"
+  },
+  {
+   "guid": "b113c9c2-d07b-45a3-8dae-cc591305e7ab",
+   "name": "KES 001 Bedroom",
+   "partOf": "47c78c4f-ffdd-4521-8f5a-06b2ea459212",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-ROOM-001"
+    }
+   ]
+  },
+  {
+   "guid": "68c28523-da37-456b-84df-218a5b27db5e",
+   "name": "KES 002 Shared Kitchen",
+   "partOf": "47c78c4f-ffdd-4521-8f5a-06b2ea459212",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-ROOM-002"
+    }
+   ]
+  },
+  {
+   "guid": "68a9ede6-5fb7-4a92-8aa2-7aa10eb68528",
+   "name": "KES 003 Common Room",
+   "partOf": "47c78c4f-ffdd-4521-8f5a-06b2ea459212",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-ROOM-003"
+    }
+   ]
+  },
+  {
+   "guid": "163c35a4-610d-4de2-82b5-7d8e368d6e55",
+   "name": "KES 004 Bedroom",
+   "partOf": "47c78c4f-ffdd-4521-8f5a-06b2ea459212",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-ROOM-004"
+    }
+   ]
+  },
+  {
+   "guid": "5c5126e3-59a1-4aef-870b-addefd2b7f4b",
+   "name": "KES 101 Shared Kitchen",
+   "partOf": "5625880b-7dbc-4e9b-8ec5-a4d749c3b708",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-ROOM-101"
+    }
+   ]
+  },
+  {
+   "guid": "c47425e3-c99b-45f1-84f5-065702291ece",
+   "name": "KES 102 Common Room",
+   "partOf": "5625880b-7dbc-4e9b-8ec5-a4d749c3b708",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-ROOM-102"
+    }
+   ]
+  },
+  {
+   "guid": "9d4c0dcb-0300-4fa2-8d6b-618d9d4e89d3",
+   "name": "KES 103 Equipment Store",
+   "partOf": "5625880b-7dbc-4e9b-8ec5-a4d749c3b708",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-ROOM-103"
+    }
+   ]
+  },
+  {
+   "guid": "484bae41-4117-4e74-8ed4-62d37ade11e2",
+   "name": "KES 104 Plant Room",
+   "partOf": "5625880b-7dbc-4e9b-8ec5-a4d749c3b708",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-ROOM-104"
+    }
+   ]
+  },
+  {
+   "guid": "41da0582-08df-4916-869a-fc01207114fa",
+   "name": "KES Access Reader 01",
+   "partOf": "68c28523-da37-456b-84df-218a5b27db5e",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-COMPONENT-ACCESS-READER-01"
+    }
+   ]
+  },
+  {
+   "guid": "b35e3de9-9278-44f2-8980-b04fa76fb6fa",
+   "name": "KES Control Panel 01",
+   "partOf": "484bae41-4117-4e74-8ed4-62d37ade11e2",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-COMPONENT-CONTROL-PANEL-01"
+    }
+   ]
+  },
+  {
+   "guid": "e587e294-ab06-478b-8128-817c7dc79038",
+   "name": "KES Cooling System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000016",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-SYSTEM-COOLING"
+    }
+   ]
+  },
+  {
+   "guid": "939fc1ed-ad01-4b39-83ac-ad20f76f1e80",
+   "name": "KES Distribution Board 01",
+   "partOf": "484bae41-4117-4e74-8ed4-62d37ade11e2",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-COMPONENT-DISTRIBUTION-BOARD-01"
+    }
+   ]
+  },
+  {
+   "guid": "e7fbe2aa-dba2-4d65-8cba-fc16a95aa5b7",
+   "name": "KES Electrical System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000016",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-SYSTEM-ELECTRICAL"
+    }
+   ]
+  },
+  {
+   "guid": "ec8a5b8a-a85f-4432-8696-d1f03355007f",
+   "name": "KES Energy Meter 01",
+   "partOf": "484bae41-4117-4e74-8ed4-62d37ade11e2",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-COMPONENT-ENERGY-METER-01"
+    }
+   ]
+  },
+  {
+   "guid": "64cbe72e-5a63-45cb-8583-fe3616b29b9d",
+   "name": "KES FCU 01",
+   "partOf": "68a9ede6-5fb7-4a92-8aa2-7aa10eb68528",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-COMPONENT-FCU-01"
+    }
+   ]
+  },
+  {
+   "guid": "d6f9cc02-81ae-4a62-8b43-c28054e4e085",
+   "name": "KES FCU 02",
+   "partOf": "163c35a4-610d-4de2-82b5-7d8e368d6e55",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-COMPONENT-FCU-02"
+    }
+   ]
+  },
+  {
+   "guid": "8309bec4-1ebe-4002-8522-396baf14c386",
+   "name": "KES Fire Alarm System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000016",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-SYSTEM-FIRE-ALARM"
+    }
+   ]
+  },
+  {
+   "guid": "11f22b8a-8ceb-4fa6-840b-3938185b1156",
+   "name": "KES Heating System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000016",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-SYSTEM-HEATING"
+    }
+   ]
+  },
+  {
+   "guid": "ccb94d65-b8d8-48f4-8811-54935088c5e5",
+   "name": "KES Isolation Valve 01",
+   "partOf": "5c5126e3-59a1-4aef-870b-addefd2b7f4b",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-COMPONENT-ISOLATION-VALVE-01"
+    }
+   ]
+  },
+  {
+   "guid": "47c78c4f-ffdd-4521-8f5a-06b2ea459212",
+   "name": "KES Level 0",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000016",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-LEVEL-0"
+    }
+   ]
+  },
+  {
+   "guid": "5625880b-7dbc-4e9b-8ec5-a4d749c3b708",
+   "name": "KES Level 1",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000016",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-LEVEL-1"
+    }
+   ]
+  },
+  {
+   "guid": "e69ec6b6-b6f6-401d-8445-6c3af0c38a4d",
+   "name": "KES Pump 01",
+   "partOf": "484bae41-4117-4e74-8ed4-62d37ade11e2",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-COMPONENT-PUMP-01"
+    },
+    {
+     "scheme": "Invented product number (synthetic)",
+     "issuer": "Invented product register (synthetic)",
+     "value": "SYN-PRODUCT-0001"
+    },
+    {
+     "scheme": "Batch or lot",
+     "issuer": "ThermaFlow Systems",
+     "value": "B-2026-114"
+    }
+   ]
+  },
+  {
+   "guid": "744178eb-07cb-4e2f-84e0-bc2f2e117881",
+   "name": "KES Pump 02",
+   "partOf": "484bae41-4117-4e74-8ed4-62d37ade11e2",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-COMPONENT-PUMP-02"
+    },
+    {
+     "scheme": "Invented product number (synthetic)",
+     "issuer": "Invented product register (synthetic)",
+     "value": "SYN-PRODUCT-0001"
+    }
+   ]
+  },
+  {
+   "guid": "6b7802dd-0b73-4459-8fc0-2868e5246fb6",
+   "name": "KES Smoke Detector 01",
+   "partOf": "68c28523-da37-456b-84df-218a5b27db5e",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-COMPONENT-SMOKE-DETECTOR-01"
+    }
+   ]
+  },
+  {
+   "guid": "b6a045fd-4302-4256-817c-e4a656196dd9",
+   "name": "KES Storage Cabinet 01",
+   "partOf": "c47425e3-c99b-45f1-84f5-065702291ece",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-COMPONENT-STORAGE-CABINET-01"
+    }
+   ]
+  },
+  {
+   "guid": "5e833130-11dc-4511-8ebe-688309b025a7",
+   "name": "KES Task Chair 01",
+   "partOf": "b113c9c2-d07b-45a3-8dae-cc591305e7ab",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-COMPONENT-TASK-CHAIR-01"
+    }
+   ]
+  },
+  {
+   "guid": "822cf32e-8c1c-4ed4-800e-84aaae467c3b",
+   "name": "KES Work Table 01",
+   "partOf": "163c35a4-610d-4de2-82b5-7d8e368d6e55",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-COMPONENT-WORK-TABLE-01"
+    }
+   ]
+  },
+  {
+   "guid": "e862dae2-f043-4b5e-810b-5d28048dba89",
+   "name": "KES Work Table 02",
+   "partOf": "5c5126e3-59a1-4aef-870b-addefd2b7f4b",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-KES-COMPONENT-WORK-TABLE-02"
+    }
+   ]
+  },
+  {
+   "guid": "fe1c9f10-0000-4000-8000-000000000016",
+   "name": "Kestrel Hall of Residence",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013"
+  },
+  {
+   "guid": "eaa7478f-4511-4a8f-810a-cbb6526e9f90",
+   "name": "Library Stack Relocation Package",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-CLUSTER-LIBRARY-STACK-RELOCATION-PACKAGE"
+    }
+   ]
+  },
+  {
+   "guid": "fe1c9f10-0000-4000-8000-000000000015",
+   "name": "Merrow Library",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013",
+   "identifiers": [
+    {
+     "scheme": "Invented property number (synthetic)",
+     "issuer": "Invented property register (synthetic)",
+     "value": "SYN-PROPERTY-0003"
+    },
+    {
+     "scheme": "CMMS",
+     "issuer": "campus maintenance system",
+     "value": "LIB-B02"
+    }
+   ]
+  },
+  {
+   "guid": "fe1c9f10-0000-4000-8000-000000000020",
+   "name": "Millbrook Footbridge",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013"
+  },
+  {
+   "guid": "8a37cfdd-3f39-490a-8297-a4228b2784bb",
+   "name": "MRW 001 Reading Room",
+   "partOf": "317ca00b-c4f1-40ad-8355-a68e3b66f9a9",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-ROOM-001"
+    }
+   ]
+  },
+  {
+   "guid": "4edf3774-6ea7-47b5-8467-e0c59bb68b99",
+   "name": "MRW 002 Study Room",
+   "partOf": "317ca00b-c4f1-40ad-8355-a68e3b66f9a9",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-ROOM-002"
+    }
+   ]
+  },
+  {
+   "guid": "b0e749b1-2e1a-4b5b-8eab-b8cff57d0fae",
+   "name": "MRW 003 Archive Room",
+   "partOf": "317ca00b-c4f1-40ad-8355-a68e3b66f9a9",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-ROOM-003"
+    }
+   ]
+  },
+  {
+   "guid": "bccdd05f-4598-4d08-800f-72458881c8de",
+   "name": "MRW 004 Reading Room",
+   "partOf": "317ca00b-c4f1-40ad-8355-a68e3b66f9a9",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-ROOM-004"
+    }
+   ]
+  },
+  {
+   "guid": "1e0c515f-e09a-4979-87f1-e4047d938ccb",
+   "name": "MRW 101 Study Room",
+   "partOf": "3c42ace6-6312-471f-80fd-dae8844c3648",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-ROOM-101"
+    }
+   ]
+  },
+  {
+   "guid": "fe3d70b2-bee5-493b-89f3-1bf656900f48",
+   "name": "MRW 102 Archive Room",
+   "partOf": "3c42ace6-6312-471f-80fd-dae8844c3648",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-ROOM-102"
+    }
+   ]
+  },
+  {
+   "guid": "cb23f6e2-5902-4da8-89f8-038b5be3af3a",
+   "name": "MRW 103 Equipment Store",
+   "partOf": "3c42ace6-6312-471f-80fd-dae8844c3648",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-ROOM-103"
+    }
+   ]
+  },
+  {
+   "guid": "e84516b4-28d8-40f1-8e5a-1a2cfbaf32e1",
+   "name": "MRW 104 Plant Room",
+   "partOf": "3c42ace6-6312-471f-80fd-dae8844c3648",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-ROOM-104"
+    }
+   ]
+  },
+  {
+   "guid": "6ef28af0-59ba-492e-809f-32f1e4e31dcb",
+   "name": "MRW Access Reader 01",
+   "partOf": "4edf3774-6ea7-47b5-8467-e0c59bb68b99",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-COMPONENT-ACCESS-READER-01"
+    }
+   ]
+  },
+  {
+   "guid": "e5e0fee3-af87-40a8-8db8-d4282525d426",
+   "name": "MRW Control Panel 01",
+   "partOf": "e84516b4-28d8-40f1-8e5a-1a2cfbaf32e1",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-COMPONENT-CONTROL-PANEL-01"
+    }
+   ]
+  },
+  {
+   "guid": "5e1ce7d2-14e9-4262-8402-1e0fd210fc19",
+   "name": "MRW Cooling System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000015",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-SYSTEM-COOLING"
+    }
+   ]
+  },
+  {
+   "guid": "059f2028-d731-418d-8c40-f0b44962861c",
+   "name": "MRW Distribution Board 01",
+   "partOf": "e84516b4-28d8-40f1-8e5a-1a2cfbaf32e1",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-COMPONENT-DISTRIBUTION-BOARD-01"
+    }
+   ]
+  },
+  {
+   "guid": "91a8338b-de76-4134-8053-2886daa288eb",
+   "name": "MRW Electrical System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000015",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-SYSTEM-ELECTRICAL"
+    }
+   ]
+  },
+  {
+   "guid": "ccb1ad71-96ce-445d-828d-d02d26d9727d",
+   "name": "MRW Energy Meter 01",
+   "partOf": "e84516b4-28d8-40f1-8e5a-1a2cfbaf32e1",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-COMPONENT-ENERGY-METER-01"
+    }
+   ]
+  },
+  {
+   "guid": "b7971f7d-0218-4f9b-80f8-7e7edd484a22",
+   "name": "MRW FCU 01",
+   "partOf": "b0e749b1-2e1a-4b5b-8eab-b8cff57d0fae",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-COMPONENT-FCU-01"
+    }
+   ]
+  },
+  {
+   "guid": "80843dfe-805d-452d-8d3a-62ba299d9c99",
+   "name": "MRW FCU 02",
+   "partOf": "bccdd05f-4598-4d08-800f-72458881c8de",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-COMPONENT-FCU-02"
+    }
+   ]
+  },
+  {
+   "guid": "59199787-293b-4f6d-8cf4-89f77961be87",
+   "name": "MRW Fire Alarm System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000015",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-SYSTEM-FIRE-ALARM"
+    }
+   ]
+  },
+  {
+   "guid": "94a8e469-c211-4ecf-8140-6edf63edcf0f",
+   "name": "MRW Heating System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000015",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-SYSTEM-HEATING"
+    }
+   ]
+  },
+  {
+   "guid": "80e18a99-a2a8-4975-8dd9-89fca4abdcb7",
+   "name": "MRW Isolation Valve 01",
+   "partOf": "1e0c515f-e09a-4979-87f1-e4047d938ccb",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-COMPONENT-ISOLATION-VALVE-01"
+    }
+   ]
+  },
+  {
+   "guid": "317ca00b-c4f1-40ad-8355-a68e3b66f9a9",
+   "name": "MRW Level 0",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000015",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-LEVEL-0"
+    }
+   ]
+  },
+  {
+   "guid": "3c42ace6-6312-471f-80fd-dae8844c3648",
+   "name": "MRW Level 1",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000015",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-LEVEL-1"
+    }
+   ]
+  },
+  {
+   "guid": "4279aee7-b54a-41b3-8144-8e54dd96e3ca",
+   "name": "MRW Pump 01",
+   "partOf": "e84516b4-28d8-40f1-8e5a-1a2cfbaf32e1",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-COMPONENT-PUMP-01"
+    },
+    {
+     "scheme": "Invented product number (synthetic)",
+     "issuer": "Invented product register (synthetic)",
+     "value": "SYN-PRODUCT-0001"
+    },
+    {
+     "scheme": "Batch or lot",
+     "issuer": "ThermaFlow Systems",
+     "value": "B-2026-114"
+    }
+   ]
+  },
+  {
+   "guid": "345e7fa2-cd99-4505-8f3b-b93e52db744e",
+   "name": "MRW Pump 01 Cable Gland",
+   "partOf": "4279aee7-b54a-41b3-8144-8e54dd96e3ca",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-PUMP-PART-CABLE-GLAND"
+    }
+   ]
+  },
+  {
+   "guid": "9ec334c5-802c-4c46-8ad9-ec1b31cfc2d6",
+   "name": "MRW Pump 01 Cover Plate",
+   "partOf": "4279aee7-b54a-41b3-8144-8e54dd96e3ca",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-PUMP-PART-COVER-PLATE"
+    }
+   ]
+  },
+  {
+   "guid": "aa2c4d99-5184-43e4-8ae6-022df1351a43",
+   "name": "MRW Pump 01 Identification Plate",
+   "partOf": "4279aee7-b54a-41b3-8144-8e54dd96e3ca",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-PUMP-PART-IDENTIFICATION-PLATE"
+    }
+   ]
+  },
+  {
+   "guid": "ee5915b4-7c01-4a8a-8ba8-388938e57102",
+   "name": "MRW Pump 01 Mounting Bolt Set",
+   "partOf": "4279aee7-b54a-41b3-8144-8e54dd96e3ca",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-PUMP-PART-MOUNTING-BOLT-SET"
+    }
+   ]
+  },
+  {
+   "guid": "1510a7f7-9178-45da-851a-00db8ab4e4e7",
+   "name": "MRW Pump 01 Sealing Gasket",
+   "partOf": "4279aee7-b54a-41b3-8144-8e54dd96e3ca",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-PUMP-PART-SEALING-GASKET"
+    }
+   ]
+  },
+  {
+   "guid": "9ff82b34-6647-493b-8691-fee59e90cc46",
+   "name": "MRW Pump 01 Terminal Enclosure",
+   "partOf": "4279aee7-b54a-41b3-8144-8e54dd96e3ca",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-PUMP-PART-TERMINAL-ENCLOSURE"
+    }
+   ]
+  },
+  {
+   "guid": "2ff1e91e-b602-453b-8072-3d41bbe90c29",
+   "name": "MRW Pump 02",
+   "partOf": "e84516b4-28d8-40f1-8e5a-1a2cfbaf32e1",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-COMPONENT-PUMP-02"
+    },
+    {
+     "scheme": "Invented product number (synthetic)",
+     "issuer": "Invented product register (synthetic)",
+     "value": "SYN-PRODUCT-0001"
+    },
+    {
+     "scheme": "Batch or lot",
+     "issuer": "ThermaFlow Systems",
+     "value": "B-2026-114"
+    }
+   ]
+  },
+  {
+   "guid": "e9e6fadc-a05b-4326-8c6c-f807a9e97764",
+   "name": "MRW Pump Control System",
+   "partOf": "4279aee7-b54a-41b3-8144-8e54dd96e3ca",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-PUMP-CONTROL-SYSTEM"
+    }
+   ]
+  },
+  {
+   "guid": "0c2560a0-e472-4971-858d-28ef11a05a74",
+   "name": "MRW Smoke Detector 01",
+   "partOf": "4edf3774-6ea7-47b5-8467-e0c59bb68b99",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-COMPONENT-SMOKE-DETECTOR-01"
+    }
+   ]
+  },
+  {
+   "guid": "769dcbcd-3cd8-424f-8e4f-304af4e45803",
+   "name": "MRW Storage Cabinet 01",
+   "partOf": "fe3d70b2-bee5-493b-89f3-1bf656900f48",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-COMPONENT-STORAGE-CABINET-01"
+    }
+   ]
+  },
+  {
+   "guid": "a6289418-e406-4ced-8d06-d932987b754d",
+   "name": "MRW Task Chair 01",
+   "partOf": "8a37cfdd-3f39-490a-8297-a4228b2784bb",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-COMPONENT-TASK-CHAIR-01"
+    }
+   ]
+  },
+  {
+   "guid": "721d2433-d5d4-441b-8dcd-f7b3ecf8cfa7",
+   "name": "MRW Work Table 01",
+   "partOf": "bccdd05f-4598-4d08-800f-72458881c8de",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-COMPONENT-WORK-TABLE-01"
+    }
+   ]
+  },
+  {
+   "guid": "98d7a8fa-0270-4e77-8b07-30522c05d067",
+   "name": "MRW Work Table 02",
+   "partOf": "1e0c515f-e09a-4979-87f1-e4047d938ccb",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-MRW-COMPONENT-WORK-TABLE-02"
+    }
+   ]
+  },
+  {
+   "guid": "fe1c9f10-0000-4000-8000-000000000021",
+   "name": "North Car Park",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013"
+  },
+  {
+   "guid": "60262c35-96cc-4799-8d8a-3e626e8f0f9c",
+   "name": "Research Estate Portfolio",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-CLUSTER-RESEARCH-ESTATE-PORTFOLIO"
+    }
+   ]
+  },
+  {
+   "guid": "dc953b2c-bad2-42c7-8f46-011022d1f054",
+   "name": "Residential and Student Life Portfolio",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-CLUSTER-RESIDENTIAL-AND-STUDENT-LIFE-PORTFOLIO"
+    }
+   ]
+  },
+  {
+   "guid": "4b3b01c4-d43c-4264-882a-979c023aace0",
+   "name": "ROS 001 Clinical Simulation Lab",
+   "partOf": "48954d33-562f-4342-8fe9-0aa24ca6e893",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-ROOM-001"
+    }
+   ]
+  },
+  {
+   "guid": "24332eb5-f9aa-4f88-8c98-20cdead4f782",
+   "name": "ROS 002 Teaching Lab",
+   "partOf": "48954d33-562f-4342-8fe9-0aa24ca6e893",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-ROOM-002"
+    }
+   ]
+  },
+  {
+   "guid": "f7951ac0-51cc-4377-8793-38fbee312a4c",
+   "name": "ROS 003 Consultation Room",
+   "partOf": "48954d33-562f-4342-8fe9-0aa24ca6e893",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-ROOM-003"
+    }
+   ]
+  },
+  {
+   "guid": "b8f6d4aa-922e-43ba-8302-f7601e18ba7d",
+   "name": "ROS 101 Clinical Simulation Lab",
+   "partOf": "4e7f1e7f-537a-41d9-834a-04eac61eb5d0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-ROOM-101"
+    }
+   ]
+  },
+  {
+   "guid": "145e4225-a85d-4d24-8dc6-7ae33e3682b6",
+   "name": "ROS 102 Equipment Store",
+   "partOf": "4e7f1e7f-537a-41d9-834a-04eac61eb5d0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-ROOM-102"
+    }
+   ]
+  },
+  {
+   "guid": "68ecb794-5535-4b24-8da9-10c170cdf5f9",
+   "name": "ROS 103 Plant Room",
+   "partOf": "4e7f1e7f-537a-41d9-834a-04eac61eb5d0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-ROOM-103"
+    }
+   ]
+  },
+  {
+   "guid": "a59123e4-6ae1-4fad-8f3d-ce2f947e4dc4",
+   "name": "ROS Access Reader 01",
+   "partOf": "24332eb5-f9aa-4f88-8c98-20cdead4f782",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-COMPONENT-ACCESS-READER-01"
+    }
+   ]
+  },
+  {
+   "guid": "edcdc092-83ca-479b-8380-23b6761f8ef6",
+   "name": "ROS Control Panel 01",
+   "partOf": "68ecb794-5535-4b24-8da9-10c170cdf5f9",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-COMPONENT-CONTROL-PANEL-01"
+    }
+   ]
+  },
+  {
+   "guid": "3cfd3135-58b1-40a7-85d4-c0354649639e",
+   "name": "ROS Cooling System",
+   "partOf": "ad724ec5-5aa1-4a95-873b-a244192d3410",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-SYSTEM-COOLING"
+    }
+   ]
+  },
+  {
+   "guid": "61120174-fa97-4611-80c8-f613989f1dc2",
+   "name": "ROS Distribution Board 01",
+   "partOf": "68ecb794-5535-4b24-8da9-10c170cdf5f9",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-COMPONENT-DISTRIBUTION-BOARD-01"
+    }
+   ]
+  },
+  {
+   "guid": "e6ef4318-5bf0-46c0-8522-9e3e5a0e154f",
+   "name": "ROS Electrical System",
+   "partOf": "ad724ec5-5aa1-4a95-873b-a244192d3410",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-SYSTEM-ELECTRICAL"
+    }
+   ]
+  },
+  {
+   "guid": "484b81f6-dec1-4a50-81c5-55821724616c",
+   "name": "ROS Energy Meter 01",
+   "partOf": "68ecb794-5535-4b24-8da9-10c170cdf5f9",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-COMPONENT-ENERGY-METER-01"
+    }
+   ]
+  },
+  {
+   "guid": "94b66050-234a-4533-8013-dd8b580ceca7",
+   "name": "ROS FCU 01",
+   "partOf": "f7951ac0-51cc-4377-8793-38fbee312a4c",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-COMPONENT-FCU-01"
+    }
+   ]
+  },
+  {
+   "guid": "8780dc80-4537-46f6-85e5-61546d94498d",
+   "name": "ROS FCU 02",
+   "partOf": "b8f6d4aa-922e-43ba-8302-f7601e18ba7d",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-COMPONENT-FCU-02"
+    }
+   ]
+  },
+  {
+   "guid": "bff07e8b-ab3b-4064-8993-308f22d2692f",
+   "name": "ROS Fire Alarm System",
+   "partOf": "ad724ec5-5aa1-4a95-873b-a244192d3410",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-SYSTEM-FIRE-ALARM"
+    }
+   ]
+  },
+  {
+   "guid": "0bce1929-534a-4e8f-8d4b-d29984fe027e",
+   "name": "ROS Heating System",
+   "partOf": "ad724ec5-5aa1-4a95-873b-a244192d3410",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-SYSTEM-HEATING"
+    }
+   ]
+  },
+  {
+   "guid": "b8ce9d7a-7d2f-43e3-8cd5-01cab7d7592f",
+   "name": "ROS Isolation Valve 01",
+   "partOf": "4b3b01c4-d43c-4264-882a-979c023aace0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-COMPONENT-ISOLATION-VALVE-01"
+    }
+   ]
+  },
+  {
+   "guid": "f430e4a6-fd63-4e5d-86af-7bd15746c92e",
+   "name": "ROS Lab Bench 01",
+   "partOf": "24332eb5-f9aa-4f88-8c98-20cdead4f782",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-COMPONENT-LAB-BENCH-01"
+    }
+   ]
+  },
+  {
+   "guid": "9d207129-26a9-47e7-8e1f-cc393d24f7a9",
+   "name": "ROS Lab Bench 02",
+   "partOf": "f7951ac0-51cc-4377-8793-38fbee312a4c",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-COMPONENT-LAB-BENCH-02"
+    }
+   ]
+  },
+  {
+   "guid": "11803eab-c3a6-4dde-80cd-b8b04fbbf250",
+   "name": "ROS Laboratory Refrigerator 01",
+   "partOf": "b8f6d4aa-922e-43ba-8302-f7601e18ba7d",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-COMPONENT-LABORATORY-REFRIGERATOR-01"
+    }
+   ]
+  },
+  {
+   "guid": "48954d33-562f-4342-8fe9-0aa24ca6e893",
+   "name": "ROS Level 0",
+   "partOf": "ad724ec5-5aa1-4a95-873b-a244192d3410",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-LEVEL-0"
+    }
+   ]
+  },
+  {
+   "guid": "4e7f1e7f-537a-41d9-834a-04eac61eb5d0",
+   "name": "ROS Level 1",
+   "partOf": "ad724ec5-5aa1-4a95-873b-a244192d3410",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-LEVEL-1"
+    }
+   ]
+  },
+  {
+   "guid": "e3460f93-a485-4d7b-86a0-40c2affb40b4",
+   "name": "ROS Pump 01",
+   "partOf": "68ecb794-5535-4b24-8da9-10c170cdf5f9",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-COMPONENT-PUMP-01"
+    }
+   ]
+  },
+  {
+   "guid": "64555836-dfb4-4a48-8c91-7240252463e8",
+   "name": "ROS Pump 01 Cable Gland",
+   "partOf": "e3460f93-a485-4d7b-86a0-40c2affb40b4",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-PUMP-PART-CABLE-GLAND"
+    }
+   ]
+  },
+  {
+   "guid": "b70c1b9a-c8b7-404f-85f7-d3a8454fdb46",
+   "name": "ROS Pump 01 Cover Plate",
+   "partOf": "e3460f93-a485-4d7b-86a0-40c2affb40b4",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-PUMP-PART-COVER-PLATE"
+    }
+   ]
+  },
+  {
+   "guid": "3a665f98-45d1-440e-894b-d2bfc965f365",
+   "name": "ROS Pump 01 Identification Plate",
+   "partOf": "e3460f93-a485-4d7b-86a0-40c2affb40b4",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-PUMP-PART-IDENTIFICATION-PLATE"
+    }
+   ]
+  },
+  {
+   "guid": "b5635ec4-fa9a-4d77-8d5b-a17b45d94409",
+   "name": "ROS Pump 01 Mounting Bolt Set",
+   "partOf": "e3460f93-a485-4d7b-86a0-40c2affb40b4",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-PUMP-PART-MOUNTING-BOLT-SET"
+    }
+   ]
+  },
+  {
+   "guid": "78454895-0e56-4d72-8971-db75efecc939",
+   "name": "ROS Pump 01 Sealing Gasket",
+   "partOf": "e3460f93-a485-4d7b-86a0-40c2affb40b4",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-PUMP-PART-SEALING-GASKET"
+    }
+   ]
+  },
+  {
+   "guid": "0576ad4a-c6aa-46c3-8c65-70b7d9773331",
+   "name": "ROS Pump 01 Terminal Enclosure",
+   "partOf": "e3460f93-a485-4d7b-86a0-40c2affb40b4",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-PUMP-PART-TERMINAL-ENCLOSURE"
+    }
+   ]
+  },
+  {
+   "guid": "5b4d2e6a-6db2-46a9-86f0-decaf975bb92",
+   "name": "ROS Pump 02",
+   "partOf": "68ecb794-5535-4b24-8da9-10c170cdf5f9",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-COMPONENT-PUMP-02"
+    }
+   ]
+  },
+  {
+   "guid": "d806fde7-3118-4099-8eeb-64ee3ceee26c",
+   "name": "ROS Pump Control System",
+   "partOf": "e3460f93-a485-4d7b-86a0-40c2affb40b4",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-PUMP-CONTROL-SYSTEM"
+    }
+   ]
+  },
+  {
+   "guid": "dd6ad5ad-71e5-4fa6-81b5-0a08c6390ffa",
+   "name": "ROS Smoke Detector 01",
+   "partOf": "b8f6d4aa-922e-43ba-8302-f7601e18ba7d",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-COMPONENT-SMOKE-DETECTOR-01"
+    }
+   ]
+  },
+  {
+   "guid": "c253b026-13a3-4329-8241-ee8716b4d7a0",
+   "name": "ROS Task Chair 01",
+   "partOf": "4b3b01c4-d43c-4264-882a-979c023aace0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROS-COMPONENT-TASK-CHAIR-01"
+    }
+   ]
+  },
+  {
+   "guid": "ad724ec5-5aa1-4a95-873b-a244192d3410",
+   "name": "Rosalind Health Sciences Building",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-ROSALIND-HEALTH-SCIENCES-BUILDING"
+    }
+   ]
+  },
+  {
+   "guid": "bbafa9a8-6f88-4278-8acd-d8461d2c5b8d",
+   "name": "Rosalind Laboratory Installation Package",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-CLUSTER-ROSALIND-LABORATORY-INSTALLATION-PACKAGE"
+    }
+   ]
+  },
+  {
+   "guid": "c9cc9bef-0fcc-4df4-87f5-3010fdc60afd",
+   "name": "Rosalind Laboratory Service Module",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-CLUSTER-ROSALIND-LABORATORY-SERVICE-MODULE"
+    }
+   ]
+  },
+  {
+   "guid": "e6512408-3961-4a23-889c-bbe83c3198b6",
+   "name": "Service Yard Lighting",
+   "partOf": "e51c9bd7-51d2-4606-8639-e4d928b219da",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-FACILITY-SYSTEM-SERVICE-YARD-LIGHTING"
+    }
+   ]
+  },
+  {
+   "guid": "1d62721f-756b-428a-8644-c83b1987232a",
+   "name": "South Sports Ground",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SOUTH-SPORTS-GROUND"
+    }
+   ]
+  },
+  {
+   "guid": "bd27788d-4ef8-4d42-8015-ce2f2bd100f8",
+   "name": "Sports Ground Drainage",
+   "partOf": "1d62721f-756b-428a-8644-c83b1987232a",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-FACILITY-SYSTEM-SPORTS-GROUND-DRAINAGE"
+    }
+   ]
+  },
+  {
+   "guid": "ce0f0201-f050-4c21-83c5-2690c4b20d98",
+   "name": "Sports Ground Lighting Package",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-CLUSTER-SPORTS-GROUND-LIGHTING-PACKAGE"
+    }
+   ]
+  },
+  {
+   "guid": "d22b7378-3067-4116-8cb5-0055d6ba4323",
+   "name": "SPT 001 Fitness Studio",
+   "partOf": "97ac86f2-ec35-4c33-859c-335211a36aa2",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-ROOM-001"
+    }
+   ]
+  },
+  {
+   "guid": "7df3e229-69a7-48b3-88b8-9e5256584cd4",
+   "name": "SPT 002 Changing Room",
+   "partOf": "97ac86f2-ec35-4c33-859c-335211a36aa2",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-ROOM-002"
+    }
+   ]
+  },
+  {
+   "guid": "1e647f3b-dfee-473a-8121-96924a7ef946",
+   "name": "SPT 003 Equipment Store",
+   "partOf": "97ac86f2-ec35-4c33-859c-335211a36aa2",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-ROOM-003"
+    }
+   ]
+  },
+  {
+   "guid": "07ff742a-712c-45c9-8b12-1c3e7a8d5e57",
+   "name": "SPT 101 Fitness Studio",
+   "partOf": "452143d7-a6e9-4abd-8ad5-a6fb90e74ce0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-ROOM-101"
+    }
+   ]
+  },
+  {
+   "guid": "05bd5455-fba0-424e-84cf-92f751378b23",
+   "name": "SPT 102 Equipment Store",
+   "partOf": "452143d7-a6e9-4abd-8ad5-a6fb90e74ce0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-ROOM-102"
+    }
+   ]
+  },
+  {
+   "guid": "20095baf-1af7-4244-8a66-fc467bee0cf1",
+   "name": "SPT 103 Plant Room",
+   "partOf": "452143d7-a6e9-4abd-8ad5-a6fb90e74ce0",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-ROOM-103"
+    }
+   ]
+  },
+  {
+   "guid": "9889a64c-1c87-4acd-8bdd-d9495de17604",
+   "name": "SPT Access Reader 01",
+   "partOf": "7df3e229-69a7-48b3-88b8-9e5256584cd4",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-COMPONENT-ACCESS-READER-01"
+    }
+   ]
+  },
+  {
+   "guid": "5e1395a4-1f9f-421c-8459-450093dee375",
+   "name": "SPT Control Panel 01",
+   "partOf": "20095baf-1af7-4244-8a66-fc467bee0cf1",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-COMPONENT-CONTROL-PANEL-01"
+    }
+   ]
+  },
+  {
+   "guid": "fb1ff1f5-3f91-48ee-8d0b-6571e4ff0bb0",
+   "name": "SPT Cooling System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000017",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-SYSTEM-COOLING"
+    }
+   ]
+  },
+  {
+   "guid": "4f68f7b0-8392-42d1-8358-6d9a32f03910",
+   "name": "SPT Distribution Board 01",
+   "partOf": "20095baf-1af7-4244-8a66-fc467bee0cf1",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-COMPONENT-DISTRIBUTION-BOARD-01"
+    }
+   ]
+  },
+  {
+   "guid": "92dd3e49-c76e-4721-8717-441afb387b01",
+   "name": "SPT Electrical System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000017",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-SYSTEM-ELECTRICAL"
+    }
+   ]
+  },
+  {
+   "guid": "96c0668d-65be-4c60-8abf-b6f81f8efc33",
+   "name": "SPT Energy Meter 01",
+   "partOf": "20095baf-1af7-4244-8a66-fc467bee0cf1",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-COMPONENT-ENERGY-METER-01"
+    }
+   ]
+  },
+  {
+   "guid": "0d4d26d5-310a-4bc7-8c25-ef1056e9da8c",
+   "name": "SPT FCU 01",
+   "partOf": "1e647f3b-dfee-473a-8121-96924a7ef946",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-COMPONENT-FCU-01"
+    }
+   ]
+  },
+  {
+   "guid": "fd1fc4b7-60a3-4395-89c3-89d9bcb05995",
+   "name": "SPT FCU 02",
+   "partOf": "07ff742a-712c-45c9-8b12-1c3e7a8d5e57",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-COMPONENT-FCU-02"
+    }
+   ]
+  },
+  {
+   "guid": "92f15e7b-d32b-4107-81c3-9029d2bc41bc",
+   "name": "SPT Fire Alarm System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000017",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-SYSTEM-FIRE-ALARM"
+    }
+   ]
+  },
+  {
+   "guid": "3a7168d0-b51c-4828-8b09-2ea6490aa59b",
+   "name": "SPT Heating System",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000017",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-SYSTEM-HEATING"
+    }
+   ]
+  },
+  {
+   "guid": "7220f958-9329-4b06-8bae-b4370313efbd",
+   "name": "SPT Isolation Valve 01",
+   "partOf": "d22b7378-3067-4116-8cb5-0055d6ba4323",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-COMPONENT-ISOLATION-VALVE-01"
+    }
+   ]
+  },
+  {
+   "guid": "97ac86f2-ec35-4c33-859c-335211a36aa2",
+   "name": "SPT Level 0",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000017",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-LEVEL-0"
+    }
+   ]
+  },
+  {
+   "guid": "452143d7-a6e9-4abd-8ad5-a6fb90e74ce0",
+   "name": "SPT Level 1",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000017",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-LEVEL-1"
+    }
+   ]
+  },
+  {
+   "guid": "08a42082-5049-4232-81e5-113b3c9de528",
+   "name": "SPT Pump 01",
+   "partOf": "20095baf-1af7-4244-8a66-fc467bee0cf1",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-COMPONENT-PUMP-01"
+    },
+    {
+     "scheme": "Batch or lot",
+     "issuer": "ThermaFlow Systems",
+     "value": "B-2026-114"
+    }
+   ]
+  },
+  {
+   "guid": "2567104d-bae1-4146-872e-96471511eed1",
+   "name": "SPT Pump 01 Cable Gland",
+   "partOf": "08a42082-5049-4232-81e5-113b3c9de528",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-PUMP-PART-CABLE-GLAND"
+    }
+   ]
+  },
+  {
+   "guid": "cb906ffb-939b-4a1f-8bc4-93b86946bfa5",
+   "name": "SPT Pump 01 Cover Plate",
+   "partOf": "08a42082-5049-4232-81e5-113b3c9de528",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-PUMP-PART-COVER-PLATE"
+    }
+   ]
+  },
+  {
+   "guid": "82c216a3-4570-420d-8a03-44a0e054ab26",
+   "name": "SPT Pump 01 Identification Plate",
+   "partOf": "08a42082-5049-4232-81e5-113b3c9de528",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-PUMP-PART-IDENTIFICATION-PLATE"
+    }
+   ]
+  },
+  {
+   "guid": "44ed758f-daa2-482a-88a5-df18c6d7b897",
+   "name": "SPT Pump 01 Mounting Bolt Set",
+   "partOf": "08a42082-5049-4232-81e5-113b3c9de528",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-PUMP-PART-MOUNTING-BOLT-SET"
+    }
+   ]
+  },
+  {
+   "guid": "21645350-6ffe-460a-852e-e1012f7bf68f",
+   "name": "SPT Pump 01 Sealing Gasket",
+   "partOf": "08a42082-5049-4232-81e5-113b3c9de528",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-PUMP-PART-SEALING-GASKET"
+    }
+   ]
+  },
+  {
+   "guid": "3877321f-2b65-4351-852d-5e57fa1ef992",
+   "name": "SPT Pump 01 Terminal Enclosure",
+   "partOf": "08a42082-5049-4232-81e5-113b3c9de528",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-PUMP-PART-TERMINAL-ENCLOSURE"
+    }
+   ]
+  },
+  {
+   "guid": "7c794059-aa8c-4cb6-8d53-cd034e412fb0",
+   "name": "SPT Pump 02",
+   "partOf": "20095baf-1af7-4244-8a66-fc467bee0cf1",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-COMPONENT-PUMP-02"
+    }
+   ]
+  },
+  {
+   "guid": "152d660d-20d6-4ca4-800c-7c878d752567",
+   "name": "SPT Pump Control System",
+   "partOf": "08a42082-5049-4232-81e5-113b3c9de528",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-PUMP-CONTROL-SYSTEM"
+    }
+   ]
+  },
+  {
+   "guid": "4ccb5619-d19d-4f96-8001-a839ad0de2e9",
+   "name": "SPT Smoke Detector 01",
+   "partOf": "07ff742a-712c-45c9-8b12-1c3e7a8d5e57",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-COMPONENT-SMOKE-DETECTOR-01"
+    }
+   ]
+  },
+  {
+   "guid": "e769b874-e415-43ba-8183-84f62215d1b0",
+   "name": "SPT Storage Cabinet 01",
+   "partOf": "07ff742a-712c-45c9-8b12-1c3e7a8d5e57",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-COMPONENT-STORAGE-CABINET-01"
+    }
+   ]
+  },
+  {
+   "guid": "4fc408a2-a5ce-4e77-8a00-fc564efcb8b4",
+   "name": "SPT Task Chair 01",
+   "partOf": "d22b7378-3067-4116-8cb5-0055d6ba4323",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-COMPONENT-TASK-CHAIR-01"
+    }
+   ]
+  },
+  {
+   "guid": "3dbf6c65-39bd-4790-8afa-b0dd3f057596",
+   "name": "SPT Work Table 01",
+   "partOf": "7df3e229-69a7-48b3-88b8-9e5256584cd4",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-COMPONENT-WORK-TABLE-01"
+    }
+   ]
+  },
+  {
+   "guid": "2cbe1c76-adff-4ef3-852e-b65dd5068a3a",
+   "name": "SPT Work Table 02",
+   "partOf": "1e647f3b-dfee-473a-8121-96924a7ef946",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-SPT-COMPONENT-WORK-TABLE-02"
+    }
+   ]
+  },
+  {
+   "guid": "c072960f-c6ea-4201-872a-e4884cebbcb0",
+   "name": "Student Commons",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-STUDENT-COMMONS"
+    }
+   ]
+  },
+  {
+   "guid": "a60d408e-7359-48a9-881d-5fa7457bc422",
+   "name": "Teaching Estate Portfolio",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-CLUSTER-TEACHING-ESTATE-PORTFOLIO"
+    }
+   ]
+  },
+  {
+   "guid": "6d70a5ae-7177-4ef4-89d8-79795d090f18",
+   "name": "TUR 001 Computing Lab",
+   "partOf": "50503208-b6da-4097-8d57-19a9bc416c9a",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-ROOM-001"
+    }
+   ]
+  },
+  {
+   "guid": "5d806cc6-5759-49f4-85b2-b68f0a448468",
+   "name": "TUR 002 Server Room",
+   "partOf": "50503208-b6da-4097-8d57-19a9bc416c9a",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-ROOM-002"
+    }
+   ]
+  },
+  {
+   "guid": "d3fbda9b-6a5f-43c7-8183-33476c679129",
+   "name": "TUR 003 Seminar Room",
+   "partOf": "50503208-b6da-4097-8d57-19a9bc416c9a",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-ROOM-003"
+    }
+   ]
+  },
+  {
+   "guid": "c60ea433-58cf-47ed-8404-1760b9ca18f7",
+   "name": "TUR 004 Computing Lab",
+   "partOf": "50503208-b6da-4097-8d57-19a9bc416c9a",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-ROOM-004"
+    }
+   ]
+  },
+  {
+   "guid": "bca5c8db-0260-4944-8af3-3f0bb43b56ce",
+   "name": "TUR 101 Server Room",
+   "partOf": "35de9b84-5df0-445d-81c2-f69343ed5df9",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-ROOM-101"
+    }
+   ]
+  },
+  {
+   "guid": "092addd1-bfe2-45d4-8be6-f31908c8b34d",
+   "name": "TUR 102 Seminar Room",
+   "partOf": "35de9b84-5df0-445d-81c2-f69343ed5df9",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-ROOM-102"
+    }
+   ]
+  },
+  {
+   "guid": "55f23b5a-5352-40c2-84df-19a6ba55132e",
+   "name": "TUR 103 Equipment Store",
+   "partOf": "35de9b84-5df0-445d-81c2-f69343ed5df9",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-ROOM-103"
+    }
+   ]
+  },
+  {
+   "guid": "f2a66b45-647d-4cff-8417-9b88dca8a13b",
+   "name": "TUR 104 Plant Room",
+   "partOf": "35de9b84-5df0-445d-81c2-f69343ed5df9",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-ROOM-104"
+    }
+   ]
+  },
+  {
+   "guid": "a279d4ce-5f4e-490f-8c42-53a259d8d42a",
+   "name": "TUR Access Reader 01",
+   "partOf": "5d806cc6-5759-49f4-85b2-b68f0a448468",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-COMPONENT-ACCESS-READER-01"
+    }
+   ]
+  },
+  {
+   "guid": "11c2cbdc-75e0-4869-87d4-13e6b4ca6442",
+   "name": "TUR Control Panel 01",
+   "partOf": "f2a66b45-647d-4cff-8417-9b88dca8a13b",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-COMPONENT-CONTROL-PANEL-01"
+    }
+   ]
+  },
+  {
+   "guid": "e19df5e0-3f71-43a4-8202-96b194eeaf7b",
+   "name": "TUR Cooling System",
+   "partOf": "9ee87ff3-422c-4d6f-82b6-19d4f6968d83",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-SYSTEM-COOLING"
+    }
+   ]
+  },
+  {
+   "guid": "3dd404b4-c6e0-4eb8-875e-2b416f816b1c",
+   "name": "TUR Distribution Board 01",
+   "partOf": "f2a66b45-647d-4cff-8417-9b88dca8a13b",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-COMPONENT-DISTRIBUTION-BOARD-01"
+    }
+   ]
+  },
+  {
+   "guid": "c9d9fe93-e66d-48a4-8bc6-ada0ef693e2c",
+   "name": "TUR Electrical System",
+   "partOf": "9ee87ff3-422c-4d6f-82b6-19d4f6968d83",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-SYSTEM-ELECTRICAL"
+    }
+   ]
+  },
+  {
+   "guid": "65dc86e9-403f-4802-8156-0702245cee09",
+   "name": "TUR Energy Meter 01",
+   "partOf": "f2a66b45-647d-4cff-8417-9b88dca8a13b",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-COMPONENT-ENERGY-METER-01"
+    }
+   ]
+  },
+  {
+   "guid": "4c259991-4065-4146-8395-b8ca99d944f8",
+   "name": "TUR FCU 01",
+   "partOf": "d3fbda9b-6a5f-43c7-8183-33476c679129",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-COMPONENT-FCU-01"
+    }
+   ]
+  },
+  {
+   "guid": "7973a45d-759f-4d02-8f2a-1fb97e9987b4",
+   "name": "TUR FCU 02",
+   "partOf": "c60ea433-58cf-47ed-8404-1760b9ca18f7",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-COMPONENT-FCU-02"
+    }
+   ]
+  },
+  {
+   "guid": "ecf1b3d3-a756-4a3f-87c5-343093f5f084",
+   "name": "TUR Fire Alarm System",
+   "partOf": "9ee87ff3-422c-4d6f-82b6-19d4f6968d83",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-SYSTEM-FIRE-ALARM"
+    }
+   ]
+  },
+  {
+   "guid": "49423336-ce55-464e-8bc4-17c39c3027ec",
+   "name": "TUR Heating System",
+   "partOf": "9ee87ff3-422c-4d6f-82b6-19d4f6968d83",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-SYSTEM-HEATING"
+    }
+   ]
+  },
+  {
+   "guid": "5eb5bf33-856f-402e-8e65-f3d0ca1c5fb2",
+   "name": "TUR Isolation Valve 01",
+   "partOf": "bca5c8db-0260-4944-8af3-3f0bb43b56ce",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-COMPONENT-ISOLATION-VALVE-01"
+    }
+   ]
+  },
+  {
+   "guid": "50503208-b6da-4097-8d57-19a9bc416c9a",
+   "name": "TUR Level 0",
+   "partOf": "9ee87ff3-422c-4d6f-82b6-19d4f6968d83",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-LEVEL-0"
+    }
+   ]
+  },
+  {
+   "guid": "35de9b84-5df0-445d-81c2-f69343ed5df9",
+   "name": "TUR Level 1",
+   "partOf": "9ee87ff3-422c-4d6f-82b6-19d4f6968d83",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-LEVEL-1"
+    }
+   ]
+  },
+  {
+   "guid": "735c0929-627b-4eed-885c-fdaeae55a800",
+   "name": "TUR Pump 01",
+   "partOf": "f2a66b45-647d-4cff-8417-9b88dca8a13b",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-COMPONENT-PUMP-01"
+    }
+   ]
+  },
+  {
+   "guid": "9c26f1f9-59a2-465d-832a-d4036eea6e86",
+   "name": "TUR Pump 01 Cable Gland",
+   "partOf": "735c0929-627b-4eed-885c-fdaeae55a800",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-PUMP-PART-CABLE-GLAND"
+    }
+   ]
+  },
+  {
+   "guid": "74816e76-ba62-4a5d-87d3-afb9df8dc621",
+   "name": "TUR Pump 01 Cover Plate",
+   "partOf": "735c0929-627b-4eed-885c-fdaeae55a800",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-PUMP-PART-COVER-PLATE"
+    }
+   ]
+  },
+  {
+   "guid": "c5a760a5-395e-4a6a-8cb0-3d8e6ce0b190",
+   "name": "TUR Pump 01 Identification Plate",
+   "partOf": "735c0929-627b-4eed-885c-fdaeae55a800",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-PUMP-PART-IDENTIFICATION-PLATE"
+    }
+   ]
+  },
+  {
+   "guid": "6d683c15-cdbf-45fb-8431-6ca640984320",
+   "name": "TUR Pump 01 Mounting Bolt Set",
+   "partOf": "735c0929-627b-4eed-885c-fdaeae55a800",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-PUMP-PART-MOUNTING-BOLT-SET"
+    }
+   ]
+  },
+  {
+   "guid": "d888be78-92bc-46c5-8ce5-7c9db930e806",
+   "name": "TUR Pump 01 Sealing Gasket",
+   "partOf": "735c0929-627b-4eed-885c-fdaeae55a800",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-PUMP-PART-SEALING-GASKET"
+    }
+   ]
+  },
+  {
+   "guid": "c172adcf-3341-4e15-869c-7c11599a3d5c",
+   "name": "TUR Pump 01 Terminal Enclosure",
+   "partOf": "735c0929-627b-4eed-885c-fdaeae55a800",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-PUMP-PART-TERMINAL-ENCLOSURE"
+    }
+   ]
+  },
+  {
+   "guid": "d7a334e1-3b20-41e8-8da9-b1483faa1302",
+   "name": "TUR Pump 02",
+   "partOf": "f2a66b45-647d-4cff-8417-9b88dca8a13b",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-COMPONENT-PUMP-02"
+    }
+   ]
+  },
+  {
+   "guid": "2ebabcdb-06b7-4818-8d1e-547fea38d10b",
+   "name": "TUR Pump Control System",
+   "partOf": "735c0929-627b-4eed-885c-fdaeae55a800",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-PUMP-CONTROL-SYSTEM"
+    }
+   ]
+  },
+  {
+   "guid": "d4f28b7e-c454-4bbe-8edc-4076fe554c79",
+   "name": "TUR Smoke Detector 01",
+   "partOf": "5d806cc6-5759-49f4-85b2-b68f0a448468",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-COMPONENT-SMOKE-DETECTOR-01"
+    }
+   ]
+  },
+  {
+   "guid": "d9434ec9-3e17-46c0-8c18-74a304fa6be2",
+   "name": "TUR Storage Cabinet 01",
+   "partOf": "092addd1-bfe2-45d4-8be6-f31908c8b34d",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-COMPONENT-STORAGE-CABINET-01"
+    }
+   ]
+  },
+  {
+   "guid": "78c59e3a-3faa-4b76-8a0a-9aa4b5150782",
+   "name": "TUR Task Chair 01",
+   "partOf": "6d70a5ae-7177-4ef4-89d8-79795d090f18",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-COMPONENT-TASK-CHAIR-01"
+    }
+   ]
+  },
+  {
+   "guid": "fa2990a9-ad97-413f-86e1-a799ca5415fb",
+   "name": "TUR Work Table 01",
+   "partOf": "c60ea433-58cf-47ed-8404-1760b9ca18f7",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-COMPONENT-WORK-TABLE-01"
+    }
+   ]
+  },
+  {
+   "guid": "21aad0bf-5d7a-4026-8486-3ab63635c8d4",
+   "name": "TUR Work Table 02",
+   "partOf": "bca5c8db-0260-4944-8af3-3f0bb43b56ce",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TUR-COMPONENT-WORK-TABLE-02"
+    }
+   ]
+  },
+  {
+   "guid": "9ee87ff3-422c-4d6f-82b6-19d4f6968d83",
+   "name": "Turing Computing Building",
+   "partOf": "fe1c9f10-0000-4000-8000-000000000013",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-TURING-COMPUTING-BUILDING"
+    }
+   ]
+  },
+  {
+   "guid": "51718135-47d3-4c1c-8988-e014550597cc",
+   "name": "Turing Cooling Module",
+   "identifiers": [
+    {
+     "scheme": "Client register",
+     "issuer": "Fenwick University synthetic estate register",
+     "value": "FU-CLUSTER-TURING-COOLING-MODULE"
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "fenwick-university",
+   "code": "PT-0001",
+   "name": "Fenwick University",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "hartwell-design-partnership",
+   "code": "PT-0002",
+   "name": "Hartwell Design Partnership",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "a2621ec9-fced-4f20-8ede-c95d2caf3990",
+   "code": "FG-0001",
+   "kind": "checks:Finding",
+   "rev": 1,
+   "at": "2026-11-06T08:00:00.000Z",
+   "about": [
+    "5e1ce7d2-14e9-4262-8402-1e0fd210fc19"
+   ],
+   "body": {
+    "requirement": {
+     "code": "RQ-0006",
+     "revisionId": "c3431b04-a202-4106-8f11-7cd02aacff6c"
+    },
+    "subjectAssetUnit": "5e1ce7d2-14e9-4262-8402-1e0fd210fc19",
+    "trigger": "verification",
+    "description": "The summer test recorded one excursion to 26 degrees Celsius in the representative reading room, above the 21 to 25 degree band.",
+    "actor": "PT-0011",
+    "authority": "Fenwick University estates procedure for test findings (synthetic)",
+    "at": "2026-11-06T08:00:00.000Z",
+    "reason": "Raised from the failed summer test, so the excursion is followed through corrective work to a decision.",
+    "owner": "PT-0005",
+    "operationalConsequence": "The reading room stays open; on a hot afternoon readers are offered the study rooms until the cooling controls are renewed.",
+    "construct": "Reading-room air temperature against the comfort band in the requirement (Fenwick estates comfort standard, synthetic)",
+    "qualifiers": "Summer test, two hours, one representative reading room",
+    "scale": "Degrees Celsius",
+    "evidence": [
+     {
+      "code": "ER-0004",
+      "revisionId": "6c33c551-c374-43c8-88e8-e516422fdd1c"
+     }
+    ],
+    "verificationResult": {
+     "code": "VR-0004",
+     "revisionId": "b39c69e7-bc1f-4c4a-843c-d7a5ce8c7ed2"
+    }
+   },
+   "extensions": [
+    {
+     "key": "lite-p:record",
+     "value": {
+      "subjectSnapshot": {
+       "installedDate": "2026-07-10",
+       "supplier": "Calloway Built",
+       "serialNumber": "DEMO-5E1CE7D2",
+       "warranty": "Illustrative 24-month supply warranty from installation; fictional terms only.",
+       "condition": "Serviceable at the synthetic baseline inspection",
+       "note": "Synthetic condition and warranty capture; no real asset was inspected."
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026."
+  }
+ ]
+}

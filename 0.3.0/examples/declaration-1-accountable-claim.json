@@ -1,0 +1,132 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.3.0",
+ "status": "draft",
+ "id": "LITE-S-EXAMPLE-DECLARATION-1",
+ "revision": "A",
+ "title": "Declaration: Accountable Claim CL-0002 and the records it points at (synthetic)",
+ "kind": "view",
+ "issuedBy": "fenwick-university",
+ "issuedOn": "2026-11-23T03:00:00.000Z",
+ "asOf": "2026-11-23T03:00:00.000Z",
+ "issuedFrom": {
+  "id": "fe1c9f10-0000-4000-8000-000000000001",
+  "name": "Fenwick University campus (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "hartwell-design-partnership"
+  }
+ ],
+ "actors": [
+  {
+   "id": "fenwick-university",
+   "code": "PT-0001",
+   "name": "Fenwick University",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "hartwell-design-partnership",
+   "code": "PT-0002",
+   "name": "Hartwell Design Partnership",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "naledi-mensah",
+   "code": "PT-0010",
+   "name": "Naledi Mensah",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "3a21682b-12a6-4447-8a9c-223e149ff09b",
+   "code": "CL-0002",
+   "kind": "declaration:AccountableClaim",
+   "rev": 1,
+   "at": "2026-09-27T09:00:00.000Z",
+   "body": {
+    "author": "PT-0010",
+    "authority": "Fenwick University, as PI-003’s owner",
+    "at": "2026-09-27T09:00:00.000Z",
+    "proposition": "The Merrow Library stack conversion increases reader places while keeping the Library’s reading and archive service running.",
+    "scope": "The stack conversion works at Merrow Library only.",
+    "standing": "unresolved",
+    "evidence": [],
+    "verificationResults": [],
+    "basis": [
+     {
+      "code": "OC-002",
+      "revisionId": "00ae2cee-6968-4d2c-820f-a21023adf2b3"
+     }
+    ],
+    "subject": "OC-002",
+    "method": "No conversion works have started, so no reader-place count or service log yet speaks to the Outcome.",
+    "uncertainty": "The reader-place gain and the service-continuity change both depend on conversion works that have not begun.",
+    "reopenConditions": "Reopen once GV-0003 is answered and the converted stack floors reopen as reader places.",
+    "reviewDueAt": "2027-09-30T09:00:00.000Z",
+    "reason": "Reviewed against GV-0003, still open, and PI-003’s current revision naming this Outcome.",
+    "level": "outcome",
+    "causalStrength": "none",
+    "timePerspective": "prospective",
+    "evidenceDirectness": "indirect",
+    "decisionMode": "person",
+    "dependencies": []
+   },
+   "extensions": [
+    {
+     "key": "lite-p:record",
+     "value": {
+      "dependencyStates": [],
+      "childRevisions": [],
+      "linkRevisions": [],
+      "reviewedChanges": [],
+      "unitSnapshots": []
+     }
+    }
+   ]
+  },
+  {
+   "revisionId": "00ae2cee-6968-4d2c-820f-a21023adf2b3",
+   "code": "OC-002",
+   "kind": "need:Outcome",
+   "rev": 1,
+   "at": "2026-09-27T09:00:00.000Z",
+   "body": {
+    "statement": "Merrow Library keeps its reading and archive service running through the stack conversion, and readers gain the reader places the closed stacks are converted to.",
+    "direction": "benefit",
+    "beneficiary": "Library readers and the university’s teaching and research communities",
+    "boundary": "Merrow Library: its reading halls, the converted stack floors and the relocated archive",
+    "horizon": "From the stack conversion works through the first year of the reader places they create",
+    "externalInfluences": "The archive relocation programme’s own timetable, and continued reader demand while the works are under way.",
+    "state": "draft"
+   }
+  },
+  {
+   "revisionId": "bbad4040-4892-44f2-868e-fff67fe5a6cb",
+   "code": "PT-0010",
+   "kind": "shared:Party",
+   "rev": 3,
+   "predecessor": "04f3185f-f595-4460-8983-668a0fb86a58",
+   "at": "2026-11-23T03:00:00.000Z",
+   "reason": "Records the ISO 19650 party type of Fenwick University, which Naledi Mensah acts for (Acting for PR-0004): Appointing Party, as Appointment PR-0001, Appointment PR-0009 and Appointment PR-0011 state.",
+   "body": {
+    "name": "Naledi Mensah",
+    "kind": "individual",
+    "entityRole": "Demand Entity",
+    "iso19650Party": "Appointing Party",
+    "retired": false
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026."
+  }
+ ]
+}

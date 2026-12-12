@@ -1,0 +1,157 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.1.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-carbon",
+ "revision": "A",
+ "title": "Conformance package from the carbon sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "northern-estates",
+ "issuedOn": "2026-08-13T09:00:00.000Z",
+ "asOf": "2026-08-13T09:00:00.000Z",
+ "issuedFrom": {
+  "id": "5c1b9f10-0000-4000-8000-000000000001",
+  "name": "carbon (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "harrow-structural-engineers"
+  }
+ ],
+ "assetUnits": [
+  {
+   "guid": "5c1b9f10-0000-4000-8000-000000000002",
+   "name": "Column line C, ground to level 3",
+   "partOf": "5c1b9f10-0000-4000-8000-000000000001"
+  },
+  {
+   "guid": "5c1b9f10-0000-4000-8000-000000000001",
+   "name": "Structural frame",
+   "identifiers": [
+    {
+     "scheme": "Invented asset number (synthetic)",
+     "issuer": "Invented asset register (synthetic)",
+     "value": "SYN-ASSET-0001"
+    },
+    {
+     "scheme": "Invented property number (synthetic)",
+     "issuer": "Invented property register (synthetic)",
+     "value": "SYN-PROPERTY-0001"
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "northern-estates",
+   "code": "PT-0001",
+   "name": "Northern Estates",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "harrow-structural-engineers",
+   "code": "PT-0002",
+   "name": "Harrow Structural Engineers",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "5c1b9f10-0000-4000-8000-000000000009",
+   "code": "PT-0006",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-08-03T09:00:00.000Z",
+   "body": {
+    "name": "Meridian Facilities Management",
+    "kind": "organisation",
+    "entityRole": "Supply Entity",
+    "descriptor": "operates the frame in utilisation - the custodian, holding the operational risks",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "5c1b9f10-0000-4000-8000-000000000013",
+   "code": "RH-0001",
+   "kind": "shared:AssetRoleHolding",
+   "rev": 1,
+   "at": "2026-08-03T09:00:00.000Z",
+   "about": [
+    "5c1b9f10-0000-4000-8000-000000000001"
+   ],
+   "body": {
+    "partyEntityId": "PT-0001",
+    "unitId": "5c1b9f10-0000-4000-8000-000000000001",
+    "role": "Developer",
+    "uniclassRo": "Ro_10_20",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "5c1b9f10-0000-4000-8000-000000000022",
+   "code": "RH-0008",
+   "kind": "shared:AssetRoleHolding",
+   "rev": 1,
+   "at": "2026-08-03T09:00:00.000Z",
+   "about": [
+    "5c1b9f10-0000-4000-8000-000000000001"
+   ],
+   "body": {
+    "partyEntityId": "PT-0006",
+    "unitId": "5c1b9f10-0000-4000-8000-000000000001",
+    "role": "Operator",
+    "uniclassRo": "Ro_10_40",
+    "retired": false
+   }
+  },
+  {
+   "revisionId": "5c1b9f10-0000-4000-8000-000000000067",
+   "code": "RQ-0001",
+   "kind": "need:Requirement",
+   "rev": 1,
+   "at": "2026-08-03T09:00:00.000Z",
+   "about": [
+    "5c1b9f10-0000-4000-8000-000000000001"
+   ],
+   "body": {
+    "mode": "native",
+    "type": "performance",
+    "statement": "The structural frame shall achieve an embodied carbon intensity of no more than 250 kgCO2e/m2 GIA for lifecycle modules A1 to A3, calculated to the reference method pinned in the project profile, demonstrated at stage 4 sign-off.",
+    "obligatedSubject": "The structural frame",
+    "modality": {
+     "value": "shall",
+     "capture": "confirmed",
+     "source": "person",
+     "parserVersion": 1,
+     "reason": "the statement contains \"shall\"",
+     "proposedAt": "2026-08-03T09:00:00.000Z",
+     "confirmedBy": "PT-0001",
+     "confirmedAt": "2026-08-03T09:00:00.000Z",
+     "proposedBy": "parser"
+    },
+    "conditions": "Calculated to the reference method pinned in the project profile, at stage 4.",
+    "acceptanceCriterion": "At or below 250 kgCO2e/m2 GIA for A1 to A3, recalculated from the issued quantities and factors, within the stated tolerance.",
+    "rationale": "The Purpose sets the direction; this sets the limit the frame is held to.",
+    "source": "Project carbon strategy, revision B",
+    "owner": "PT-0002",
+    "scope": {
+     "unitIds": [
+      "5c1b9f10-0000-4000-8000-000000000001"
+     ]
+    },
+    "expression": "measurable",
+    "autonomy": 2,
+    "state": "draft"
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 1, published 12 December 2026."
+  }
+ ]
+}

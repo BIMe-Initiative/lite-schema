@@ -1,0 +1,1603 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/bimei/lite-s/0.2.0/core.schema.json",
+ "$comment": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026. Generated from lite_s_core 0.2.0. Do not edit. Status: draft below 1.0; may break. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), © 2026 ChangeAgents AEC Pty Ltd. Address: Classes: https://w3id.org/bimei/lite-s/<module>/<name>, with no version; a field has no address of its own. Files: https://w3id.org/bimei/lite-s/<version>/<file>.",
+ "title": "LITE Schema core 0.2.0",
+ "description": "What a LITE Schema package is made of, whatever modules it uses: the package header, who is named, which asset, each record as an exact revision, references that pin a revision, fingerprints and the work reference.",
+ "$ref": "#/$defs/Package",
+ "$defs": {
+  "Guid": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+   "description": "An identifier that survives copying, import, merge and exchange."
+  },
+  "RecordCode": {
+   "type": "string",
+   "pattern": "^[A-Z]{2,3}-[0-9]{1,8}$",
+   "description": "A record's code inside the workspace that minted it, such as RQ-0001. Unique only inside that workspace, so it is never cited without the workspace."
+  },
+  "Fingerprint": {
+   "type": "string",
+   "pattern": "^sha256-[0-9a-f]{64}$",
+   "description": "The sha-256 of exactly the bytes of one file, written as sha256- and 64 lower-case hexadecimal digits. A package never holds its own fingerprint: the receiver records it. A record carries no fingerprint of its own below 1.0."
+  },
+  "RecordKind": {
+   "type": "string",
+   "pattern": "^[a-z][a-z-]*:[A-Z][A-Za-z]+$",
+   "description": "A record kind, written as its module and its class, such as need:Requirement. The modules and their classes are each in a file of their own beside this one, listed in this version's README, https://w3id.org/bimei/lite-s/0.2.0/README.md."
+  },
+  "ExtensionKey": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9-]*:[A-Za-z][A-Za-z0-9]*$",
+   "description": "The name an extension travels under: a profile or module name, a colon, and a key."
+  },
+  "ReadingId": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$",
+   "description": "The id of one reading of a received file, minted once by the session that made the reading. A check receipt is kept under it, so it is a token of letters, digits, hyphens and underscores that a store's key can hold."
+  },
+  "AssetUnitReference": {
+   "type": "string",
+   "description": "An Asset Unit, by its identifier. Every statement field that names only an Asset Unit takes this one type, and one that may name a record or an Asset Unit takes RecordOrAssetUnitReference. A Trace link's Asset Unit end gives the unit's lasting identifier, the one that survives a copy, and only for a unit the package carries. Any other field still gives the issuing workspace's own unit identifier, and it is not checked for being carried."
+  },
+  "RecordOrAssetUnitReference": {
+   "type": "string",
+   "description": "A record by its code, or an Asset Unit by its identifier: a field that may name either, such as what an Asset change is about. Where it names an Asset Unit, it is as an AssetUnitReference is."
+  },
+  "PackageStatus": {
+   "type": "string",
+   "enum": [
+    "draft"
+   ],
+   "description": "Every package below 1.0 says it is a draft."
+  },
+  "OutsideReferenceMatch": {
+   "type": "string",
+   "enum": [
+    "exact",
+    "close",
+    "related"
+   ],
+   "description": "How near the item another scheme gives is to what the record states, in the words the LITE Schema uses for its own mappings. Never broader or narrower: that would be a judgement about the other scheme's hierarchy, which LITE does not keep."
+  },
+  "PackageKind": {
+   "type": "string",
+   "enum": [
+    "message",
+    "view"
+   ],
+   "description": "A package is one organisation's act at one time, or the state of a record on a date. The two are never mixed."
+  },
+  "ActorKind": {
+   "type": "string",
+   "enum": [
+    "individual",
+    "organisation",
+    "machine"
+   ],
+   "description": "The framework does not tell a human from a machine: all three take part the same way."
+  },
+  "EntityRole": {
+   "type": "string",
+   "enum": [
+    "Demand Entity",
+    "Supply Entity"
+   ],
+   "description": "Which side of an exchange an Information Actor sits on. The framework names two; the application's own third value, Owner, is not carried in the core."
+  },
+  "LinkKind": {
+   "type": "string",
+   "enum": [
+    "asserted",
+    "projected",
+    "relation",
+    "field"
+   ],
+   "description": "How two records come to be joined."
+  },
+  "CheckReceiptOutcome": {
+   "type": "string",
+   "enum": [
+    "follows",
+    "doesNotFollow",
+    "notWellFormed",
+    "noProfileClaimed",
+    "profileNotHeld",
+    "notChecked"
+   ],
+   "description": "What one reading of a received file found. It says whether the file is well formed against what it claims, and nothing more: never that it passed, is valid or is compliant."
+  },
+  "CheckReceiptCheck": {
+   "type": "string",
+   "enum": [
+    "incoming",
+    "profile"
+   ],
+   "description": "A check one reading ran, in the order it ran them."
+  },
+  "CheckReceiptStop": {
+   "type": "string",
+   "enum": [
+    "reading",
+    "version",
+    "the package",
+    "the records",
+    "the rules between records"
+   ],
+   "description": "The step the core check stopped at, in the check's own words."
+  },
+  "CheckReceiptNotCheckedBecause": {
+   "type": "string",
+   "enum": [
+    "noSchema"
+   ],
+   "description": "Why one reading checked nothing."
+  },
+  "CheckReceiptState": {
+   "type": "string",
+   "enum": [
+    "kept",
+    "unconfirmed",
+    "notKept"
+   ],
+   "description": "What is known of whether a reading's check receipt was kept."
+  },
+  "CheckReceiptNotKeptReason": {
+   "type": "string",
+   "enum": [
+    "storeOff",
+    "notPermitted",
+    "refused",
+    "rateLimited",
+    "notDurable",
+    "storeUnavailable",
+    "tooLarge",
+    "notWritten"
+   ],
+   "description": "Why a reading's check receipt was not kept."
+  },
+  "Package": {
+   "type": "object",
+   "description": "One file that travels between organisations or systems. Nothing in it is a live address into the system that wrote it. It carries no signature: one is made over the file from outside it, by a method a profile names.",
+   "properties": {
+    "schema": {
+     "type": "string",
+     "const": "LITE-S"
+    },
+    "schemaVersion": {
+     "type": "string",
+     "pattern": "^0\\.[0-9]+\\.[0-9]+$",
+     "description": "The version of the core this package is written to."
+    },
+    "status": {
+     "$ref": "#/$defs/PackageStatus"
+    },
+    "profile": {
+     "$ref": "#/$defs/ProfileClaim",
+     "description": "The profile this package claims to follow, if any."
+    },
+    "id": {
+     "type": "string",
+     "description": "The name the package travels under, given by its issuer."
+    },
+    "revision": {
+     "type": "string",
+     "description": "The issuer's revision of this package. A correction is the same id at a later revision, and both are kept."
+    },
+    "title": {
+     "type": "string"
+    },
+    "kind": {
+     "$ref": "#/$defs/PackageKind"
+    },
+    "issuedBy": {
+     "type": "string",
+     "description": "The id of the Information Actor, among those this package carries, who issued it."
+    },
+    "issuedOn": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "issuedFrom": {
+     "$ref": "#/$defs/Workspace"
+    },
+    "asOf": {
+     "type": "string",
+     "format": "date-time",
+     "description": "For a view: the moment the record is shown as it stood."
+    },
+    "sentTo": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Recipient"
+     },
+     "minItems": 1
+    },
+    "replaces": {
+     "$ref": "#/$defs/PackageCitation"
+    },
+    "assetUnits": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AssetUnitCitation"
+     },
+     "description": "The assets this package is about. A package may be about none."
+    },
+    "actors": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/InformationActor"
+     },
+     "minItems": 1
+    },
+    "records": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RecordRevision"
+     }
+    },
+    "workReferences": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/WorkReference"
+     }
+    },
+    "extensions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Extension"
+     },
+     "description": "What a module or profile adds beside the core. A reader that does not know an extension keeps it and says so; it never drops it silently, and never guesses at it."
+    }
+   },
+   "required": [
+    "schema",
+    "schemaVersion",
+    "status",
+    "id",
+    "revision",
+    "title",
+    "kind",
+    "issuedBy",
+    "issuedOn",
+    "issuedFrom",
+    "sentTo",
+    "actors"
+   ],
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "description": "A view says which moment it shows.",
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "view"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "asOf"
+      ]
+     }
+    }
+   ]
+  },
+  "ProfileClaim": {
+   "type": "object",
+   "description": "A profile is a named selection of modules with tighter rules and a version of its own.",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "exchange": {
+     "type": "string",
+     "description": "Which of the profile's exchanges this package is, by the name the profile gives it, where the profile has more than one."
+    }
+   },
+   "required": [
+    "name",
+    "version"
+   ],
+   "additionalProperties": false
+  },
+  "Workspace": {
+   "type": "object",
+   "description": "The workspace that minted the codes this package uses. Codes are unique only inside it, and a copied workspace renumbers its Asset Units.",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/Guid"
+    },
+    "name": {
+     "type": "string"
+    },
+    "system": {
+     "type": "string",
+     "description": "The software that keeps the workspace, by name."
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "system"
+   ],
+   "additionalProperties": false
+  },
+  "Recipient": {
+   "type": "object",
+   "properties": {
+    "actor": {
+     "type": "string",
+     "description": "The id of an Information Actor this package carries."
+    },
+    "readWith": {
+     "type": "string",
+     "description": "The software the recipient is expected to read it with, by name."
+    }
+   },
+   "required": [
+    "actor"
+   ],
+   "additionalProperties": false
+  },
+  "PackageCitation": {
+   "type": "object",
+   "description": "Another package, cited by its id and revision, with its fingerprint where the citer recorded one.",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "revision": {
+     "type": "string"
+    },
+    "fingerprint": {
+     "$ref": "#/$defs/Fingerprint"
+    }
+   },
+   "required": [
+    "id",
+    "revision"
+   ],
+   "additionalProperties": false
+  },
+  "InformationActor": {
+   "type": "object",
+   "description": "A person, an organisation or a machine taking part. The application records one as a Party.",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The name this package uses for the actor in its own references."
+    },
+    "code": {
+     "$ref": "#/$defs/RecordCode",
+     "description": "The issuing workspace's code for the actor, where it has one. Packages from one workspace join on it."
+    },
+    "name": {
+     "type": "string"
+    },
+    "kind": {
+     "$ref": "#/$defs/ActorKind"
+    },
+    "entityRole": {
+     "$ref": "#/$defs/EntityRole"
+    },
+    "actingFor": {
+     "type": "string",
+     "description": "The id of the Information Actor this one acts for. A machine always names one."
+    },
+    "capacity": {
+     "type": "string",
+     "description": "In what capacity the actor takes part here, in words."
+    },
+    "identifiers": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/OutsideIdentifier"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "kind"
+   ],
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "description": "A machine acts for a named person or organisation.",
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "machine"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "actingFor"
+      ]
+     }
+    }
+   ]
+  },
+  "OutsideIdentifier": {
+   "type": "object",
+   "description": "An identifier somebody other than the issuing workspace gave to an actor or an asset. The issuing workspace never mints or re-issues one.",
+   "properties": {
+    "scheme": {
+     "type": "string",
+     "description": "The scheme, by its address where it has one. A Legal Entity Identifier uses http://standards.iso.org/iso/17442."
+    },
+    "issuer": {
+     "type": "string"
+    },
+    "value": {
+     "type": "string"
+    },
+    "validFrom": {
+     "type": "string",
+     "format": "date"
+    },
+    "validUntil": {
+     "type": "string",
+     "format": "date"
+    }
+   },
+   "required": [
+    "scheme",
+    "issuer",
+    "value"
+   ],
+   "additionalProperties": false
+  },
+  "OutsideReference": {
+   "type": "object",
+   "description": "Where a scheme outside LITE gives a code to what a record states, such as an organisation's information requirement numbered OIR13. The record keeps the scheme's code beside its own, never in place of it. LITE mints no code in another scheme.",
+   "properties": {
+    "scheme": {
+     "type": "string",
+     "description": "The scheme, by its address where it has one, and otherwise by its name."
+    },
+    "code": {
+     "type": "string",
+     "description": "The code the scheme itself gives the item."
+    },
+    "words": {
+     "type": "string",
+     "description": "The scheme's own words for the item, where the record gives them."
+    },
+    "match": {
+     "$ref": "#/$defs/OutsideReferenceMatch",
+     "description": "How near the scheme's item is to what the record states."
+    }
+   },
+   "required": [
+    "scheme",
+    "code",
+    "match"
+   ],
+   "additionalProperties": false
+  },
+  "AssetUnitCitation": {
+   "type": "object",
+   "description": "An Asset Unit, cited by the identifier that survives a copy, with the names other systems use for it.",
+   "properties": {
+    "guid": {
+     "$ref": "#/$defs/Guid"
+    },
+    "name": {
+     "type": "string"
+    },
+    "partOf": {
+     "$ref": "#/$defs/Guid",
+     "description": "The Asset Unit this one belongs to, where the package says so."
+    },
+    "identifiers": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/OutsideIdentifier"
+     }
+    }
+   },
+   "required": [
+    "guid",
+    "name"
+   ],
+   "additionalProperties": false
+  },
+  "RecordRevision": {
+   "type": "object",
+   "description": "One record, as one exact revision. Nothing is edited in place: a correction, a withdrawal and a replacement are each a further revision.",
+   "properties": {
+    "revisionId": {
+     "$ref": "#/$defs/Guid",
+     "description": "The identifier of this revision. It is what a pin names."
+    },
+    "code": {
+     "$ref": "#/$defs/RecordCode",
+     "description": "The record's code in the issuing workspace. Every revision of one record carries the same code."
+    },
+    "kind": {
+     "$ref": "#/$defs/RecordKind"
+    },
+    "rev": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "predecessor": {
+     "$ref": "#/$defs/Guid",
+     "description": "The revision this one follows. Absent on a first revision."
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "by": {
+     "type": "string",
+     "description": "The id of the Information Actor who wrote this revision: the Party the writer's signed-in identity was bound to when it was written. Left out where the issuing workspace did not record one, which says the writer was not recorded; nobody is named in their place. Software adds facts, such as a fingerprint; a judgement always carries a person or an organisation."
+    },
+    "reason": {
+     "type": "string",
+     "description": "Why this revision was written, where it follows another."
+    },
+    "about": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Guid"
+     },
+     "description": "The Asset Units this record is about, each carried in assetUnits."
+    },
+    "body": {
+     "description": "The record itself, in the shape its module defines."
+    },
+    "extensions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Extension"
+     },
+     "description": "What a module, a profile or the issuing system adds beside this revision's body, each under a key that says whose it is. A record of a loosened kind carries LITE's own part here, under lite-p:record. A reader that does not know an extension keeps it and says so; it never drops it silently, and never guesses at it."
+    }
+   },
+   "required": [
+    "revisionId",
+    "code",
+    "kind",
+    "rev",
+    "at",
+    "body"
+   ],
+   "additionalProperties": false
+  },
+  "RevisionReference": {
+   "type": "object",
+   "description": "A reference that names one exact revision of a record, so what was relied on cannot drift.",
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/RecordCode"
+    },
+    "revisionId": {
+     "$ref": "#/$defs/Guid"
+    },
+    "workspace": {
+     "$ref": "#/$defs/Guid",
+     "description": "The workspace that minted the code, where it is not the package's own."
+    }
+   },
+   "required": [
+    "code",
+    "revisionId"
+   ],
+   "additionalProperties": false
+  },
+  "WorkReference": {
+   "type": "object",
+   "description": "How a report written by another system cites the work it relies on. It carries identifiers and a fingerprint, never a live address.",
+   "properties": {
+    "assetUnit": {
+     "$ref": "#/$defs/Guid"
+    },
+    "workspace": {
+     "$ref": "#/$defs/Guid"
+    },
+    "edition": {
+     "$ref": "#/$defs/RecordCode",
+     "description": "The Edition: what the document said when it was issued. An Edition carries no fingerprint."
+    },
+    "documentExport": {
+     "$ref": "#/$defs/RecordCode",
+     "description": "The Document export: the file written from the Edition."
+    },
+    "fingerprint": {
+     "$ref": "#/$defs/Fingerprint",
+     "description": "The fingerprint of the Document export's file."
+    },
+    "reliedOnBy": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The record in this package that relies on the work, where the package says which: such as the Information Packet that holds a certificate. Left out where the reference is the package's as a whole."
+    }
+   },
+   "required": [
+    "assetUnit",
+    "workspace",
+    "edition",
+    "documentExport",
+    "fingerprint"
+   ],
+   "additionalProperties": false
+  },
+  "Extension": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "$ref": "#/$defs/ExtensionKey"
+    },
+    "value": {}
+   },
+   "required": [
+    "key",
+    "value"
+   ],
+   "additionalProperties": false
+  },
+  "CheckReceipt": {
+   "type": "object",
+   "description": "What one reading of a received LITE Schema exchange file found, kept so the check can be run again: what came in, what it was checked with, every answer the checks gave with a verdict key, and when the reading ran. It holds no byte of the file and never says the file passed. Carried by no package until a profile allows it, through a carrier the LITE Schema defines first. A packet names one by a CheckReceiptReference. A receipt is checked against this class directly.",
+   "properties": {
+    "shape": {
+     "type": "string",
+     "const": "lite-check-receipt/1",
+     "description": "The receipt's own shape and its version."
+    },
+    "id": {
+     "$ref": "#/$defs/ReadingId",
+     "description": "The reading's id, minted once by the session that made the reading."
+    },
+    "input": {
+     "$ref": "#/$defs/CheckReceiptInput",
+     "description": "What came in."
+    },
+    "checkedWith": {
+     "$ref": "#/$defs/CheckReceiptCheckedWith",
+     "description": "What the file was checked with. Left out where no check ran."
+    },
+    "result": {
+     "$ref": "#/$defs/CheckReceiptResult",
+     "description": "What the checks answered."
+    },
+    "checkedAt": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When the reading ran, by the clock of the session that made it."
+    }
+   },
+   "required": [
+    "shape",
+    "id",
+    "input",
+    "result",
+    "checkedAt"
+   ],
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "description": "Where no check ran, the receipt names nothing it was checked with.",
+     "if": {
+      "properties": {
+       "result": {
+        "properties": {
+         "outcome": {
+          "const": "notChecked"
+         }
+        },
+        "required": [
+         "outcome"
+        ]
+       }
+      },
+      "required": [
+       "result"
+      ]
+     },
+     "then": {
+      "properties": {
+       "shape": {},
+       "id": {},
+       "input": {},
+       "result": {},
+       "checkedAt": {}
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "description": "Where a check ran, the receipt says what it was checked with.",
+     "if": {
+      "properties": {
+       "result": {
+        "properties": {
+         "outcome": {
+          "enum": [
+           "follows",
+           "doesNotFollow",
+           "notWellFormed",
+           "noProfileClaimed",
+           "profileNotHeld"
+          ]
+         }
+        },
+        "required": [
+         "outcome"
+        ]
+       }
+      },
+      "required": [
+       "result"
+      ]
+     },
+     "then": {
+      "required": [
+       "checkedWith"
+      ]
+     }
+    }
+   ]
+  },
+  "CheckReceiptInput": {
+   "type": "object",
+   "description": "What came in: the bytes as received, by their fingerprint, the name and size they arrived with, where the store holds them, when the drop was staged, and what the file says about itself.",
+   "properties": {
+    "fingerprint": {
+     "$ref": "#/$defs/Fingerprint",
+     "description": "The fingerprint of exactly the bytes as received, before any decoding."
+    },
+    "filename": {
+     "type": "string",
+     "description": "The name the file arrived under."
+    },
+    "size": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Its size in bytes."
+    },
+    "storeReference": {
+     "type": "string",
+     "pattern": "^lite-packet:[^/\\s]+/sha256-[0-9a-f]{64}$",
+     "description": "Where the packet store holds the same bytes: the project, then the same fingerprint."
+    },
+    "arrivedAt": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When the drop was staged, by the clock of the session that received it, never the check's."
+    },
+    "stated": {
+     "$ref": "#/$defs/CheckReceiptStated",
+     "description": "What the file says about itself, where it is well typed. Left out where it says nothing well typed."
+    }
+   },
+   "required": [
+    "fingerprint",
+    "filename",
+    "size",
+    "storeReference",
+    "arrivedAt"
+   ],
+   "additionalProperties": false
+  },
+  "CheckReceiptStated": {
+   "type": "object",
+   "description": "What a received file says about itself, copied only where each value has the type the core gives it. A value of another type is left out, and so is a list or an object with nothing well typed in it. It is the file's statement, never this reader's.",
+   "properties": {
+    "schemaVersion": {
+     "type": "string",
+     "description": "The version of the LITE Schema the file says it is written to."
+    },
+    "profile": {
+     "$ref": "#/$defs/CheckReceiptProfileClaim",
+     "description": "The profile the file claims."
+    },
+    "id": {
+     "type": "string",
+     "description": "The name the file says it travels under."
+    },
+    "revision": {
+     "type": "string",
+     "description": "The file's revision, as it states it."
+    },
+    "kind": {
+     "type": "string",
+     "description": "Whether the file says it is a message or a view, in its own word."
+    },
+    "issuedOn": {
+     "type": "string",
+     "description": "When the file says it was issued, as it states it."
+    },
+    "sender": {
+     "$ref": "#/$defs/CheckReceiptSender",
+     "description": "Who the file says sent it."
+    }
+   },
+   "required": [],
+   "additionalProperties": false,
+   "anyOf": [
+    {
+     "required": [
+      "schemaVersion"
+     ]
+    },
+    {
+     "required": [
+      "profile"
+     ]
+    },
+    {
+     "required": [
+      "id"
+     ]
+    },
+    {
+     "required": [
+      "revision"
+     ]
+    },
+    {
+     "required": [
+      "kind"
+     ]
+    },
+    {
+     "required": [
+      "issuedOn"
+     ]
+    },
+    {
+     "required": [
+      "sender"
+     ]
+    }
+   ]
+  },
+  "CheckReceiptProfileClaim": {
+   "type": "object",
+   "description": "A profile claim as a file states it: the profile's name, its version and the exchange, each where it is a string.",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "The profile's name."
+    },
+    "version": {
+     "type": "string",
+     "description": "The profile's version."
+    },
+    "exchange": {
+     "type": "string",
+     "description": "Which of the profile's exchanges the file says it is."
+    }
+   },
+   "required": [],
+   "additionalProperties": false,
+   "anyOf": [
+    {
+     "required": [
+      "name"
+     ]
+    },
+    {
+     "required": [
+      "version"
+     ]
+    },
+    {
+     "required": [
+      "exchange"
+     ]
+    }
+   ]
+  },
+  "CheckReceiptSender": {
+   "type": "object",
+   "description": "Who a received file says sent it, as the file states it: names, a kind and identifiers, and no code of the sending workspace.",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "The sender's name."
+    },
+    "kind": {
+     "type": "string",
+     "description": "The kind of actor the file says the sender is, in its own word."
+    },
+    "identifiers": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/CheckReceiptIdentifier"
+     },
+     "minItems": 1,
+     "description": "The sender's outside identifiers."
+    },
+    "actingFor": {
+     "$ref": "#/$defs/CheckReceiptActingFor",
+     "description": "Whom the file says the sender acts for."
+    },
+    "issuedFrom": {
+     "$ref": "#/$defs/CheckReceiptIssuedFrom",
+     "description": "Where the file says it was issued from."
+    }
+   },
+   "required": [],
+   "additionalProperties": false,
+   "anyOf": [
+    {
+     "required": [
+      "name"
+     ]
+    },
+    {
+     "required": [
+      "kind"
+     ]
+    },
+    {
+     "required": [
+      "identifiers"
+     ]
+    },
+    {
+     "required": [
+      "actingFor"
+     ]
+    },
+    {
+     "required": [
+      "issuedFrom"
+     ]
+    }
+   ]
+  },
+  "CheckReceiptIdentifier": {
+   "type": "object",
+   "description": "An outside identifier as a file states it: its scheme, its issuer and its value.",
+   "properties": {
+    "scheme": {
+     "type": "string"
+    },
+    "issuer": {
+     "type": "string"
+    },
+    "value": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "scheme",
+    "issuer",
+    "value"
+   ],
+   "additionalProperties": false
+  },
+  "CheckReceiptActingFor": {
+   "type": "object",
+   "description": "Whom a file's sender acts for, as the file states it.",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Their name."
+    },
+    "identifiers": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/CheckReceiptIdentifier"
+     },
+     "minItems": 1,
+     "description": "Their outside identifiers."
+    }
+   },
+   "required": [],
+   "additionalProperties": false,
+   "anyOf": [
+    {
+     "required": [
+      "name"
+     ]
+    },
+    {
+     "required": [
+      "identifiers"
+     ]
+    }
+   ]
+  },
+  "CheckReceiptIssuedFrom": {
+   "type": "object",
+   "description": "Where a file says it was issued from: the workspace's name and the software that keeps it.",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "The workspace's name."
+    },
+    "system": {
+     "type": "string",
+     "description": "The software that keeps it, by name."
+    }
+   },
+   "required": [],
+   "additionalProperties": false,
+   "anyOf": [
+    {
+     "required": [
+      "name"
+     ]
+    },
+    {
+     "required": [
+      "system"
+     ]
+    }
+   ]
+  },
+  "CheckReceiptCheckedWith": {
+   "type": "object",
+   "description": "What a file was checked with: the LITE Schema version and the profiles the reader held, the spec file's fingerprint, the check rules version and the build.",
+   "properties": {
+    "liteSchema": {
+     "type": "string",
+     "description": "The version of the LITE Schema the reader held."
+    },
+    "profiles": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/CheckReceiptHeldProfile"
+     },
+     "description": "Every profile the reader held, by name and version."
+    },
+    "spec": {
+     "$ref": "#/$defs/Fingerprint",
+     "description": "The fingerprint of the spec file the reader was handed. Left out where none was sent with it, or none in its form."
+    },
+    "checkRules": {
+     "type": "string",
+     "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+     "description": "The check rules version: the rules the file was checked by."
+    },
+    "build": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{7,64}$",
+     "description": "The commit stamped into the build that ran the check. Left out where the build carries none, or none in its form."
+    }
+   },
+   "required": [
+    "liteSchema",
+    "profiles",
+    "checkRules"
+   ],
+   "additionalProperties": false
+  },
+  "CheckReceiptHeldProfile": {
+   "type": "object",
+   "description": "A profile the reader held, by name and version.",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "version"
+   ],
+   "additionalProperties": false
+  },
+  "CheckReceiptResult": {
+   "type": "object",
+   "description": "What the checks answered: the outcome, which checks ran, the verdict key, and every answer as the checks gave it. Which parts are there depends on the outcome.",
+   "properties": {
+    "outcome": {
+     "$ref": "#/$defs/CheckReceiptOutcome",
+     "description": "What the reading found."
+    },
+    "ran": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/CheckReceiptCheck"
+     },
+     "description": "The checks that ran, in order. None where no check ran."
+    },
+    "key": {
+     "$ref": "#/$defs/CheckReceiptKey",
+     "description": "The verdict key: a summary for people and for sorting. It never decides alone that two runs are the same."
+    },
+    "profile": {
+     "$ref": "#/$defs/CheckReceiptProfileClaim",
+     "description": "The profile checked against, or the claim the reader did not hold, as the file states it."
+    },
+    "incoming": {
+     "$ref": "#/$defs/CheckReceiptIncoming",
+     "description": "The core check's answer, as it gave it."
+    },
+    "profileProblems": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Every line the profile check returned, as it returned it."
+    },
+    "notCheckedBecause": {
+     "$ref": "#/$defs/CheckReceiptNotCheckedBecause",
+     "description": "Why nothing was checked."
+    }
+   },
+   "required": [
+    "outcome",
+    "ran",
+    "key"
+   ],
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "description": "A file that follows: both checks ran, with nothing found.",
+     "if": {
+      "properties": {
+       "outcome": {
+        "const": "follows"
+       }
+      },
+      "required": [
+       "outcome"
+      ]
+     },
+     "then": {
+      "required": [
+       "profile",
+       "incoming",
+       "profileProblems"
+      ],
+      "properties": {
+       "outcome": {},
+       "ran": {
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "key": {
+        "properties": {
+         "outcome": {
+          "const": "follows"
+         },
+         "rules": {
+          "maxItems": 0
+         }
+        },
+        "additionalProperties": false
+       },
+       "profile": {},
+       "incoming": {
+        "properties": {
+         "problems": {
+          "maxItems": 0
+         },
+         "more": {
+          "const": 0
+         }
+        }
+       },
+       "profileProblems": {
+        "maxItems": 0
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "description": "A file that does not follow: both checks ran, the core check found nothing, the profile check something.",
+     "if": {
+      "properties": {
+       "outcome": {
+        "const": "doesNotFollow"
+       }
+      },
+      "required": [
+       "outcome"
+      ]
+     },
+     "then": {
+      "required": [
+       "profile",
+       "incoming",
+       "profileProblems"
+      ],
+      "properties": {
+       "outcome": {},
+       "ran": {
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "key": {
+        "properties": {
+         "outcome": {
+          "const": "doesNotFollow"
+         },
+         "rules": {}
+        },
+        "additionalProperties": false
+       },
+       "profile": {},
+       "incoming": {
+        "properties": {
+         "problems": {
+          "maxItems": 0
+         },
+         "more": {
+          "const": 0
+         }
+        }
+       },
+       "profileProblems": {
+        "minItems": 1
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "description": "A file that is not well formed: the core check ran, and stopped where it found something.",
+     "if": {
+      "properties": {
+       "outcome": {
+        "const": "notWellFormed"
+       }
+      },
+      "required": [
+       "outcome"
+      ]
+     },
+     "then": {
+      "required": [
+       "incoming"
+      ],
+      "properties": {
+       "outcome": {},
+       "ran": {
+        "items": {
+         "const": "incoming"
+        },
+        "minItems": 1,
+        "maxItems": 1
+       },
+       "key": {
+        "required": [
+         "stoppedAt"
+        ],
+        "properties": {
+         "outcome": {
+          "const": "notWellFormed"
+         }
+        }
+       },
+       "incoming": {
+        "properties": {
+         "problems": {
+          "minItems": 1
+         }
+        }
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "description": "A file that claims no profile: the core check ran, with nothing found.",
+     "if": {
+      "properties": {
+       "outcome": {
+        "const": "noProfileClaimed"
+       }
+      },
+      "required": [
+       "outcome"
+      ]
+     },
+     "then": {
+      "required": [
+       "incoming"
+      ],
+      "properties": {
+       "outcome": {},
+       "ran": {
+        "items": {
+         "const": "incoming"
+        },
+        "minItems": 1,
+        "maxItems": 1
+       },
+       "key": {
+        "properties": {
+         "outcome": {
+          "const": "noProfileClaimed"
+         },
+         "rules": {
+          "maxItems": 0
+         }
+        },
+        "additionalProperties": false
+       },
+       "incoming": {
+        "properties": {
+         "problems": {
+          "maxItems": 0
+         },
+         "more": {
+          "const": 0
+         }
+        }
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "description": "A file that claims a profile the reader did not hold: the core check ran, with nothing found, and the claim is kept as the file states it.",
+     "if": {
+      "properties": {
+       "outcome": {
+        "const": "profileNotHeld"
+       }
+      },
+      "required": [
+       "outcome"
+      ]
+     },
+     "then": {
+      "required": [
+       "profile",
+       "incoming"
+      ],
+      "properties": {
+       "outcome": {},
+       "ran": {
+        "items": {
+         "const": "incoming"
+        },
+        "minItems": 1,
+        "maxItems": 1
+       },
+       "key": {
+        "properties": {
+         "outcome": {
+          "const": "profileNotHeld"
+         },
+         "rules": {
+          "maxItems": 0
+         }
+        },
+        "additionalProperties": false
+       },
+       "profile": {},
+       "incoming": {
+        "properties": {
+         "problems": {
+          "maxItems": 0
+         },
+         "more": {
+          "const": 0
+         }
+        }
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "description": "A reading that checked nothing: no check ran, and the receipt says why.",
+     "if": {
+      "properties": {
+       "outcome": {
+        "const": "notChecked"
+       }
+      },
+      "required": [
+       "outcome"
+      ]
+     },
+     "then": {
+      "required": [
+       "notCheckedBecause"
+      ],
+      "properties": {
+       "outcome": {},
+       "ran": {
+        "maxItems": 0
+       },
+       "key": {
+        "properties": {
+         "outcome": {
+          "const": "notChecked"
+         },
+         "rules": {
+          "maxItems": 0
+         }
+        },
+        "additionalProperties": false
+       },
+       "notCheckedBecause": {}
+      },
+      "additionalProperties": false
+     }
+    }
+   ]
+  },
+  "CheckReceiptKey": {
+   "type": "object",
+   "description": "The verdict key: the outcome, the step the core check stopped at where it stopped, and the rule numbers its answers name. A run that did not stop has no stoppedAt.",
+   "properties": {
+    "outcome": {
+     "$ref": "#/$defs/CheckReceiptOutcome",
+     "description": "The outcome, as the result gives it."
+    },
+    "stoppedAt": {
+     "$ref": "#/$defs/CheckReceiptStop",
+     "description": "The step the core check stopped at, where it stopped."
+    },
+    "rules": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Z]+-[0-9]+$"
+     },
+     "description": "The rule numbers the answers name at their start, each once, sorted by their run and then by number. An answer that names no rule adds none."
+    }
+   },
+   "required": [
+    "outcome",
+    "rules"
+   ],
+   "additionalProperties": false
+  },
+  "CheckReceiptIncoming": {
+   "type": "object",
+   "description": "The core check's answer, as it gave it: up to two hundred sentences in its order, and how many more it found.",
+   "properties": {
+    "problems": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 200,
+     "description": "The sentences the core check returned, in its order."
+    },
+    "more": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "How many more it found and did not return."
+    }
+   },
+   "required": [
+    "problems",
+    "more"
+   ],
+   "additionalProperties": false
+  },
+  "CheckReceiptReference": {
+   "type": "object",
+   "description": "Names one check receipt from outside it: the project and the reading that find it, what is known of whether it was kept, and the day this was recorded. It holds no part of the receipt, and says nothing of what the check found.",
+   "properties": {
+    "project": {
+     "type": "string",
+     "pattern": "^[^/\\s]+$",
+     "description": "The project whose packet store keeps, or was asked to keep, the receipt."
+    },
+    "id": {
+     "$ref": "#/$defs/ReadingId",
+     "description": "The reading's id. With the project, it finds the receipt whatever the state."
+    },
+    "state": {
+     "$ref": "#/$defs/CheckReceiptState",
+     "description": "What is known of whether the receipt was kept."
+    },
+    "fingerprint": {
+     "$ref": "#/$defs/Fingerprint",
+     "description": "The fingerprint of the kept receipt's canonical form. Only on a receipt that was kept."
+    },
+    "reason": {
+     "$ref": "#/$defs/CheckReceiptNotKeptReason",
+     "description": "Why the receipt was not kept. Only on one that was not."
+    },
+    "recordedOn": {
+     "type": "string",
+     "format": "date",
+     "description": "The day this was recorded."
+    }
+   },
+   "required": [
+    "project",
+    "id",
+    "state",
+    "recordedOn"
+   ],
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "description": "A kept receipt is named with its fingerprint, and no reason.",
+     "if": {
+      "properties": {
+       "state": {
+        "const": "kept"
+       }
+      },
+      "required": [
+       "state"
+      ]
+     },
+     "then": {
+      "required": [
+       "fingerprint"
+      ],
+      "properties": {
+       "project": {},
+       "id": {},
+       "state": {},
+       "fingerprint": {},
+       "recordedOn": {}
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "description": "Whether an unconfirmed receipt was kept is not known: it carries neither a fingerprint nor a reason.",
+     "if": {
+      "properties": {
+       "state": {
+        "const": "unconfirmed"
+       }
+      },
+      "required": [
+       "state"
+      ]
+     },
+     "then": {
+      "properties": {
+       "project": {},
+       "id": {},
+       "state": {},
+       "recordedOn": {}
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "description": "A receipt not kept says why, and has no fingerprint.",
+     "if": {
+      "properties": {
+       "state": {
+        "const": "notKept"
+       }
+      },
+      "required": [
+       "state"
+      ]
+     },
+     "then": {
+      "required": [
+       "reason"
+      ],
+      "properties": {
+       "project": {},
+       "id": {},
+       "state": {},
+       "reason": {},
+       "recordedOn": {}
+      },
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ }
+}

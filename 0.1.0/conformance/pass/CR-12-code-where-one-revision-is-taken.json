@@ -1,0 +1,100 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.1.0",
+ "status": "draft",
+ "id": "LITE-S-CONFORMANCE-worked-claim",
+ "revision": "A",
+ "title": "Conformance package from the worked-claim sample (synthetic)",
+ "kind": "view",
+ "issuedBy": "synthetic-project-specifier",
+ "issuedOn": "2026-09-23T01:00:00.000Z",
+ "asOf": "2026-09-23T01:00:00.000Z",
+ "issuedFrom": {
+  "id": "76830cbb-c3d6-400d-8bc6-fa52095c2703",
+  "name": "worked-claim (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "synthetic-installation-recorder"
+  }
+ ],
+ "actors": [
+  {
+   "id": "synthetic-project-specifier",
+   "code": "PT-0001",
+   "name": "Synthetic project specifier",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "synthetic-installation-recorder",
+   "code": "PT-0002",
+   "name": "Synthetic installation recorder",
+   "kind": "individual",
+   "entityRole": "Demand Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "54eff307-cee8-4abb-878e-e046180224db",
+   "code": "RQ-0001",
+   "kind": "need:Requirement",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "mode": "native",
+    "type": "functional",
+    "statement": "Synthetic door assembly 1 shall have applicable product evidence.",
+    "obligatedSubject": "Synthetic door assembly 1",
+    "modality": {
+     "value": "shall",
+     "capture": "confirmed",
+     "source": "person",
+     "confirmedBy": "PT-0001"
+    },
+    "acceptanceCriterion": "Exact specified type and installed identity, current declaration and expressly equivalent configuration supported by cited review evidence.",
+    "owner": "PT-0001",
+    "scope": {
+     "unitIds": [
+      "synthetic-door-1"
+     ]
+    },
+    "expression": "prose",
+    "state": "approved"
+   }
+  },
+  {
+   "revisionId": "ddce3501-7e1b-4c84-84ad-df9cddfd381c",
+   "code": "TL-0001",
+   "kind": "shared:TraceLink",
+   "rev": 1,
+   "at": "2026-09-22T08:00:00.000Z",
+   "body": {
+    "predicate": "derives-from",
+    "source": {
+     "kind": "Requirement",
+     "entityId": "RQ-0001"
+    },
+    "target": {
+     "kind": "Purpose",
+     "entityId": "PI-001"
+    },
+    "sourceRevision": {
+     "code": "RQ-0001",
+     "revisionId": "54eff307-cee8-4abb-878e-e046180224db"
+    },
+    "targetRevision": "synthetic-revision-4",
+    "rationale": "Synthetic product applicability review.",
+    "assertedBy": "PT-0001",
+    "state": "asserted"
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.1.0, release 1, published 12 December 2026."
+  }
+ ]
+}

@@ -1,0 +1,523 @@
+<!doctype html>
+<!-- Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026. -->
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LITE Schema shared terms</title><style>:root{--bg:#fbfaf7;--fg:#1d2327;--muted:#59626a;--line:#d9d6cf;--accent:#1f5f73;--panel:#f1efe9}
+@media (prefers-color-scheme:dark){:root{--bg:#14181b;--fg:#e6e3dc;--muted:#a3abb2;--line:#2f363b;--accent:#7fc0d4;--panel:#1c2125}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:56rem;margin:0 auto;padding:2rem 1rem 4rem}a{color:var(--accent)}h1{font-size:1.9rem;margin:.2rem 0 1rem}h2{margin-top:2.2rem;font-size:1.25rem}
+h3{margin:1.8rem 0 .3rem;font-size:1.05rem}.draft{border:1px solid var(--line);background:var(--panel);padding:.7rem .9rem;border-radius:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.4rem .5rem;vertical-align:top}
+code{font-size:.9em;overflow-wrap:anywhere}ul{padding-left:1.2rem}.wrap{overflow-x:auto}
+tr:has(+tr.outside) td{border-bottom:0}tr.outside td{padding-top:0;font-size:.88rem;color:var(--muted)}td:first-child code{white-space:nowrap;overflow-wrap:normal}p.outside{font-size:.93rem;color:var(--muted)}</style></head>
+<body><main>
+<p class="muted"><a href="https://w3id.org/bimei/lite-s/">LITE Schema</a> · terms of the shared module · version 0.3.0</p>
+<h1>LITE Schema Shared records module</h1>
+<p class="draft">Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026.</p>
+<p>The record kinds of the Shared records module. A record of a loosened kind (Party, AssetRoleHolding, PartyRelationship, AssetExternalIdentifier, TraceLink, Edition, DocumentExport) travels as a statement another tool can make in its own terms, with LITE's own fields, where it has any, beside it in the revision's extension lite-p:record.</p>
+<p>Where a class or field matches a term of the BIM Dictionary, the term is named beside it with how close the match is (exact, close or related) and links to the term's own address. The terms were read from the dictionary's release 2026.12.8. A product word is a LITE Schema word the dictionary has no entry for.</p>
+<p>Each class below has one address with no version, <code>https://w3id.org/bimei/lite-s/shared/&lt;name&gt;</code>. A field has no address of its own: it is listed in its class's table. What a field holds, where it has a description, and what each value of a list means are said in the LinkML file. The files of this version are <a href="https://w3id.org/bimei/lite-s/0.3.0/shared.linkml.yaml">shared.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.3.0/shared.schema.json">shared.schema.json</a>.</p>
+<h2 id="Anything">Anything</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/Anything</code></p>
+<h2 id="Party">Party</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/Party</code> · shown in the LITE platform as Party</p>
+<p>A person, organisation or machine taking part in the workspace.</p>
+<p class="dict">BIM Dictionary: close: <a href="https://w3id.org/bimei/term/actor">Actor</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kind</code></td><td><code>PartyKindValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>entityRole</code></td><td><code>PartyEntityRoleValues</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/demand-entity">Demand Entity</a>; close: <a href="https://w3id.org/bimei/term/supply-entity">Supply Entity</a></td></tr>
+<tr><td><code>iso19650Party</code></td><td><code>PartyIso19650PartyValues</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/appointing-party">Appointing Party</a>; close: <a href="https://w3id.org/bimei/term/lead-appointed-party">Lead Appointed Party</a>; close: <a href="https://w3id.org/bimei/term/appointed-party">Appointed Party</a></td></tr>
+<tr><td><code>descriptor</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>retired</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>principal</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/accountable-operator">Accountable Operator</a></td></tr>
+</tbody></table></div>
+<h2 id="AssetRoleHolding">AssetRoleHolding</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/AssetRoleHolding</code> · shown in the LITE platform as Asset role holding</p>
+<p>A job somebody holds on one particular asset, such as owning, designing, building or running it.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>party</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>assetUnit</code></td><td><code>AssetUnitReference</code></td><td>yes</td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>role</code></td><td><code>AssetRoleHoldingRoleValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>uniclassRo</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/uniclass">Uniclass</a></td></tr>
+<tr><td><code>retired</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>fromHolding</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>fromVerdict</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="PartyRelationship">PartyRelationship</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/PartyRelationship</code> · shown in the LITE platform as Party relationship</p>
+<p>A recorded link between two Parties: an appointment, a collaboration, an information exchange, an acting-for link or a supervision.</p>
+<p class="dict">BIM Dictionary: related: <a href="https://w3id.org/bimei/term/appointment">Appointment</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td><code>PartyRelationshipKindValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>fromParty</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>toParty</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>fromIso19650Party</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/appointing-party">Appointing Party</a>; close: <a href="https://w3id.org/bimei/term/lead-appointed-party">Lead Appointed Party</a>; close: <a href="https://w3id.org/bimei/term/appointed-party">Appointed Party</a></td></tr>
+<tr><td><code>toIso19650Party</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/appointing-party">Appointing Party</a>; close: <a href="https://w3id.org/bimei/term/lead-appointed-party">Lead Appointed Party</a>; close: <a href="https://w3id.org/bimei/term/appointed-party">Appointed Party</a></td></tr>
+<tr><td><code>reference</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scopeAssetUnits</code></td><td><code>AssetUnitReference</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>actionStatements</code></td><td><code>string</code></td><td></td><td>yes</td><td>exact: <a href="https://w3id.org/bimei/term/action-statement">Action Statement</a></td></tr>
+<tr><td><code>state</code></td><td><code>PartyRelationshipStateValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>summary</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>designation</code></td><td><code>PartyRelationshipDesignation</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>contractFunctions</code></td><td><code>PartyRelationshipContractFunctions</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="AssetExternalIdentifier">AssetExternalIdentifier</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/AssetExternalIdentifier</code> · shown in the LITE platform as Asset external identifier</p>
+<p>One of the other names an asset already has, such as a maintenance-system tag, with who issued it.</p>
+<p class="dict">BIM Dictionary: close: <a href="https://w3id.org/bimei/term/asset-identifier">Asset Identifier</a>; related: <a href="https://w3id.org/bimei/term/asset-tag">Asset Tag</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>assetUnit</code></td><td><code>AssetUnitReference</code></td><td>yes</td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>scheme</code></td><td><code>AssetExternalIdentifierSchemeValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>value</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuer</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>validity</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>retired</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="TraceLink">TraceLink</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/TraceLink</code> · shown in the LITE platform as Trace link</p>
+<p>A stated join between two records, so a question can be walked in both directions.</p>
+<p class="dict">BIM Dictionary: related: <a href="https://w3id.org/bimei/term/asset-information-lifecycle-thread">Asset Information Lifecycle Thread</a></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>predicate</code></td><td><code>TraceLinkPredicateValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>source</code></td><td><code>RevisionReference</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>target</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>targetAssetUnit</code></td><td><code>AssetUnitReference</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>rationale</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>response</code></td><td><code>TraceLinkResponseValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>resolutionState</code></td><td><code>TraceLinkResolutionStateValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>acceptanceDecision</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>exchangeMilestone</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>assertedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>TraceLinkStateValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>findings</code></td><td><code>RevisionReference</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="Edition">Edition</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/Edition</code> · shown in the LITE platform as Edition</p>
+<p>A document frozen at the moment it was issued, with the records it cited as they then stood.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>assetUnit</code></td><td><code>AssetUnitReference</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>parameter</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuedOn</code></td><td><code>any of several</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>status</code></td><td><code>EditionStatusValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>statusWhy</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>sections</code></td><td><code>EditionSections</code></td><td>yes</td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>sources</code></td><td><code>EditionSources</code></td><td>yes</td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>compileRules</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>composition</code></td><td><code>EditionComposition</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issueContext</code></td><td><code>EditionIssueContext</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>unresolvedSources</code></td><td><code>EditionUnresolvedSources</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>documentProfile</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>informationSources</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuingOrganisation</code></td><td><code>EditionIssuingOrganisation</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuingPerson</code></td><td><code>EditionIssuingPerson</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>EditionStateValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="DocumentExport">DocumentExport</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/DocumentExport</code> · shown in the LITE platform as Document export</p>
+<p>The file that actually left, with its length and fingerprint recorded, so whoever receives it can check it.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>edition</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>filename</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>byteLength</code></td><td><code>integer</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>checksum</code></td><td><code>Fingerprint</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>writtenOn</code></td><td><code>any of several</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>format</code></td><td><code>DocumentExportFormatValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>rendering</code></td><td><code>DocumentExportRenderingValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>mediaType</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>destination</code></td><td><code>DocumentExportDestinationValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>placedIn</code></td><td><code>DocumentExportPlacedIn</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>DocumentExportStateValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="PartyRelationshipContractFunctions">PartyRelationshipContractFunctions</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/PartyRelationshipContractFunctions</code></p>
+<p>What PartyRelationship.contractFunctions holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>function</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>heldBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="PartyRelationshipDesignation">PartyRelationshipDesignation</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/PartyRelationshipDesignation</code></p>
+<p>What PartyRelationship.designation holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>label</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scheme</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionCompositionDefinitionResourceTemplate">EditionCompositionDefinitionResourceTemplate</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionCompositionDefinitionResourceTemplate</code></p>
+<p>What Edition.composition.definition.resourceTemplate holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>version</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionCompositionDefinition">EditionCompositionDefinition</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionCompositionDefinition</code></p>
+<p>What Edition.composition.definition holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>collates</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>compiler</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>family</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>flag</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>key</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>relationship</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>resourceTemplate</code></td><td><code>EditionCompositionDefinitionResourceTemplate</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scope</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>status</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionCompositionFieldBindings">EditionCompositionFieldBindings</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionCompositionFieldBindings</code></p>
+<p>What Edition.composition.fieldBindings holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>documents</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>field</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>set</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>source</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>useKind</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionCompositionSectionBindings">EditionCompositionSectionBindings</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionCompositionSectionBindings</code></p>
+<p>What Edition.composition.sectionBindings holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>fields</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>from</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>id</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>via</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>why</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionComposition">EditionComposition</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionComposition</code></p>
+<p>What Edition.composition holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>catalogueSchemaVersion</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>definition</code></td><td><code>EditionCompositionDefinition</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>fieldBindings</code></td><td><code>EditionCompositionFieldBindings</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>mappingFingerprint</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>mappingVersion</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>sectionBindings</code></td><td><code>EditionCompositionSectionBindings</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>templateFingerprint</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>templateVersion</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionIssueContextLayoutEarlier">EditionIssueContextLayoutEarlier</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionIssueContextLayoutEarlier</code></p>
+<p>What Edition.issueContext.layout.earlier holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>entityId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuedOn</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>rev</code></td><td><code>float</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>withdrawn</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionIssueContextLayoutInForce">EditionIssueContextLayoutInForce</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionIssueContextLayoutInForce</code></p>
+<p>What Edition.issueContext.layout.inForce holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionIssueContextLayout">EditionIssueContextLayout</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionIssueContextLayout</code></p>
+<p>What Edition.issueContext.layout holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>earlier</code></td><td><code>EditionIssueContextLayoutEarlier</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>inForce</code></td><td><code>EditionIssueContextLayoutInForce</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionIssueContext">EditionIssueContext</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionIssueContext</code></p>
+<p>What Edition.issueContext holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>layout</code></td><td><code>EditionIssueContextLayout</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>originProjectId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scope</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>subject</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>subjectName</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionIssuingOrganisation">EditionIssuingOrganisation</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionIssuingOrganisation</code></p>
+<p>What Edition.issuingOrganisation holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>partyEntityId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>rev</code></td><td><code>float</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionIssuingPerson">EditionIssuingPerson</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionIssuingPerson</code></p>
+<p>What Edition.issuingPerson holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>partyEntityId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>rev</code></td><td><code>float</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionSectionsDependencies">EditionSectionsDependencies</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionSectionsDependencies</code></p>
+<p>What Edition.sections.dependencies holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>entityId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>missing</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>rev</code></td><td><code>float</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>revisionId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>role</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionSectionsRowsBody">EditionSectionsRowsBody</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionSectionsRowsBody</code></p>
+<p>What Edition.sections.rows.body holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>acceptanceCriterion</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/acceptance-criteria">Acceptance Criteria</a></td></tr>
+<tr><td><code>acceptanceRule</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/acceptance-criteria">Acceptance Criteria</a></td></tr>
+<tr><td><code>acceptanceStatus</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>actor</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>aspect</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>assertedAt</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>assertedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>autonomy</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/degree-of-autonomy">Degree of Autonomy</a></td></tr>
+<tr><td><code>capturedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>cdeReference</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/common-data-environment">Common Data Environment</a></td></tr>
+<tr><td><code>conditions</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>confirmedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>decision</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>decisionServed</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>descriptor</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>entityRole</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/demand-entity">Demand Entity</a>; close: <a href="https://w3id.org/bimei/term/supply-entity">Supply Entity</a></td></tr>
+<tr><td><code>evidenceRequired</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/acceptance-criteria">Acceptance Criteria</a></td></tr>
+<tr><td><code>evidentialMoment</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a>; related: <a href="https://w3id.org/bimei/term/evidential-moment">Evidential Moment</a></td></tr>
+<tr><td><code>expression</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>format</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>identifier</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>informationPurpose</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>iso19650</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/appointing-party">Appointing Party</a>; close: <a href="https://w3id.org/bimei/term/lead-appointed-party">Lead Appointed Party</a>; close: <a href="https://w3id.org/bimei/term/appointed-party">Appointed Party</a></td></tr>
+<tr><td><code>issuedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>issuedTo</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>kind</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>loin</code></td><td><code>Anything</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/level-of-information-need">Level of Information Need</a></td></tr>
+<tr><td><code>method</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>milestone</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>modality</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>mode</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>note</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>objectScope</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>obligatedSubject</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>observed</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>owner</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>planEntityId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>requirementEntityId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>requirementRevision</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>responsibleParty</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>responsibleRole</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>retired</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>revision</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scope</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>source</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>statement</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>store</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>unitId</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>verdict</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>version</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>visibility</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionSectionsRowsCells">EditionSectionsRowsCells</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionSectionsRowsCells</code></p>
+<p>What Edition.sections.rows.cells holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>AssetIdentifier</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>Category</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ChildNames</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>Company</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ComponentNames</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>Description</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>Directory</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ExtIdentifier</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ExtObject</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ExtSystem</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ExternalFacilityIdentifier</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ExternalFacilityObject</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ExternalIdentifier</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ExternalObject</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ExternalSystem</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>File</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>FloorName</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>GivenName</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>Name</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>ParentName</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>Reference</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>RowName</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>SheetName</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>SiteName</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>Space</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>TypeName</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>Value</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>code</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>system</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionSectionsRowsRevision">EditionSectionsRowsRevision</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionSectionsRowsRevision</code></p>
+<p>What Edition.sections.rows.revision holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>rev</code></td><td><code>float</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionSectionsRows">EditionSectionsRows</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionSectionsRows</code></p>
+<p>What Edition.sections.rows holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>body</code></td><td><code>EditionSectionsRowsBody</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>cells</code></td><td><code>EditionSectionsRowsCells</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>dependencies</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>depth</code></td><td><code>float</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>details</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>detailsOpen</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>entityId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>entityRole</code></td><td><code>string</code></td><td></td><td></td><td>close: <a href="https://w3id.org/bimei/term/demand-entity">Demand Entity</a>; close: <a href="https://w3id.org/bimei/term/supply-entity">Supply Entity</a></td></tr>
+<tr><td><code>exchangeMilestone</code></td><td><code>float</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>field</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>from</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>label</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>modality</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>present</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>recordedAt</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>recordedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>requirement</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>revision</code></td><td><code>EditionSectionsRowsRevision</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>sheet</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>source</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>sourceKey</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>sourceMetadata</code></td><td><code>Anything</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>under</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>unitId</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>value</code></td><td><code>any of several</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>verdict</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>via</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionSections">EditionSections</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionSections</code></p>
+<p>What Edition.sections holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>dependencies</code></td><td><code>EditionSectionsDependencies</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>empty</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>emptyReason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>fields</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>from</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>id</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>maturity</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>recordNames</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>records</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>rows</code></td><td><code>EditionSectionsRows</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>via</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>why</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionSources">EditionSources</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionSources</code></p>
+<p>What Edition.sources holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>at</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>body</code></td><td><code>Anything</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>by</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>headRevAtIssue</code></td><td><code>float</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>id</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>missing</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>originProjectId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>rev</code></td><td><code>float</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>revisionId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>roles</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="EditionUnresolvedSources">EditionUnresolvedSources</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/EditionUnresolvedSources</code></p>
+<p>What Edition.unresolvedSources holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>entityId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>missing</code></td><td><code>boolean</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>revisionId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>role</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="DocumentExportPlacedIn">DocumentExportPlacedIn</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/shared/DocumentExportPlacedIn</code></p>
+<p>What DocumentExport.placedIn holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>containerReference</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>containerRevision</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>contract</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>folder</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>statedBy</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2>Value lists</h2>
+<h3 id="PartyKindValues">PartyKindValues</h3>
+<p><code>individual</code>, <code>machine</code>, <code>organisation</code></p>
+<h3 id="PartyEntityRoleValues">PartyEntityRoleValues</h3>
+<p><code>Demand Entity</code>, <code>Owner</code>, <code>Supply Entity</code></p>
+<h3 id="PartyIso19650PartyValues">PartyIso19650PartyValues</h3>
+<p><code>Appointed Party</code>, <code>Appointing Party</code>, <code>Lead Appointed Party</code></p>
+<h3 id="AssetRoleHoldingRoleValues">AssetRoleHoldingRoleValues</h3>
+<p><code>Builder</code>, <code>Designer</code>, <code>Developer</code>, <code>Maintainer</code>, <code>Operator</code>, <code>Owner</code>, <code>Regulator</code>, <code>Supplier</code></p>
+<h3 id="PartyRelationshipKindValues">PartyRelationshipKindValues</h3>
+<p><code>actsFor</code>, <code>appointment</code>, <code>collaboration</code>, <code>informationExchange</code>, <code>supervision</code></p>
+<h3 id="PartyRelationshipStateValues">PartyRelationshipStateValues</h3>
+<p><code>active</code>, <code>ended</code></p>
+<h3 id="AssetExternalIdentifierSchemeValues">AssetExternalIdentifierSchemeValues</h3>
+<p><code>Batch or lot</code>, <code>CMMS</code>, <code>Client register</code>, <code>GIAI</code>, <code>GLN</code>, <code>GRAI</code>, <code>GTIN</code>, <code>Ledger transaction</code>, <code>Linear reference</code>, <code>Reference designation</code>, <code>Serial</code>, <code>Timestamp</code>, <code>Token</code>, <code>UPRN</code>, <code>Valuation report</code>, <code>sGTIN</code></p>
+<h3 id="TraceLinkPredicateValues">TraceLinkPredicateValues</h3>
+<p><code>allocated-to</code>, <code>collected-by</code>, <code>computed-from</code>, <code>conflicts-with</code>, <code>decomposes</code>, <code>delivered-as</code>, <code>derives-from</code>, <code>duplicates</code>, <code>evidenced-by</code>, <code>exchanged-as</code>, <code>intends-outcome</code>, <code>measured-by</code>, <code>proxy-for</code>, <code>responds-to</code>, <code>result-of</code>, <code>satisfies</code>, <code>specified-by</code>, <code>supersedes</code>, <code>target-for</code>, <code>verified-by</code></p>
+<h3 id="TraceLinkResponseValues">TraceLinkResponseValues</h3>
+<p><code>challenges</code>, <code>settles</code>, <code>upholds</code></p>
+<h3 id="TraceLinkResolutionStateValues">TraceLinkResolutionStateValues</h3>
+<p><code>accepted</code>, <code>open</code>, <code>rejected</code>, <code>resolved</code></p>
+<h3 id="TraceLinkStateValues">TraceLinkStateValues</h3>
+<p><code>asserted</code>, <code>withdrawn</code></p>
+<h3 id="EditionStatusValues">EditionStatusValues</h3>
+<p><code>issued</code>, <code>not-derivable</code>, <code>provisional</code></p>
+<h3 id="EditionStateValues">EditionStateValues</h3>
+<p><code>issued</code>, <code>withdrawn</code></p>
+<h3 id="DocumentExportFormatValues">DocumentExportFormatValues</h3>
+<p><code>docx</code>, <code>html</code>, <code>ids</code>, <code>json</code>, <code>markdown</code>, <code>pdf</code>, <code>xlsx</code></p>
+<h3 id="DocumentExportRenderingValues">DocumentExportRenderingValues</h3>
+<p><code>full</code>, <code>original</code>, <code>reading</code></p>
+<h3 id="DocumentExportDestinationValues">DocumentExportDestinationValues</h3>
+<p><code>cde</code>, <code>download</code>, <code>folder</code></p>
+<h3 id="DocumentExportStateValues">DocumentExportStateValues</h3>
+<p><code>written</code></p>
+<h2>Names no longer in use</h2>
+<p>Each name below was defined by an earlier version and is not in version 0.3.0. Its address is kept, and lands here: the notice names the version that defined it, and links its definition there.</p>
+<h3 id="PartyAgentClient">PartyAgentClient</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/shared.linkml.yaml">shared.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/shared.schema.json">shared.schema.json</a> of 0.1.0.</p>
+<h3 id="PartyIso19650Values">PartyIso19650Values</h3>
+<p>A value list of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/shared.linkml.yaml">shared.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/shared.schema.json">shared.schema.json</a> of 0.1.0.</p>
+<h3 id="TraceLinkSource">TraceLinkSource</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/shared.linkml.yaml">shared.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/shared.schema.json">shared.schema.json</a> of 0.1.0.</p>
+<h3 id="TraceLinkTarget">TraceLinkTarget</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/shared.linkml.yaml">shared.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/shared.schema.json">shared.schema.json</a> of 0.1.0.</p>
+</main></body></html>

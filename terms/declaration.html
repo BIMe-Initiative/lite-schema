@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026. -->
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LITE Schema declaration terms</title><style>:root{--bg:#fbfaf7;--fg:#1d2327;--muted:#59626a;--line:#d9d6cf;--accent:#1f5f73;--panel:#f1efe9}
+@media (prefers-color-scheme:dark){:root{--bg:#14181b;--fg:#e6e3dc;--muted:#a3abb2;--line:#2f363b;--accent:#7fc0d4;--panel:#1c2125}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:56rem;margin:0 auto;padding:2rem 1rem 4rem}a{color:var(--accent)}h1{font-size:1.9rem;margin:.2rem 0 1rem}h2{margin-top:2.2rem;font-size:1.25rem}
+h3{margin:1.8rem 0 .3rem;font-size:1.05rem}.draft{border:1px solid var(--line);background:var(--panel);padding:.7rem .9rem;border-radius:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.4rem .5rem;vertical-align:top}
+code{font-size:.9em;overflow-wrap:anywhere}ul{padding-left:1.2rem}.wrap{overflow-x:auto}
+tr:has(+tr.outside) td{border-bottom:0}tr.outside td{padding-top:0;font-size:.88rem;color:var(--muted)}td:first-child code{white-space:nowrap;overflow-wrap:normal}p.outside{font-size:.93rem;color:var(--muted)}</style></head>
+<body><main>
+<p class="muted"><a href="https://w3id.org/bimei/lite-s/">LITE Schema</a> · terms of the declaration module · version 0.3.0</p>
+<h1>LITE Schema Declaration module</h1>
+<p class="draft">Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.3.0, release 1, published 12 December 2026.</p>
+<p>The record kinds of the Declaration module. A record of a loosened kind (AccountableClaim, ClaimDependency) travels as a statement another tool can make in its own terms, with LITE's own fields, where it has any, beside it in the revision's extension lite-p:record.</p>
+<p>Where a class or field matches a term of the BIM Dictionary, the term is named beside it with how close the match is (exact, close or related) and links to the term's own address. The terms were read from the dictionary's release 2026.12.8. A product word is a LITE Schema word the dictionary has no entry for.</p>
+<p>Each class below has one address with no version, <code>https://w3id.org/bimei/lite-s/declaration/&lt;name&gt;</code>. A field has no address of its own: it is listed in its class's table. What a field holds, where it has a description, and what each value of a list means are said in the LinkML file. The files of this version are <a href="https://w3id.org/bimei/lite-s/0.3.0/declaration.linkml.yaml">declaration.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.3.0/declaration.schema.json">declaration.schema.json</a>.</p>
+<h2 id="Anything">Anything</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/declaration/Anything</code></p>
+<h2 id="AccountableClaim">AccountableClaim</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/declaration/AccountableClaim</code> · shown in the LITE platform as Accountable Claim</p>
+<p>A statement someone puts their name to about what the evidence shows, open to challenge and able to be reopened.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>author</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>authority</code></td><td><code>string</code></td><td>yes</td><td></td><td>close: <a href="https://w3id.org/bimei/term/authority">Authority</a></td></tr>
+<tr><td><code>at</code></td><td><code>datetime</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>proposition</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>scope</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>standing</code></td><td><code>AccountableClaimStandingValues</code></td><td>yes</td><td></td><td>exact: <a href="https://w3id.org/bimei/term/claim-standing">Claim Standing</a></td></tr>
+<tr><td><code>evidence</code></td><td><code>RevisionReference</code></td><td>yes</td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>verificationResults</code></td><td><code>RevisionReference</code></td><td>yes</td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>basis</code></td><td><code>RevisionReference</code></td><td>yes</td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>subject</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>subjectAssetUnit</code></td><td><code>AssetUnitReference</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>method</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>uncertainty</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reopenConditions</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reviewDueAt</code></td><td><code>datetime</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>level</code></td><td><code>string</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/measure-of-performance">Measure of Performance</a>; related: <a href="https://w3id.org/bimei/term/measure-of-effectiveness">Measure of Effectiveness</a>; related: <a href="https://w3id.org/bimei/term/measure-of-outcome">Measure of Outcome</a></td></tr>
+<tr><td><code>causalStrength</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>timePerspective</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>evidenceDirectness</code></td><td><code>string</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/evidence-directness">Evidence Directness</a></td></tr>
+<tr><td><code>evaluationBasis</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>counterfactualBasis</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>decisionMode</code></td><td><code>AccountableClaimDecisionModeValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>dependencies</code></td><td><code>string</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>judgedSubject</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>considered</code></td><td><code>AccountableClaimConsideredRevisions</code></td><td></td><td>yes</td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>judgedAssetUnit</code></td><td><code>AssetUnitReference</code></td><td></td><td></td><td>exact: <a href="https://w3id.org/bimei/term/asset-unit">Asset Unit</a></td></tr>
+<tr><td><code>m1Transition</code></td><td><code>RevisionReference</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+<tr><td><code>m8Transition</code></td><td><code>RevisionReference</code></td><td></td><td></td><td>related: <a href="https://w3id.org/bimei/term/information-milestone">Information Milestone</a></td></tr>
+</tbody></table></div>
+<h2 id="ClaimDependency">ClaimDependency</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/declaration/ClaimDependency</code> · shown in the LITE platform as Claim dependency</p>
+<p>A stated link saying one claim rests on another claim of the same kind.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>parent</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>child</code></td><td><code>RevisionReference</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>relation</code></td><td><code>ClaimDependencyRelationValues</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>author</code></td><td><code>string</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>authority</code></td><td><code>string</code></td><td>yes</td><td></td><td>close: <a href="https://w3id.org/bimei/term/authority">Authority</a></td></tr>
+<tr><td><code>at</code></td><td><code>datetime</code></td><td>yes</td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>rationale</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>reason</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>decisionMode</code></td><td><code>ClaimDependencyDecisionModeValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>state</code></td><td><code>ClaimDependencyStateValues</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2 id="AccountableClaimConsideredRevisions">AccountableClaimConsideredRevisions</h2>
+<p class="muted"><code>https://w3id.org/bimei/lite-s/declaration/AccountableClaimConsideredRevisions</code></p>
+<p>What AccountableClaim.consideredRevisions holds, as the application's saved records were seen to hold it. It may carry other keys.</p>
+<p class="dict">BIM Dictionary: <span class="muted">product word, no dictionary entry</span></p>
+<div class="wrap"><table><thead><tr><th>Field</th><th>Range</th><th>Required</th><th>A list</th><th>BIM Dictionary</th></tr></thead><tbody>
+<tr><td><code>entityId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>readAt</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+<tr><td><code>revisionId</code></td><td><code>string</code></td><td></td><td></td><td><span class="muted">product word, no dictionary entry</span></td></tr>
+</tbody></table></div>
+<h2>Value lists</h2>
+<h3 id="AccountableClaimStandingValues">AccountableClaimStandingValues</h3>
+<p><code>contradicted</code>, <code>supported</code>, <code>unresolved</code></p>
+<h3 id="AccountableClaimDecisionModeValues">AccountableClaimDecisionModeValues</h3>
+<p><code>person</code></p>
+<h3 id="ClaimDependencyRelationValues">ClaimDependencyRelationValues</h3>
+<p><code>replaces</code>, <code>rests-on</code></p>
+<h3 id="ClaimDependencyDecisionModeValues">ClaimDependencyDecisionModeValues</h3>
+<p><code>person</code></p>
+<h3 id="ClaimDependencyStateValues">ClaimDependencyStateValues</h3>
+<p><code>asserted</code>, <code>withdrawn</code></p>
+<h2>Names no longer in use</h2>
+<p>Each name below was defined by an earlier version and is not in version 0.3.0. Its address is kept, and lands here: the notice names the version that defined it, and links its definition there.</p>
+<h3 id="AccountableClaimDependencyStates">AccountableClaimDependencyStates</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/declaration.linkml.yaml">declaration.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/declaration.schema.json">declaration.schema.json</a> of 0.1.0.</p>
+<h3 id="AccountableClaimSubjectSnapshot">AccountableClaimSubjectSnapshot</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/declaration.linkml.yaml">declaration.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/declaration.schema.json">declaration.schema.json</a> of 0.1.0.</p>
+<h3 id="AccountableClaimSubjectSnapshotActualPhysical">AccountableClaimSubjectSnapshotActualPhysical</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/declaration.linkml.yaml">declaration.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/declaration.schema.json">declaration.schema.json</a> of 0.1.0.</p>
+<h3 id="AccountableClaimUnitSnapshots">AccountableClaimUnitSnapshots</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/declaration.linkml.yaml">declaration.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/declaration.schema.json">declaration.schema.json</a> of 0.1.0.</p>
+<h3 id="AccountableClaimUnitSnapshotsSnapshot">AccountableClaimUnitSnapshotsSnapshot</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/declaration.linkml.yaml">declaration.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/declaration.schema.json">declaration.schema.json</a> of 0.1.0.</p>
+<h3 id="AccountableClaimUnitSnapshotsSnapshotActualPhysical">AccountableClaimUnitSnapshotsSnapshotActualPhysical</h3>
+<p>A class of LITE Schema 0.1.0. No later version has it. It is defined in <a href="https://w3id.org/bimei/lite-s/0.1.0/declaration.linkml.yaml">declaration.linkml.yaml</a> and <a href="https://w3id.org/bimei/lite-s/0.1.0/declaration.schema.json">declaration.schema.json</a> of 0.1.0.</p>
+</main></body></html>

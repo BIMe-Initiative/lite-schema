@@ -1,0 +1,130 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.2.0",
+ "status": "draft",
+ "id": "LITE-S-EXAMPLE-CHECKS-3",
+ "revision": "A",
+ "title": "Checks: Product Join Review JV-0001 and the records it points at (synthetic)",
+ "kind": "view",
+ "issuedBy": "larkspur-homes",
+ "issuedOn": "2035-03-14T11:00:00.000Z",
+ "asOf": "2035-03-14T11:00:00.000Z",
+ "issuedFrom": {
+  "id": "1a7c5b0e-0000-4000-8000-000000000001",
+  "name": "worked-larkspur-cb17 (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "pellow-vance-architects"
+  }
+ ],
+ "actors": [
+  {
+   "id": "larkspur-homes",
+   "code": "PT-0001",
+   "name": "Larkspur Homes (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "pellow-vance-architects",
+   "code": "PT-0003",
+   "name": "Pellow Vance Architects (synthetic)",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "leah-moran",
+   "code": "PT-0012",
+   "name": "Leah Moran",
+   "kind": "individual",
+   "entityRole": "Supply Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "1a7c5b0e-0000-4000-c000-000000000092",
+   "code": "JV-0001",
+   "kind": "checks:ProductJoinReview",
+   "rev": 2,
+   "predecessor": "1a7c5b0e-0000-4000-c000-000000000051",
+   "at": "2035-03-14T11:00:00.000Z",
+   "reason": "Reviewed again with seal S13 (synthetic)",
+   "body": {
+    "installedItemAssertion": {
+     "code": "IJ-0001",
+     "revisionId": "1a7c5b0e-0000-4000-c000-000000000084"
+    },
+    "reviewedBy": "PT-0012",
+    "authorityBasis": "Fictional appointment by Larkspur Homes for this check only.",
+    "identifierResult": "pass",
+    "currencyResult": "pass",
+    "configurationResult": "pass",
+    "configurationEquivalence": "equivalent",
+    "identifierReason": "The product type in the schedule is the one specified and the one the test document names.",
+    "currencyReason": "The test document was read as current.",
+    "configurationReason": "Each seal, as installed, is one of the tested details for this type of wall.",
+    "reviewEvidence": "LKC-LMF-ZZ-03-RP-Y-0623 C01 (synthetic)",
+    "limitations": "Synthetic scenario; no real engineering assurance.",
+    "reviewedAt": "2035-03-14T11:00:00.000Z"
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-c000-000000000084",
+   "code": "IJ-0001",
+   "kind": "checks:InstalledItemAssertion",
+   "rev": 2,
+   "predecessor": "1a7c5b0e-0000-4000-c000-000000000033",
+   "at": "2035-03-11T15:00:00.000Z",
+   "reason": "Stated again with seal S13 (synthetic)",
+   "body": {
+    "requirement": {
+     "code": "RQ-0003",
+     "revisionId": "1a7c5b0e-0000-4000-c000-000000000017"
+    },
+    "definition": {
+     "code": "PD-0001",
+     "revisionId": "1a7c5b0e-0000-4000-c000-000000000030"
+    },
+    "declaration": {
+     "code": "DC-0001",
+     "revisionId": "1a7c5b0e-0000-4000-c000-000000000032"
+    },
+    "assetUnit": "1a7c5b0e-0000-4000-9000-000000000017",
+    "assertedBy": "PT-0010",
+    "identityBasis": "exact-type",
+    "assertionReason": "Seals S01 to S12 as I stated them in 2027, and seal S13 as I installed it on 11 March 2035 (synthetic).",
+    "identityEvidence": "LKC-ROF-ZZ-03-SH-X-0302 C02 and LKC-ROF-ZZ-03-PH-X-0622 C01 (synthetic)",
+    "assertedAt": "2035-03-11T15:00:00.000Z",
+    "installation": {
+     "installedDate": "2027-09-12",
+     "supplier": "Rafael Ortiz (synthetic sole trader)",
+     "serialNumber": "SYN-CB17-SEALS-2027",
+     "productTypeIdentifier": "SYN-FS-PB60",
+     "configuration": "Thirteen service penetrations (S01 to S13) through a steel-framed plasterboard wall. S13, a data cable, was added in June 2034."
+    }
+   }
+  },
+  {
+   "revisionId": "1a7c5b0e-0000-4000-8000-000000000012",
+   "code": "PT-0012",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-10-29T09:00:00.000Z",
+   "body": {
+    "name": "Leah Moran",
+    "kind": "individual",
+    "entityRole": "Supply Entity",
+    "descriptor": "Fire engineer (synthetic)",
+    "retired": false
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026."
+  }
+ ]
+}

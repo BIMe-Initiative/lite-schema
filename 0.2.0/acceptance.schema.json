@@ -1,0 +1,554 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/bimei/lite-s/0.2.0/acceptance.schema.json",
+ "$comment": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026. Generated from lite_s_acceptance 0.2.0. Do not edit. Status: draft below 1.0; may break. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), © 2026 ChangeAgents AEC Pty Ltd. Address: Classes: https://w3id.org/bimei/lite-s/<module>/<name>, with no version; a field has no address of its own. Files: https://w3id.org/bimei/lite-s/<version>/<file>.",
+ "title": "LITE Schema Acceptance and custody module 0.2.0",
+ "description": "The record kinds of the Acceptance and custody module. A record of a loosened kind (ReceivingReview, HandoverAcknowledgement, InformationGateVerdict, MilestoneTransition) travels as a statement another tool can make in its own terms, with LITE's own fields, where it has any, beside it in the revision's extension lite-p:record.",
+ "$defs": {
+  "RecordCode": {
+   "type": "string",
+   "pattern": "^[A-Z]{2,3}-[0-9]{1,8}$",
+   "description": "A record's code inside the workspace that minted it, such as RQ-0001. Unique only inside that workspace, so it is never cited without the workspace."
+  },
+  "Guid": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+   "description": "An identifier that survives copying, import, merge and exchange."
+  },
+  "AssetUnitReference": {
+   "type": "string",
+   "description": "An Asset Unit, by its identifier. Every statement field that names only an Asset Unit takes this one type, and one that may name a record or an Asset Unit takes RecordOrAssetUnitReference. A Trace link's Asset Unit end gives the unit's lasting identifier, the one that survives a copy, and only for a unit the package carries. Any other field still gives the issuing workspace's own unit identifier, and it is not checked for being carried."
+  },
+  "ReceivingReviewDecisionValues": {
+   "type": "string",
+   "enum": [
+    "qualified",
+    "rejected",
+    "suitable"
+   ],
+   "description": "The values of ReceivingReview.decision, in the application's own words."
+  },
+  "ReceivingReviewAccessResultValues": {
+   "type": "string",
+   "enum": [
+    "accessible",
+    "unavailable"
+   ],
+   "description": "The values of ReceivingReview.accessResult, in the application's own words."
+  },
+  "ReceivingReviewTransferResultValues": {
+   "type": "string",
+   "enum": [
+    "failed",
+    "not-tested",
+    "passed"
+   ],
+   "description": "The values of ReceivingReview.transferResult, in the application's own words."
+  },
+  "HandoverAcknowledgementAccessResultValues": {
+   "type": "string",
+   "enum": [
+    "accessible",
+    "unavailable"
+   ],
+   "description": "The values of HandoverAcknowledgement.accessResult, in the application's own words."
+  },
+  "HandoverAcknowledgementTransferResultValues": {
+   "type": "string",
+   "enum": [
+    "failed",
+    "not-tested",
+    "passed"
+   ],
+   "description": "The values of HandoverAcknowledgement.transferResult, in the application's own words."
+  },
+  "InformationGateVerdictVerdictValues": {
+   "type": "string",
+   "enum": [
+    "held",
+    "open",
+    "passed",
+    "withdrawn"
+   ],
+   "description": "The values of InformationGateVerdict.verdict, in the application's own words."
+  },
+  "InformationGateVerdictControlValues": {
+   "type": "string",
+   "enum": [
+    "divert",
+    "restrict",
+    "slow"
+   ],
+   "description": "The values of InformationGateVerdict.control, in the application's own words."
+  },
+  "MilestoneTransitionKindValues": {
+   "type": "string",
+   "enum": [
+    "invalidated",
+    "reached",
+    "reopened"
+   ],
+   "description": "The values of MilestoneTransition.kind, in the application's own words."
+  },
+  "MilestoneTransitionChoiceValues": {
+   "type": "string",
+   "enum": [
+    "disassemble",
+    "discard",
+    "recycle",
+    "redesign",
+    "refurbish",
+    "renovate",
+    "reuse"
+   ],
+   "description": "The values of MilestoneTransition.choice, in the application's own words."
+  },
+  "RevisionReference": {
+   "type": "object",
+   "description": "A reference that names one exact revision of a record, so what was relied on cannot drift.",
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/RecordCode"
+    },
+    "revisionId": {
+     "$ref": "#/$defs/Guid"
+    },
+    "workspace": {
+     "$ref": "#/$defs/Guid",
+     "description": "The workspace that minted the code, where it is not the package's own."
+    }
+   },
+   "required": [
+    "code",
+    "revisionId"
+   ],
+   "additionalProperties": false
+  },
+  "ReceivingReview": {
+   "type": "object",
+   "description": "A receiver's judgement of whether delivered information is suitable, qualified or rejected for their task, separate from receipt.",
+   "properties": {
+    "deliverable": {
+     "$ref": "#/$defs/RevisionReference",
+     "description": "The Information Deliverable reviewed, at its exact revision."
+    },
+    "receiver": {
+     "type": "string",
+     "description": "The Party who received and reviewed it, by its code."
+    },
+    "task": {
+     "type": "string",
+     "description": "The task the receiver needs the information for, in their words. The review judges it for that task alone."
+    },
+    "decision": {
+     "$ref": "#/$defs/ReceivingReviewDecisionValues",
+     "description": "The receiver's judgement for the task."
+    },
+    "testedAt": {
+     "type": "string",
+     "anyOf": [
+      {
+       "format": "date"
+      },
+      {
+       "format": "date-time"
+      }
+     ],
+     "description": "When the receiver checked it."
+    },
+    "accessResult": {
+     "$ref": "#/$defs/ReceivingReviewAccessResultValues",
+     "description": "Whether the source could be opened."
+    },
+    "transferResult": {
+     "$ref": "#/$defs/ReceivingReviewTransferResultValues",
+     "description": "Whether it transferred into the receiver's own system."
+    },
+    "packageVersion": {
+     "type": "string",
+     "description": "The version of the package reviewed, as the deliverable states it."
+    },
+    "sourceReference": {
+     "type": "string",
+     "description": "Where the package was received from, as the deliverable states it."
+    },
+    "environment": {
+     "type": "string",
+     "description": "The software and setting the receiver checked it in."
+    },
+    "acceptanceConditions": {
+     "type": "string",
+     "description": "What the receiver needed it to meet for the task."
+    },
+    "reasons": {
+     "type": "string",
+     "description": "Why the receiver judged as they did."
+    },
+    "limitations": {
+     "type": "string",
+     "description": "What the review did not cover, or \"None\"."
+    },
+    "assistance": {
+     "type": "string",
+     "description": "Any help the receiver needed to use it, or \"None\"."
+    },
+    "receivedFor": {
+     "type": "string",
+     "description": "The organisation the receiver acts for, by its Party code, where they receive for one."
+    }
+   },
+   "required": [
+    "deliverable",
+    "receiver",
+    "task",
+    "decision",
+    "testedAt",
+    "accessResult",
+    "transferResult"
+   ],
+   "additionalProperties": false
+  },
+  "HandoverAcknowledgement": {
+   "type": "object",
+   "description": "A receiver's own record that a handover arrived, could be opened, and does or does not suffice for the tasks they need it for.",
+   "properties": {
+    "receivingParty": {
+     "type": "string",
+     "description": "The Party the handover was made to, by its code."
+    },
+    "deliverables": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     },
+     "description": "The Information Deliverables issued to the receiving Party in the handover, each at its exact revision."
+    },
+    "accessResult": {
+     "$ref": "#/$defs/HandoverAcknowledgementAccessResultValues",
+     "description": "Whether the handover could be opened."
+    },
+    "transferResult": {
+     "$ref": "#/$defs/HandoverAcknowledgementTransferResultValues",
+     "description": "Whether it transferred into the receiver's own system."
+    },
+    "limitations": {
+     "type": "string",
+     "description": "What the acknowledgement does not cover."
+    },
+    "receiver": {
+     "type": "string",
+     "description": "The person who received it for the receiving Party, by their Party code."
+    },
+    "assetUnits": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AssetUnitReference"
+     },
+     "description": "The Asset Units handed over, at least one, each once."
+    },
+    "exportReference": {
+     "$ref": "#/$defs/HandoverAcknowledgementExportReference",
+     "description": "The file handed over, by its name, size and fingerprint, worked out where it was received; the file itself is not kept."
+    },
+    "acceptances": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/HandoverAcknowledgementAcceptances"
+     },
+     "description": "The acceptances the handover rests on, each at its exact revision."
+    },
+    "sufficiency": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/HandoverAcknowledgementSufficiency"
+     },
+     "description": "Each task the receiver needs the handover for, whether it suffices for it, and why."
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RevisionReference"
+     },
+     "description": "The Evidence References the acknowledgement cites, each at its exact revision."
+    },
+    "decision": {
+     "$ref": "#/$defs/HandoverAcknowledgementDecision",
+     "description": "The receiver's decision, acknowledged, qualified or refused, with its reason and when it was made. A person decides; no set of sufficient tasks makes it."
+    }
+   },
+   "required": [
+    "receivingParty",
+    "deliverables",
+    "accessResult",
+    "transferResult"
+   ],
+   "additionalProperties": false
+  },
+  "InformationGateVerdict": {
+   "type": "object",
+   "description": "A person's answer at a gate: who decided, when, and the reason if the answer was to hold.",
+   "properties": {
+    "assetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "The Asset Unit at whose gate the verdict is given."
+    },
+    "milestone": {
+     "type": "number",
+     "description": "The number, 1 to 8, of the Information Milestone at whose gate it is given."
+    },
+    "verdict": {
+     "$ref": "#/$defs/InformationGateVerdictVerdictValues",
+     "description": "The gate's answer."
+    },
+    "checks": {
+     "$ref": "#/$defs/InformationGateVerdictChecks",
+     "description": "The framework's four checks of an Information Gate, each with its answer. All four are always given, and a check not assessed says so."
+    },
+    "decidedOn": {
+     "type": "string",
+     "format": "date",
+     "description": "When the verdict was given."
+    },
+    "control": {
+     "$ref": "#/$defs/InformationGateVerdictControlValues",
+     "description": "How the gate controls the flow, where it does."
+    },
+    "restrictedTo": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "The Parties a restricted flow may reach, by their codes."
+    },
+    "divertedTo": {
+     "description": "The Information Route a diverted flow is sent along."
+    },
+    "decidedBy": {
+     "type": "string",
+     "description": "The Party who answered the gate, by its code."
+    },
+    "note": {
+     "type": "string",
+     "description": "A note written beside the verdict."
+    },
+    "state": {
+     "type": "string",
+     "description": "Where the verdict stands, as the application gives it: every verdict carries \"live\". It stays in the statement because one rule between records (CR-17) reads the state of the record it names."
+    },
+    "scope": {
+     "$ref": "#/$defs/InformationGateVerdictScope",
+     "description": "For a pass, the parts of the unit it holds back: Asset Units by their identifiers under unitIds, and records by their codes under records. With the control restrict, those parts are restricted instead, and may hold only Findings whose concession is complete. The rest of the unit passes, and may hold no open Finding. Absent, the pass covers the whole unit."
+    },
+    "contractBasis": {
+     "type": "string",
+     "description": "The contract, clause or instruction the verdict rests on, in words, where one is named."
+    },
+    "reviewDueAt": {
+     "type": "string",
+     "format": "date",
+     "description": "The day the verdict is to be looked at again, as YYYY-MM-DD, where one is set."
+    }
+   },
+   "required": [
+    "assetUnit",
+    "checks"
+   ],
+   "additionalProperties": false
+  },
+  "MilestoneTransition": {
+   "type": "object",
+   "description": "A dated record, naming who made it, that a milestone was reached, reopened or invalidated on an asset.",
+   "properties": {
+    "assetUnit": {
+     "$ref": "#/$defs/AssetUnitReference",
+     "description": "The Asset Unit whose milestone moved."
+    },
+    "milestone": {
+     "type": "number",
+     "description": "The number, 1 to 8, of the Information Milestone that moved."
+    },
+    "kind": {
+     "$ref": "#/$defs/MilestoneTransitionKindValues",
+     "description": "What happened at the milestone."
+    },
+    "occurredAt": {
+     "type": "string",
+     "format": "date-time",
+     "description": "When it happened. A transition gives this or says its origin was not recorded."
+    },
+    "originUnrecorded": {
+     "type": "string",
+     "description": "Where the transition was carried from an earlier record that gave no time or actor, why. It then names no time and no Party."
+    },
+    "declaredBy": {
+     "type": "string",
+     "description": "The Party who declared it, by its code."
+    },
+    "choice": {
+     "$ref": "#/$defs/MilestoneTransitionChoiceValues",
+     "description": "At Information Milestone 8, when it is reached, what is to become of the asset."
+    },
+    "note": {
+     "type": "string",
+     "description": "A note written beside the transition."
+    }
+   },
+   "required": [
+    "assetUnit"
+   ],
+   "additionalProperties": false,
+   "anyOf": [
+    {
+     "required": [
+      "occurredAt"
+     ]
+    },
+    {
+     "required": [
+      "originUnrecorded"
+     ]
+    }
+   ]
+  },
+  "HandoverAcknowledgementAcceptances": {
+   "type": "object",
+   "description": "What HandoverAcknowledgement.acceptances holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "verdictEntityId": {
+     "type": "string"
+    },
+    "verdictRev": {
+     "type": "number"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "HandoverAcknowledgementDecision": {
+   "type": "object",
+   "description": "What HandoverAcknowledgement.decision holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "at": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "value": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "HandoverAcknowledgementExportReferenceRead": {
+   "type": "object",
+   "description": "What HandoverAcknowledgement.exportReference.read holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "app": {
+     "type": "string"
+    },
+    "carriesKey": {
+     "type": "boolean"
+    },
+    "exportedAt": {
+     "type": "string"
+    },
+    "projectId": {
+     "type": "string"
+    },
+    "projectName": {
+     "type": "string"
+    },
+    "releaseLabel": {
+     "type": "string"
+    },
+    "schemaVersion": {
+     "type": "number"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "HandoverAcknowledgementExportReference": {
+   "type": "object",
+   "description": "What HandoverAcknowledgement.exportReference holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "byteLength": {
+     "type": "number"
+    },
+    "checksum": {
+     "type": "string"
+    },
+    "filename": {
+     "type": "string"
+    },
+    "read": {
+     "$ref": "#/$defs/HandoverAcknowledgementExportReferenceRead"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "HandoverAcknowledgementSufficiency": {
+   "type": "object",
+   "description": "What HandoverAcknowledgement.sufficiency holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "decision": {
+     "type": "string"
+    },
+    "reasons": {
+     "type": "string"
+    },
+    "task": {
+     "type": "string"
+    },
+    "taskKey": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "InformationGateVerdictChecks": {
+   "type": "object",
+   "description": "What InformationGateVerdict.checks holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "accuracy": {
+     "type": "string"
+    },
+    "alignment": {
+     "type": "string"
+    },
+    "completeness": {
+     "type": "string"
+    },
+    "timeliness": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "InformationGateVerdictScope": {
+   "type": "object",
+   "description": "What InformationGateVerdict.scope holds, as the application's saved records were seen to hold it. It may carry other keys.",
+   "properties": {
+    "records": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "unitIds": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AssetUnitReference"
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ }
+}

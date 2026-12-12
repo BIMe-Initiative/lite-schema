@@ -1,0 +1,123 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.2.0",
+ "status": "draft",
+ "id": "LITE-S-EXAMPLE-NEED-1",
+ "revision": "A",
+ "title": "Need: Purpose PI-003 and the records it points at (synthetic)",
+ "kind": "view",
+ "issuedBy": "fenwick-university",
+ "issuedOn": "2026-11-23T03:00:00.000Z",
+ "asOf": "2026-11-23T03:00:00.000Z",
+ "issuedFrom": {
+  "id": "fe1c9f10-0000-4000-8000-000000000001",
+  "name": "Fenwick University campus (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "hartwell-design-partnership"
+  }
+ ],
+ "actors": [
+  {
+   "id": "fenwick-university",
+   "code": "PT-0001",
+   "name": "Fenwick University",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "hartwell-design-partnership",
+   "code": "PT-0002",
+   "name": "Hartwell Design Partnership",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "974eda64-a161-451d-8f27-4d59b6c38762",
+   "code": "PI-003",
+   "kind": "need:Purpose",
+   "rev": 2,
+   "predecessor": "fe1c9f10-0000-4000-8000-000000000127",
+   "at": "2026-09-27T09:00:00.000Z",
+   "reason": "Names the Merrow Library stack-conversion Outcome that PI-003 intends.",
+   "body": {
+    "statement": "Keep every campus building safe, compliant and available through its whole life.",
+    "kinds": [
+     "organisation"
+    ],
+    "criticalAlignment": false,
+    "scope": {
+     "unitIds": [
+      "fe1c9f10-0000-4000-8000-000000000015"
+     ]
+    },
+    "order": 0,
+    "rationale": "The standing obligation the operational roles on this register exist to discharge.",
+    "priority": "high",
+    "owner": "PT-0001",
+    "state": "draft",
+    "labels": [],
+    "measures": [],
+    "outcomes": [
+     "OC-002"
+    ]
+   },
+   "extensions": [
+    {
+     "key": "lite-p:record",
+     "value": {
+      "ont": {
+       "expressionRole": "outcome",
+       "mappingStatus": "unmapped",
+       "resolution": "unresolved"
+      },
+      "effective": {}
+     }
+    }
+   ]
+  },
+  {
+   "revisionId": "00ae2cee-6968-4d2c-820f-a21023adf2b3",
+   "code": "OC-002",
+   "kind": "need:Outcome",
+   "rev": 1,
+   "at": "2026-09-27T09:00:00.000Z",
+   "body": {
+    "statement": "Merrow Library keeps its reading and archive service running through the stack conversion, and readers gain the reader places the closed stacks are converted to.",
+    "direction": "benefit",
+    "beneficiary": "Library readers and the university’s teaching and research communities",
+    "boundary": "Merrow Library: its reading halls, the converted stack floors and the relocated archive",
+    "horizon": "From the stack conversion works through the first year of the reader places they create",
+    "externalInfluences": "The archive relocation programme’s own timetable, and continued reader demand while the works are under way.",
+    "state": "draft"
+   }
+  },
+  {
+   "revisionId": "91924644-30ff-4296-8e55-a496a7102fa3",
+   "code": "PT-0001",
+   "kind": "shared:Party",
+   "rev": 2,
+   "predecessor": "fe1c9f10-0000-4000-8000-000000000033",
+   "at": "2026-11-23T03:00:00.000Z",
+   "reason": "Records its ISO 19650 party type, Appointing Party, as Appointment PR-0001, Appointment PR-0009 and Appointment PR-0011 state.",
+   "body": {
+    "name": "Fenwick University",
+    "kind": "organisation",
+    "entityRole": "Demand Entity",
+    "iso19650Party": "Appointing Party",
+    "descriptor": "the university: appointing organisation, owner and developer of the estate",
+    "retired": false
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026."
+  }
+ ]
+}

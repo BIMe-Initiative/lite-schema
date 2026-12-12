@@ -1,0 +1,113 @@
+{
+ "schema": "LITE-S",
+ "schemaVersion": "0.2.0",
+ "status": "draft",
+ "id": "LITE-S-EXAMPLE-ACCEPTANCE-1",
+ "revision": "A",
+ "title": "Acceptance and custody: Receiving Review RR-0001 and the records it points at (synthetic)",
+ "kind": "view",
+ "issuedBy": "fenwick-university",
+ "issuedOn": "2026-11-26T08:30:00.000Z",
+ "asOf": "2026-11-26T08:30:00.000Z",
+ "issuedFrom": {
+  "id": "fe1c9f10-0000-4000-8000-000000000001",
+  "name": "Fenwick University campus (synthetic sample)",
+  "system": "LITE"
+ },
+ "sentTo": [
+  {
+   "actor": "hartwell-design-partnership"
+  }
+ ],
+ "actors": [
+  {
+   "id": "fenwick-university",
+   "code": "PT-0001",
+   "name": "Fenwick University",
+   "kind": "organisation",
+   "entityRole": "Demand Entity"
+  },
+  {
+   "id": "hartwell-design-partnership",
+   "code": "PT-0002",
+   "name": "Hartwell Design Partnership",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  },
+  {
+   "id": "larchgrove-leisure-trust",
+   "code": "PT-0017",
+   "name": "Larchgrove Leisure Trust",
+   "kind": "organisation",
+   "entityRole": "Supply Entity"
+  }
+ ],
+ "records": [
+  {
+   "revisionId": "0848acc2-1c35-4586-8d21-0b5dba425eff",
+   "code": "RR-0001",
+   "kind": "acceptance:ReceivingReview",
+   "rev": 1,
+   "at": "2026-11-26T08:30:00.000Z",
+   "body": {
+    "deliverable": {
+     "code": "DL-0011",
+     "revisionId": "2efeb970-e3d0-4e8e-840a-7e302c2f1543"
+    },
+    "receiver": "PT-0017",
+    "task": "loading the Sports Centre's planned maintenance and statutory checks into Larchgrove's maintenance system from the record",
+    "decision": "qualified",
+    "testedAt": "2026-11-26T08:30:00.000Z",
+    "accessResult": "accessible",
+    "transferResult": "passed",
+    "packageVersion": "1",
+    "sourceReference": "cde://fenwick-university/sports-centre/ops-record/1",
+    "environment": "A test import of the CSV export into Larchgrove's maintenance system.",
+    "acceptanceConditions": "Every item in the export matches an item found on the walk-round, by its tag, its serial number and its location.",
+    "reasons": "The export loads, and the items found on the walk-round are in it, but for a pump replaced since and two smoke detectors it leaves out.",
+    "limitations": "SPT Pump 02 carries a serial number the record does not; two of the three smoke detectors in SPT 101 Fitness Studio are not in it; and every room and component is dated as installed on 10 July 2026, in a building that opened in October 2020.",
+    "assistance": "None"
+   }
+  },
+  {
+   "revisionId": "2efeb970-e3d0-4e8e-840a-7e302c2f1543",
+   "code": "DL-0011",
+   "kind": "delivery:InformationDeliverable",
+   "rev": 1,
+   "at": "2026-11-25T12:00:00.000Z",
+   "body": {
+    "name": "Fenwick Sports Centre operational record, CMMS export",
+    "kind": "dataset",
+    "format": "CSV",
+    "revision": "1",
+    "milestone": 7,
+    "issuedBy": "PT-0004",
+    "issuedTo": "PT-0017",
+    "cdeReference": "cde://fenwick-university/sports-centre/ops-record/1",
+    "note": "An export of the campus maintenance system's record of the building, handed over by Campus FM Services.",
+    "acceptanceStatus": "issued"
+   }
+  },
+  {
+   "revisionId": "e8c15327-98be-4c79-82d8-320841feae75",
+   "code": "PT-0017",
+   "kind": "shared:Party",
+   "rev": 1,
+   "at": "2026-11-25T11:30:00.000Z",
+   "body": {
+    "name": "Larchgrove Leisure Trust",
+    "kind": "organisation",
+    "entityRole": "Supply Entity",
+    "iso19650Party": "Lead Appointed Party",
+    "descriptor": "Operator of the Fenwick Sports Centre from 25 November 2026, and custodian of what it operates, because custody sits on the Operator role.",
+    "retired": false
+   }
+  }
+ ],
+ "extensions": [
+  {
+   "key": "lite-s:notice",
+   "value": "Draft below version 1.0. It may break. © 2026 ChangeAgents AEC Pty Ltd. CC BY 4.0. LITE Schema 0.2.0, release 1, published 12 December 2026."
+  }
+ ]
+}
